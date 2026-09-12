@@ -1,0 +1,1754 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KBL Analytics & Statistical Engine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-base: #0b0f19;
+            --bg-card: #151d2e;
+            --bg-card-hover: #1c273e;
+            --border: #24324d;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --primary: #3b82f6;
+            --primary-glow: rgba(59, 130, 246, 0.25);
+            --accent: #f97316;
+            --gold: #f59e0b;
+            --green: #10b981;
+            --red: #ef4444;
+            --purple: #8b5cf6;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Pretendard', sans-serif; }
+        body { background-color: var(--bg-base); color: var(--text-main); min-height: 100vh; display: flex; flex-direction: column; }
+
+        /* Header */
+        header {
+            background: rgba(21, 29, 46, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .brand { display: flex; align-items: center; gap: 0.75rem; }
+        .brand-icon {
+            width: 38px; height: 38px;
+            background: linear-gradient(135deg, var(--accent), #ea580c);
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.25rem; font-weight: 800; color: white;
+            box-shadow: 0 4px 12px rgba(249, 115, 22, 0.35);
+        }
+        .brand-title { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.5px; }
+        .brand-sub { font-size: 0.75rem; color: var(--text-muted); }
+
+        .system-badges { display: flex; gap: 0.5rem; align-items: center; }
+        .badge {
+            padding: 0.25rem 0.65rem; border-radius: 20px; font-size: 0.75rem; font-weight: 600;
+            display: inline-flex; align-items: center; gap: 0.35rem; border: 1px solid transparent;
+        }
+        .badge-live { background: rgba(16, 185, 129, 0.15); color: #34d399; border-color: rgba(16, 185, 129, 0.3); }
+        .badge-live::before { content: ""; width: 6px; height: 6px; background: #34d399; border-radius: 50%; box-shadow: 0 0 8px #34d399; }
+        .badge-version { background: rgba(59, 130, 246, 0.15); color: #60a5fa; border-color: rgba(59, 130, 246, 0.3); }
+
+        /* Navigation Tabs */
+        nav {
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            padding: 0 2rem;
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+        }
+        .nav-btn {
+            padding: 0.85rem 1.25rem;
+            background: none;
+            border: none;
+            border-bottom: 2px solid transparent;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+        .nav-btn:hover { color: var(--text-main); }
+        .nav-btn.active {
+            color: #60a5fa;
+            border-bottom-color: var(--primary);
+            background: rgba(59, 130, 246, 0.05);
+        }
+
+        /* Main Container */
+        main { flex: 1; padding: 2rem; max-width: 1400px; margin: 0 auto; width: 100%; }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.25s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Card Layout */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+        .card-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 1.25rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border);
+            flex-wrap: wrap; gap: 0.5rem;
+        }
+        .card-title { font-size: 1.15rem; font-weight: 700; display: flex; align-items: center; gap: 0.5rem; }
+
+        /* Forms & Controls */
+        .controls-row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-end; margin-bottom: 1.25rem; }
+        .control-group { display: flex; flex-direction: column; gap: 0.35rem; }
+        .control-group label { font-size: 0.8rem; font-weight: 600; color: var(--text-muted); }
+        select, input[type="number"], input[type="text"] {
+            background: #0d1322; border: 1px solid var(--border); color: var(--text-main);
+            padding: 0.6rem 0.85rem; border-radius: 8px; font-size: 0.9rem; outline: none; transition: border-color 0.2s;
+        }
+        select:focus, input:focus { border-color: var(--primary); }
+
+        .btn {
+            background: var(--primary); color: white; border: none; padding: 0.65rem 1.4rem;
+            border-radius: 8px; font-weight: 700; font-size: 0.9rem; cursor: pointer;
+            transition: all 0.2s ease; display: inline-flex; align-items: center; gap: 0.5rem;
+        }
+        .btn:hover { background: #2563eb; transform: translateY(-1px); box-shadow: 0 4px 12px var(--primary-glow); }
+        .btn-accent { background: var(--accent); }
+        .btn-accent:hover { background: #ea580c; box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3); }
+        .btn-sm { padding: 0.35rem 0.75rem; font-size: 0.8rem; border-radius: 6px; }
+
+        /* Matchup Scoreboard */
+        .scoreboard {
+            display: grid; grid-template-columns: 1fr auto 1fr;
+            align-items: center; gap: 1.5rem; background: #0e1524;
+            border: 1px solid var(--border); border-radius: 14px; padding: 2rem; margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        .team-block .team-name { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.25rem; }
+        .team-block .team-badge { font-size: 0.75rem; color: var(--text-muted); }
+        .team-block .score { font-size: 3.2rem; font-weight: 800; color: var(--text-main); margin-top: 0.5rem; }
+        .vs-block { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+        .vs-text { font-size: 1rem; font-weight: 800; color: var(--accent); background: rgba(249, 115, 22, 0.1); padding: 0.3rem 0.8rem; border-radius: 8px; }
+
+        /* Win Probability Bar */
+        .prob-bar-wrap { margin: 1.5rem 0; }
+        .prob-bar-label { display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 700; margin-bottom: 0.4rem; }
+        .prob-bar-track { height: 12px; background: #334155; border-radius: 6px; overflow: hidden; display: flex; }
+        .prob-bar-home { background: linear-gradient(90deg, #3b82f6, #60a5fa); transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+        .prob-bar-away { background: linear-gradient(90deg, #f97316, #fb923c); transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+
+        /* Betting & Analytics Grid */
+        .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+        .metric-card { background: #0e1524; border: 1px solid var(--border); border-radius: 10px; padding: 1rem; text-align: center; }
+        .metric-card .label { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.25rem; font-weight: 600; }
+        .metric-card .value { font-size: 1.5rem; font-weight: 800; color: #38bdf8; }
+
+        /* Table */
+        .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+        table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.88rem; }
+        th { background: #0e1524; color: var(--text-muted); font-weight: 700; padding: 0.8rem 1rem; border-bottom: 1px solid var(--border); white-space: nowrap; }
+        td { padding: 0.8rem 1rem; border-bottom: 1px solid var(--border); white-space: nowrap; }
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background: rgba(255, 255, 255, 0.02); }
+        tr.clickable-row { cursor: pointer; transition: background 0.15s; }
+        tr.clickable-row:hover td { background: rgba(59, 130, 246, 0.08) !important; }
+
+        /* Sortable table columns */
+        th.sortable {
+            cursor: pointer;
+            user-select: none;
+            transition: background 0.15s, color 0.15s;
+        }
+        th.sortable:hover {
+            background: rgba(59, 130, 246, 0.22) !important;
+            color: #93c5fd !important;
+        }
+        .sort-indicator {
+            display: inline-block;
+            margin-left: 4px;
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            vertical-align: middle;
+        }
+        th.sort-active {
+            color: #38bdf8 !important;
+            border-bottom: 2px solid #38bdf8 !important;
+        }
+        th.sort-active .sort-indicator {
+            color: #38bdf8 !important;
+            font-weight: 900;
+        }
+
+        .rank-badge {
+            width: 26px; height: 26px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center;
+            font-weight: 800; font-size: 0.8rem; background: #24324d; color: var(--text-main);
+        }
+        .rank-1 { background: linear-gradient(135deg, #f59e0b, #d97706); color: white; }
+        .rank-2 { background: linear-gradient(135deg, #94a3b8, #64748b); color: white; }
+        .rank-3 { background: linear-gradient(135deg, #b45309, #78350f); color: white; }
+
+        .seed-bye { color: #f59e0b; font-weight: 700; background: rgba(245, 158, 11, 0.12); padding: 0.2rem 0.5rem; border-radius: 4px; }
+        .seed-po { color: #38bdf8; font-weight: 700; background: rgba(56, 189, 248, 0.12); padding: 0.2rem 0.5rem; border-radius: 4px; }
+        .seed-out { color: #64748b; font-weight: 600; }
+
+        .progress-cell { display: flex; align-items: center; gap: 0.5rem; }
+        .mini-bar { flex: 1; height: 8px; background: #24324d; border-radius: 4px; overflow: hidden; min-width: 60px; }
+        .mini-fill-gold { height: 100%; background: var(--gold); border-radius: 4px; }
+        .mini-fill-blue { height: 100%; background: var(--primary); border-radius: 4px; }
+        .mini-fill-green { height: 100%; background: var(--green); border-radius: 4px; }
+
+        /* Tags & Badges */
+        .pos-tag { padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700; display: inline-block; }
+        .pos-gd { background: rgba(59, 130, 246, 0.15); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.3); }
+        .pos-fw { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
+        .pos-c { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
+
+        .kind-domestic { color: #94a3b8; font-weight: 600; font-size: 0.82rem; }
+        .kind-foreign { color: #f59e0b; font-weight: 700; font-size: 0.82rem; }
+        .kind-asia { color: #a78bfa; font-weight: 700; font-size: 0.82rem; }
+
+        /* Diff Badges */
+        .diff-pos { color: #34d399; font-weight: 700; background: rgba(16, 185, 129, 0.12); padding: 0.15rem 0.45rem; border-radius: 4px; font-size: 0.8rem; }
+        .diff-neg { color: #f87171; font-weight: 700; background: rgba(239, 68, 68, 0.12); padding: 0.15rem 0.45rem; border-radius: 4px; font-size: 0.8rem; }
+        .diff-zero { color: var(--text-muted); font-size: 0.8rem; }
+
+        /* Player avatar cell */
+        .player-cell { display: flex; align-items: center; gap: 0.75rem; }
+        .player-avatar {
+            width: 32px; height: 32px; border-radius: 50%;
+            background: linear-gradient(135deg, #1e293b, #334155);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.8rem; font-weight: 700; color: #94a3b8;
+            border: 1px solid var(--border); flex-shrink: 0;
+        }
+
+        /* Pagination Bar */
+        .pagination-bar {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-top: 1rem; padding: 0.75rem 0; font-size: 0.85rem; color: var(--text-muted);
+            flex-wrap: wrap; gap: 0.5rem;
+        }
+        .pagination-controls { display: flex; align-items: center; gap: 0.5rem; }
+        .page-btn {
+            background: #0d1322; border: 1px solid var(--border); color: var(--text-main);
+            padding: 0.4rem 0.8rem; border-radius: 6px; font-weight: 600; cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .page-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+        .page-btn:not(:disabled):hover { border-color: var(--primary); color: #60a5fa; background: rgba(59, 130, 246, 0.1); }
+
+        /* Modals */
+        .modal-backdrop {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(4, 7, 14, 0.82);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            display: none;
+            align-items: center; justify-content: center;
+            padding: 1.5rem;
+            animation: fadeIn 0.2s ease;
+        }
+        .modal-backdrop.active { display: flex; }
+        .modal-box {
+            background: #111827;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            max-width: 1200px;
+            width: 100%;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+            overflow: hidden;
+            animation: modalSlideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes modalSlideUp {
+            from { transform: translateY(24px) scale(0.97); opacity: 0; }
+            to { transform: translateY(0) scale(1); opacity: 1; }
+        }
+        .modal-header {
+            padding: 1.25rem 1.75rem;
+            background: #0d1322;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .modal-title { font-size: 1.25rem; font-weight: 800; color: var(--text-main); display: flex; align-items: center; gap: 0.5rem; }
+        .modal-close-btn {
+            background: none; border: none; font-size: 1.5rem; color: var(--text-muted);
+            cursor: pointer; padding: 0.25rem 0.5rem; line-height: 1; border-radius: 6px;
+            transition: all 0.2s;
+        }
+        .modal-close-btn:hover { color: white; background: rgba(255,255,255,0.1); }
+        .modal-body {
+            padding: 1.5rem 1.75rem;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        /* Spinner */
+        .spinner {
+            display: inline-block; width: 18px; height: 18px; border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%; border-top-color: #fff; animation: spin 0.8s ease-in-out infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* API Console JSON */
+        pre.json-box {
+            background: #080c14; border: 1px solid var(--border); border-radius: 8px;
+            padding: 1rem; color: #38bdf8; font-family: monospace; font-size: 0.85rem;
+            max-height: 420px; overflow-y: auto; white-space: pre-wrap; word-break: break-all;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand">
+            <div class="brand-icon">K</div>
+            <div>
+                <div class="brand-title">KBL Analytics & Statistical Engine</div>
+                <div class="brand-sub">한국프로농구 정밀 통계 예측 및 몬테카를로 시뮬레이터</div>
+            </div>
+        </div>
+        <div class="system-badges">
+            <span class="badge badge-live" id="sys-status">API ACTIVE</span>
+            <span class="badge badge-version" id="sys-version">v2.1 Roster Official</span>
+        </div>
+    </header>
+
+    <nav>
+        <button class="nav-btn active" onclick="switchTab('matchup')">⚔️ 맞대결 시뮬레이터</button>
+        <button class="nav-btn" onclick="switchTab('montecarlo')">🎲 10,000회 몬테카를로</button>
+        <button class="nav-btn" onclick="switchTab('standings')">🏆 정규시즌 예상 순위</button>
+        <button class="nav-btn" onclick="switchTab('directory')">📋 등록선수 명단</button>
+        <button class="nav-btn" onclick="switchTab('player')">👤 선수 프로젝션</button>
+        <button class="nav-btn" onclick="switchTab('roster')">⏱️ 구단 200분 로스터</button>
+        <button class="nav-btn" onclick="switchTab('console')">⚙️ 시스템 상태 & API</button>
+    </nav>
+
+    <main>
+        <!-- 1. Matchup Simulator Tab -->
+        <div id="tab-matchup" class="tab-content active">
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">⚔️ 단일 경기 맞대결 정밀 시뮬레이터 (Head-to-Head Matchup)</div>
+                        <span style="font-size: 0.82rem; color: var(--text-muted);">KBL 통산 1,620경기 실측 HCA(+1.25p) 및 가우스 누적분포함수 모델링</span>
+                    </div>
+                </div>
+                <div class="controls-row">
+                    <div class="control-group">
+                        <label>홈 구단 (Home)</label>
+                        <select id="sim-home"></select>
+                    </div>
+                    <div class="control-group">
+                        <label>원정 구단 (Away)</label>
+                        <select id="sim-away"></select>
+                    </div>
+                    <div class="control-group">
+                        <label>시즌</label>
+                        <select id="sim-season">
+                            <option value="2026" selected>2026-2027 (새 시즌 공식 로스터)</option>
+                            <option value="2025">2025-2026</option>
+                            <option value="2024">2024-2025</option>
+                            <option value="2023">2023-2024</option>
+                        </select>
+                    </div>
+                    <div class="control-group" style="flex-direction: row; align-items: center; gap: 0.4rem; padding-bottom: 0.6rem;">
+                        <input type="checkbox" id="sim-neutral" style="cursor: pointer;">
+                        <label for="sim-neutral" style="cursor: pointer; margin: 0;">중립 구장</label>
+                    </div>
+                    <button class="btn btn-accent" onclick="runGameSim()">
+                        <span id="sim-btn-text">경기 시뮬레이션 실행</span>
+                    </button>
+                </div>
+
+                <div id="matchup-result" style="display: none;">
+                    <div class="scoreboard">
+                        <div class="team-block">
+                            <div class="team-name" id="res-home-name">-</div>
+                            <div class="team-badge" id="res-home-badge">HOME</div>
+                            <div class="score" id="res-home-score">0.0</div>
+                        </div>
+                        <div class="vs-block">
+                            <div class="vs-text">VS</div>
+                            <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.2rem;" id="res-margin-label">마진: +0.0p</div>
+                        </div>
+                        <div class="team-block">
+                            <div class="team-name" id="res-away-name">-</div>
+                            <div class="team-badge">AWAY</div>
+                            <div class="score" id="res-away-score">0.0</div>
+                        </div>
+                    </div>
+
+                    <div class="prob-bar-wrap">
+                        <div class="prob-bar-label">
+                            <span id="res-home-prob-label">홈 승률 50.0%</span>
+                            <span id="res-away-prob-label">원정 승률 50.0%</span>
+                        </div>
+                        <div class="prob-bar-track">
+                            <div class="prob-bar-home" id="res-home-prob-bar" style="width: 50%;"></div>
+                            <div class="prob-bar-away" id="res-away-prob-bar" style="width: 50%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="label">예상 페이스 (Possessions)</div>
+                            <div class="value" id="res-pace">71.6</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="label">추천 스프레드 (핸디캡)</div>
+                            <div class="value" id="res-spread">-0.0</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="label">오버/언더 기준점 (총 득점)</div>
+                            <div class="value" id="res-ou">160.0</div>
+                        </div>
+                    </div>
+
+                    <div class="card-title" style="margin-bottom: 0.75rem; font-size: 1rem;">주전 5인 포지션별 맞대결 (Key Matchups)</div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>포지션</th>
+                                    <th>홈 팀 선수</th>
+                                    <th>홈 예상 득점</th>
+                                    <th>원정 팀 선수</th>
+                                    <th>원정 예상 득점</th>
+                                    <th>우세 구단 판정</th>
+                                </tr>
+                            </thead>
+                            <tbody id="matchup-pairs-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Monte Carlo Tab -->
+        <div id="tab-montecarlo" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">🎲 정규시즌 몬테카를로 시뮬레이션 (Monte Carlo Season Simulator)</div>
+                        <span style="font-size: 0.82rem; color: var(--text-muted);">공식 270경기 x 10,000회 무작위 시뮬레이션 및 KBL 공식 타이브레이커 적용</span>
+                    </div>
+                </div>
+                <div class="controls-row">
+                    <div class="control-group">
+                        <label>시뮬레이션 반복 횟수</label>
+                        <select id="mc-sims">
+                            <option value="10000" selected>10,000회 (공식 정밀도, 권장)</option>
+                            <option value="5000">5,000회</option>
+                            <option value="1000">1,000회 (고속)</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label>시즌</label>
+                        <select id="mc-season">
+                            <option value="2026" selected>2026-2027 (새 시즌 공식 로스터)</option>
+                            <option value="2025">2025-2026</option>
+                            <option value="2024">2024-2025</option>
+                        </select>
+                    </div>
+                    <button class="btn" onclick="runMonteCarlo()">
+                        <span id="mc-btn-text">몬테카를로 시뮬레이션 실행</span>
+                    </button>
+                </div>
+
+                <div id="mc-result">
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>예상 순위</th>
+                                    <th>구단명</th>
+                                    <th>평균 예상 승수</th>
+                                    <th>예상 패수</th>
+                                    <th>90% 신뢰 구간</th>
+                                    <th>정규시즌 우승 확률 (1위)</th>
+                                    <th>4강 직행 확률 (1~2위)</th>
+                                    <th>6강 PO 진출 확률 (1~6위)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="mc-table-body">
+                                <tr><td colspan="8" style="text-align: center; color: var(--text-muted); padding: 2rem;">상단의 [몬테카를로 시뮬레이션 실행] 버튼을 눌러주세요.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Standings Tab -->
+        <div id="tab-standings" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">🏆 KBL 정규시즌 10개 구단 예상 순위 및 플레이오프 시드</div>
+                        <span style="font-size: 0.82rem; color: var(--text-muted);">200분 정규화 로스터 기반 피타고리안 승률 및 공수 효율성 프로젝션</span>
+                    </div>
+                    <div class="controls-row" style="margin: 0;">
+                        <select id="standings-season" onchange="loadStandings()" style="padding: 0.4rem 0.75rem;">
+                            <option value="2026" selected>2026-2027 시즌 (새 시즌 공식 로스터)</option>
+                            <option value="2025">2025-2026 시즌</option>
+                            <option value="2024">2024-2025 시즌</option>
+                            <option value="2023">2023-2024 시즌</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div style="background: rgba(59, 130, 246, 0.08); border: 1px solid rgba(59, 130, 246, 0.25); border-radius: 10px; padding: 0.75rem 1.2rem; margin-bottom: 1.25rem; font-size: 0.88rem; color: #93c5fd; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <span style="font-size: 1.1rem;">💡</span>
+                        <span><strong>구단 행을 클릭</strong>하면 해당 구단의 <strong>[소속 선수별 예상 성적 vs 직전 시즌 실제 성적]</strong> 상세 비교창이 열립니다.</span>
+                    </div>
+                    <span style="font-size: 0.78rem; color: #60a5fa; background: rgba(59, 130, 246, 0.15); padding: 0.2rem 0.5rem; border-radius: 4px;">Click-to-Inspect 지원</span>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>시드</th>
+                                <th>플레이오프 배정</th>
+                                <th>구단명</th>
+                                <th>예상 승수</th>
+                                <th>예상 패수</th>
+                                <th>피타고리안 승률</th>
+                                <th>공격 레이팅 (ORtg)</th>
+                                <th>수비 레이팅 (DRtg)</th>
+                                <th>순 득실 (Net)</th>
+                                <th>예상 PPG</th>
+                                <th>실점 OppPPG</th>
+                                <th>예상 페이스</th>
+                                <th>선수단 분석</th>
+                            </tr>
+                        </thead>
+                        <tbody id="standings-table-body">
+                            <tr><td colspan="13" style="text-align: center; padding: 2rem;">데이터 로딩 중...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Player Directory Tab (KBL Official Roster Directory) -->
+        <div id="tab-directory" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">📋 KBL 등록선수 명단 (Official Player Directory)</div>
+                        <span style="font-size: 0.82rem; color: var(--text-muted);">2026-27 시즌 10개 구단 공식 등록선수 명단 및 마셀 프로젝션 연계 분석</span>
+                    </div>
+                    <span class="badge badge-version" id="dir-count-badge">등록선수 0명</span>
+                </div>
+
+                <!-- Category Filter Toolbar -->
+                <div class="controls-row" style="background: #0e1524; padding: 1rem; border-radius: 10px; border: 1px solid var(--border);">
+                    <div class="control-group" style="flex: 2; min-width: 200px;">
+                        <label>🔍 선수명 실시간 검색</label>
+                        <input type="text" id="dir-search-input" placeholder="선수명 또는 출신교 입력 (예: 김낙현, 강상재, 허훈, 워니...)" oninput="filterDirectory()">
+                    </div>
+                    <div class="control-group" style="flex: 1.2; min-width: 150px;">
+                        <label>소속 구단</label>
+                        <select id="dir-team-filter" onchange="filterDirectory()">
+                            <option value="">전체 구단</option>
+                        </select>
+                    </div>
+                    <div class="control-group" style="flex: 1; min-width: 120px;">
+                        <label>포지션</label>
+                        <select id="dir-pos-filter" onchange="filterDirectory()">
+                            <option value="">전체 포지션</option>
+                            <option value="가드">가드 (GD)</option>
+                            <option value="포워드">포워드 (FD)</option>
+                            <option value="센터">센터 (C)</option>
+                        </select>
+                    </div>
+                    <div class="control-group" style="flex: 1; min-width: 120px;">
+                        <label>선수 구분</label>
+                        <select id="dir-kind-filter" onchange="filterDirectory()">
+                            <option value="">전체 구분</option>
+                            <option value="국내">국내선수</option>
+                            <option value="외국인">외국인선수</option>
+                            <option value="아시아">아시아쿼터</option>
+                        </select>
+                    </div>
+                    <div class="control-group" style="flex: 1; min-width: 130px;">
+                        <label>시즌</label>
+                        <select id="dir-season-filter" onchange="loadDirectoryData()">
+                            <option value="2026" selected>2026-2027 시즌</option>
+                            <option value="2025">2025-2026 시즌</option>
+                            <option value="2024">2024-2025 시즌</option>
+                        </select>
+                    </div>
+                    <div class="control-group" style="justify-content: flex-end;">
+                        <button class="btn" style="background: #24324d;" onclick="resetDirectoryFilters()">초기화</button>
+                    </div>
+                </div>
+
+                <!-- Directory Table -->
+                <div class="table-wrap" style="margin-top: 1rem;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>선수</th>
+                                <th>팀</th>
+                                <th>번호</th>
+                                <th>포지션</th>
+                                <th>키</th>
+                                <th>출신교 / 드래프트</th>
+                                <th>선수구분</th>
+                                <th>프로젝션 분석</th>
+                            </tr>
+                        </thead>
+                        <tbody id="directory-table-body">
+                            <tr><td colspan="8" style="text-align: center; padding: 2rem;">선수 명단 로딩 중...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination Bar -->
+                <div class="pagination-bar">
+                    <div id="dir-pagination-info">Page 1 of 1 (총 0명)</div>
+                    <div class="pagination-controls">
+                        <button class="page-btn" id="dir-prev-btn" onclick="changeDirPage(-1)" disabled>&lt; 이전</button>
+                        <select id="dir-page-select" onchange="jumpDirPage(this.value)" style="padding: 0.35rem 0.5rem;"></select>
+                        <button class="page-btn" id="dir-next-btn" onclick="changeDirPage(1)">&gt; 다음</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. Player Tab -->
+        <div id="tab-player" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">👤 선수 개별 프로젝션 및 예측 구간 (Player Marcel Projections)</div>
+                        <span style="font-size: 0.82rem; color: var(--text-muted);">4원 기회 분해 & 컨포멀 비모수 80%/90% 신뢰 구간</span>
+                    </div>
+                    <span class="badge badge-version" id="player-filter-count">총 200명</span>
+                </div>
+
+                <!-- Search & Category Filters -->
+                <div class="controls-row" style="background: #0e1524; padding: 1rem; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 1.25rem;">
+                    <div class="control-group" style="flex: 2; min-width: 200px;">
+                        <label>🔍 빠른 선수 검색</label>
+                        <input type="text" id="player-tab-search" placeholder="선수명 검색 (입력 시 드롭다운 자동 필터)..." oninput="filterPlayerDropdown()">
+                    </div>
+                    <div class="control-group" style="flex: 1.2; min-width: 140px;">
+                        <label>구단 카테고리</label>
+                        <select id="player-tab-team" onchange="filterPlayerDropdown()">
+                            <option value="">전체 구단</option>
+                        </select>
+                    </div>
+                    <div class="control-group" style="flex: 1; min-width: 120px;">
+                        <label>포지션</label>
+                        <select id="player-tab-pos" onchange="filterPlayerDropdown()">
+                            <option value="">전체 포지션</option>
+                            <option value="가드">가드 (GD)</option>
+                            <option value="포워드">포워드 (FD)</option>
+                            <option value="센터">센터 (C)</option>
+                        </select>
+                    </div>
+                    <div class="control-group" style="flex: 2; min-width: 220px;">
+                        <label>선수 선택 (<span id="player-matched-count">0</span>명 매칭)</label>
+                        <select id="player-select" onchange="loadPlayerProjection()"></select>
+                    </div>
+                    <div class="control-group" style="flex: 1; min-width: 130px;">
+                        <label>시즌</label>
+                        <select id="player-season" onchange="loadPlayersList()">
+                            <option value="2026" selected>2026-2027 (새 시즌 로스터)</option>
+                            <option value="2025">2025-2026</option>
+                            <option value="2024">2024-2025</option>
+                        </select>
+                    </div>
+                    <div class="control-group" style="justify-content: flex-end;">
+                        <button class="btn" onclick="loadPlayerProjection()">선수 프로젝션 조회</button>
+                    </div>
+                </div>
+
+                <div id="player-result" style="display: none;">
+                    <div class="card" style="background: #0e1524; border-color: #24324d; margin-top: 1rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;">
+                            <div>
+                                <span style="font-size: 1.5rem; font-weight: 800;" id="p-name">-</span>
+                                <span style="font-size: 0.9rem; color: var(--text-muted); margin-left: 0.5rem;" id="p-sub">-</span>
+                            </div>
+                            <div id="p-grade-badge"></div>
+                        </div>
+                        <div id="p-flags" style="display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 1.25rem;"></div>
+
+                        <div class="metrics-grid" style="grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));">
+                            <div class="metric-card"><div class="label">예상 득점 (PPG)</div><div class="value" id="p-ppg">0.0</div></div>
+                            <div class="metric-card"><div class="label">출전시간 (MPG)</div><div class="value" id="p-mpg">0.0</div></div>
+                            <div class="metric-card"><div class="label">리바운드 (RPG)</div><div class="value" id="p-rpg">0.0</div></div>
+                            <div class="metric-card"><div class="label">어시스트 (APG)</div><div class="value" id="p-apg">0.0</div></div>
+                            <div class="metric-card"><div class="label">스틸 (SPG)</div><div class="value" id="p-spg">0.0</div></div>
+                            <div class="metric-card"><div class="label">블록 (BPG)</div><div class="value" id="p-bpg">0.0</div></div>
+                            <div class="metric-card"><div class="label">3점 성공 (3PM)</div><div class="value" id="p-3pm">0.0</div></div>
+                            <div class="metric-card"><div class="label">분당 득점력</div><div class="value" id="p-rpm">0.00</div></div>
+                        </div>
+
+                        <div class="card-title" style="font-size: 0.95rem; margin: 1.25rem 0 0.5rem;">컨포멀 비모수 예측 구간 (Conformal 80% / 90% Prediction Intervals)</div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>지표</th>
+                                        <th>예측 평균치</th>
+                                        <th>80% 신뢰 구간 (하한 ~ 상한)</th>
+                                        <th>90% 신뢰 구간 (하한 ~ 상한)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="p-intervals-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. Team Roster Tab -->
+        <div id="tab-roster" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">⏱️ 구단 로스터 200분 정규화 배분표 (Team 200-Minute Roster)</div>
+                        <span style="font-size: 0.82rem; color: var(--text-muted);">NBA/Euroleague 표준 200분 벤치 뎁스 차트 및 출전시간 정규화</span>
+                    </div>
+                    <div class="controls-row" style="margin: 0;">
+                        <select id="roster-team" onchange="loadTeamRoster()" style="padding: 0.4rem 0.75rem;"></select>
+                        <select id="roster-season" onchange="loadTeamRoster()" style="padding: 0.4rem 0.75rem;">
+                            <option value="2026" selected>2026-2027 (새 시즌 공식 로스터)</option>
+                            <option value="2025">2025-2026</option>
+                            <option value="2024">2024-2025</option>
+                        </select>
+                    </div>
+                </div>
+                <div style="background: rgba(59, 130, 246, 0.08); border: 1px solid rgba(59, 130, 246, 0.25); border-radius: 8px; padding: 0.6rem 1rem; margin-bottom: 1rem; font-size: 0.85rem; color: #93c5fd; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
+                    <span>💡 <strong>컬럼 헤더(예상 PPG, 예상 RPG, 예상 APG, 정규화 MPG, GameScore 등)</strong>를 클릭하면 해당 지표 기준 내림차순(▼)/오름차순(▲) 정렬이 가능합니다.</span>
+                    <span style="font-size: 0.78rem; color: #60a5fa; background: rgba(59, 130, 246, 0.15); padding: 0.2rem 0.5rem; border-radius: 4px;" id="roster-sort-status">정렬: 정규화 MPG (내림차순 ▼)</span>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr id="roster-thead-row">
+                                <th class="sortable" onclick="handleRosterSort('player_name')">선수명 <span class="sort-indicator" id="roster-sort-player_name">↕</span></th>
+                                <th class="sortable" onclick="handleRosterSort('position')">포지션 <span class="sort-indicator" id="roster-sort-position">↕</span></th>
+                                <th class="sortable" onclick="handleRosterSort('player_kind')">구분 <span class="sort-indicator" id="roster-sort-player_kind">↕</span></th>
+                                <th class="sortable sort-active" onclick="handleRosterSort('normalized_mpg')">정규화 MPG <span class="sort-indicator" id="roster-sort-normalized_mpg">▼</span></th>
+                                <th class="sortable" onclick="handleRosterSort('raw_mpg')">원시 MPG <span class="sort-indicator" id="roster-sort-raw_mpg">↕</span></th>
+                                <th class="sortable" onclick="handleRosterSort('normalized_ppg')">예상 PPG <span class="sort-indicator" id="roster-sort-normalized_ppg">↕</span></th>
+                                <th class="sortable" onclick="handleRosterSort('normalized_rpg')">예상 RPG <span class="sort-indicator" id="roster-sort-normalized_rpg">↕</span></th>
+                                <th class="sortable" onclick="handleRosterSort('normalized_apg')">예상 APG <span class="sort-indicator" id="roster-sort-normalized_apg">↕</span></th>
+                                <th class="sortable" onclick="handleRosterSort('normalized_spg')">예상 SPG <span class="sort-indicator" id="roster-sort-normalized_spg">↕</span></th>
+                                <th class="sortable" onclick="handleRosterSort('normalized_bpg')">예상 BPG <span class="sort-indicator" id="roster-sort-normalized_bpg">↕</span></th>
+                                <th class="sortable" onclick="handleRosterSort('normalized_3pm')">예상 3PM <span class="sort-indicator" id="roster-sort-normalized_3pm">↕</span></th>
+                                <th class="sortable" onclick="handleRosterSort('normalized_game_score')">GameScore <span class="sort-indicator" id="roster-sort-normalized_game_score">↕</span></th>
+                                <th class="sortable" onclick="handleRosterSort('confidence_grade')">신뢰 등급 <span class="sort-indicator" id="roster-sort-confidence_grade">↕</span></th>
+                            </tr>
+                        </thead>
+                        <tbody id="roster-table-body">
+                            <tr><td colspan="13" style="text-align: center; padding: 2rem;">구단을 선택해 주세요.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 7. Console Tab -->
+        <div id="tab-console" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">⚙️ 시스템 상태 및 REST API 콘솔</div>
+                </div>
+                <div class="controls-row">
+                    <button class="btn" onclick="testAPI('/health')">GET /health</button>
+                    <button class="btn" onclick="testAPI('/version')">GET /version</button>
+                    <button class="btn" onclick="testAPI('/api/v1/standings?season=2026')">GET /api/v1/standings (2026)</button>
+                    <button class="btn" onclick="testAPI('/api/v1/standings?season=2025')">GET /api/v1/standings (2025)</button>
+                    <button class="btn" onclick="testAPI('/api/v1/simulate/game?home=55&away=60&season=2026')">GET /api/v1/simulate/game (2026)</button>
+                    <button class="btn" onclick="testAPI('/api/v1/quality')">GET /api/v1/quality</button>
+                </div>
+                <pre class="json-box" id="console-output">// 위의 API 버튼을 클릭하면 실시간 응답 JSON이 여기에 출력됩니다.</pre>
+            </div>
+        </div>
+    </main>
+
+    <!-- Team Roster Deep-Dive Modal -->
+    <div id="modal-team" class="modal-backdrop" onclick="if(event.target === this) closeModal('modal-team')">
+        <div class="modal-box" style="max-width: 1250px;">
+            <div class="modal-header">
+                <div>
+                    <div class="modal-title" id="team-modal-title">🏀 구단 소속 선수단 성적 비교</div>
+                    <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.2rem;" id="team-modal-sub">2026-27 시즌 200분 정규화 예상 성적 vs 직전 시즌(2024-25) 실제 실측 데이터</div>
+                </div>
+                <button class="modal-close-btn" onclick="closeModal('modal-team')">&times;</button>
+            </div>
+            <div class="modal-body" id="team-modal-body">
+                <!-- Content injected dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Player Projection Modal -->
+    <div id="modal-player" class="modal-backdrop" onclick="if(event.target === this) closeModal('modal-player')">
+        <div class="modal-box" style="max-width: 860px;">
+            <div class="modal-header">
+                <div>
+                    <div class="modal-title" id="player-modal-title">👤 선수 정밀 프로젝션 분석</div>
+                    <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.2rem;" id="player-modal-sub">마셀 에이징 커브 & 컨포멀 비모수 신뢰구간</div>
+                </div>
+                <button class="modal-close-btn" onclick="closeModal('modal-player')">&times;</button>
+            </div>
+            <div class="modal-body" id="player-modal-body">
+                <!-- Content injected dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const TEAMS = [
+            {id: "06", name: "수원 KT 소닉붐"},
+            {id: "10", name: "울산 현대모비스 피버스"},
+            {id: "16", name: "원주 DB 프로미"},
+            {id: "35", name: "서울 삼성 썬더스"},
+            {id: "50", name: "창원 LG 세이커스"},
+            {id: "55", name: "서울 SK 나이츠"},
+            {id: "60", name: "부산 KCC 이지스"},
+            {id: "64", name: "대구 한국가스공사 페가수스"},
+            {id: "66", name: "고양 소노 스카이거너스"},
+            {id: "70", name: "안양 정관장 레드부스터스"}
+        ];
+
+        // Global State
+        let allPlayers = [];
+        let filteredPlayers = [];
+        let dirCurrentPage = 1;
+        const dirPageSize = 15;
+        let currentModalTeamData = null;
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+            
+            const targetContent = document.getElementById('tab-' + tabId);
+            if (targetContent) targetContent.classList.add('active');
+
+            const btns = Array.from(document.querySelectorAll('.nav-btn'));
+            const matchingBtn = btns.find(b => b.getAttribute('onclick') && b.getAttribute('onclick').includes(tabId));
+            if (matchingBtn) matchingBtn.classList.add('active');
+
+            if (tabId === 'standings') loadStandings();
+            if (tabId === 'roster') loadTeamRoster();
+            if (tabId === 'directory') {
+                if (allPlayers.length === 0) loadPlayersList();
+                else filterDirectory();
+            }
+        }
+
+        // Initialize Selectors
+        function initSelectors() {
+            const homeSelect = document.getElementById('sim-home');
+            const awaySelect = document.getElementById('sim-away');
+            const rosterSelect = document.getElementById('roster-team');
+            const dirTeamSelect = document.getElementById('dir-team-filter');
+            const playerTabTeam = document.getElementById('player-tab-team');
+
+            TEAMS.forEach((t, i) => {
+                homeSelect.add(new Option(t.name, t.id, false, t.id === '55'));
+                awaySelect.add(new Option(t.name, t.id, false, t.id === '60'));
+                rosterSelect.add(new Option(t.name, t.id, false, i === 0));
+                dirTeamSelect.add(new Option(t.name, t.id));
+                playerTabTeam.add(new Option(t.name, t.id));
+            });
+        }
+
+        // Close Modal Helper
+        function closeModal(modalId) {
+            const m = document.getElementById(modalId);
+            if (m) m.classList.remove('active');
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal('modal-team');
+                closeModal('modal-player');
+            }
+        });
+
+        // 1. Load Player Data & Initialize Dropdowns
+        async function loadPlayersList() {
+            const season = document.getElementById('player-season') ? document.getElementById('player-season').value : '2026';
+            try {
+                const res = await fetch(`/api/v1/players?season=${season}`);
+                if (!res.ok) return;
+                allPlayers = await res.json();
+                
+                const countBadge = document.getElementById('player-filter-count');
+                if (countBadge) countBadge.textContent = `총 ${allPlayers.length}명`;
+                
+                filterPlayerDropdown();
+                filterDirectory();
+            } catch (e) {
+                console.warn('Players list load error:', e);
+            }
+        }
+
+        // Filter Player Dropdown in Player Tab
+        function filterPlayerDropdown() {
+            const search = (document.getElementById('player-tab-search').value || '').trim().toLowerCase();
+            const teamId = document.getElementById('player-tab-team').value;
+            const pos = document.getElementById('player-tab-pos').value;
+
+            const matched = allPlayers.filter(p => {
+                const matchName = !search || (p.name && p.name.toLowerCase().includes(search)) || (p.univ && p.univ.toLowerCase().includes(search));
+                const matchTeam = !teamId || p.team_id === teamId;
+                const matchPos = !pos || (p.position_name && p.position_name.includes(pos)) || (p.position && p.position === pos);
+                return matchName && matchTeam && matchPos;
+            });
+
+            const sel = document.getElementById('player-select');
+            sel.innerHTML = '';
+            matched.forEach(p => {
+                const label = `${p.name} [No.${p.back_num || '-'}] (${p.team_name || p.team_id} / ${p.position_name || p.position})`;
+                sel.add(new Option(label, p.id));
+            });
+
+            document.getElementById('player-matched-count').textContent = matched.length;
+            if (matched.length > 0 && (!document.getElementById('player-result') || document.getElementById('player-result').style.display === 'none')) {
+                // optionally load first
+            }
+        }
+
+        // 2. Directory Tab Logic
+        function loadDirectoryData() {
+            loadPlayersList();
+        }
+
+        function filterDirectory() {
+            const search = (document.getElementById('dir-search-input').value || '').trim().toLowerCase();
+            const teamId = document.getElementById('dir-team-filter').value;
+            const pos = document.getElementById('dir-pos-filter').value;
+            const kind = document.getElementById('dir-kind-filter').value;
+
+            filteredPlayers = allPlayers.filter(p => {
+                const matchSearch = !search || (p.name && p.name.toLowerCase().includes(search)) || (p.univ && p.univ.toLowerCase().includes(search));
+                const matchTeam = !teamId || p.team_id === teamId;
+                const matchPos = !pos || (p.position_name && p.position_name.includes(pos)) || (p.position && p.position === pos);
+                const matchKind = !kind || (p.player_kind_name && p.player_kind_name.includes(kind)) || (p.player_kind === kind);
+                return matchSearch && matchTeam && matchPos && matchKind;
+            });
+
+            dirCurrentPage = 1;
+            renderDirectory();
+        }
+
+        function resetDirectoryFilters() {
+            document.getElementById('dir-search-input').value = '';
+            document.getElementById('dir-team-filter').value = '';
+            document.getElementById('dir-pos-filter').value = '';
+            document.getElementById('dir-kind-filter').value = '';
+            filterDirectory();
+        }
+
+        function renderDirectory() {
+            const total = filteredPlayers.length;
+            document.getElementById('dir-count-badge').textContent = `등록선수 ${total}명`;
+
+            const totalPages = Math.ceil(total / dirPageSize) || 1;
+            if (dirCurrentPage > totalPages) dirCurrentPage = totalPages;
+
+            const startIdx = (dirCurrentPage - 1) * dirPageSize;
+            const endIdx = Math.min(startIdx + dirPageSize, total);
+            const pageData = filteredPlayers.slice(startIdx, endIdx);
+
+            const tbody = document.getElementById('directory-table-body');
+            tbody.innerHTML = '';
+
+            if (pageData.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; color: var(--text-muted); padding: 3rem;">검색 조건에 일치하는 등록선수가 없습니다.</td></tr>`;
+            } else {
+                pageData.forEach(p => {
+                    const tr = document.createElement('tr');
+                    tr.className = 'clickable-row';
+                    tr.title = `${p.name} 선수 프로젝션 보기`;
+                    tr.onclick = (e) => {
+                        // don't double trigger if clicking button
+                        if (e.target.tagName !== 'BUTTON') openPlayerModal(p.id);
+                    };
+
+                    const posClass = (p.position_name && p.position_name.includes('가드')) || p.position === 'GD' ? 'pos-gd' :
+                                    (p.position_name && p.position_name.includes('센터')) || p.position === 'C' ? 'pos-c' : 'pos-fw';
+                    
+                    const kindClass = (p.player_kind_name && p.player_kind_name.includes('외국인')) || p.player_kind === '1' ? 'kind-foreign' :
+                                     (p.player_kind_name && p.player_kind_name.includes('아시아')) || p.player_kind === '2' ? 'kind-asia' : 'kind-domestic';
+
+                    const avatarInit = p.name ? p.name.charAt(0) : 'K';
+
+                    tr.innerHTML = `
+                        <td>
+                            <div class="player-cell">
+                                <div class="player-avatar">${avatarInit}</div>
+                                <div>
+                                    <strong style="font-size: 0.95rem; color: #f8fafc;">${p.name}</strong>
+                                    <div style="font-size: 0.75rem; color: var(--text-muted);">${p.id}</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td><span style="font-weight: 600;">${p.team_name || p.team_id}</span></td>
+                        <td><strong style="color: #60a5fa;">No.${p.back_num || '-'}</strong></td>
+                        <td><span class="pos-tag ${posClass}">${p.position_name || p.position}</span></td>
+                        <td>${p.height || '-'}</td>
+                        <td style="color: var(--text-muted);">${p.univ || '-'}</td>
+                        <td><span class="${kindClass}">${p.player_kind_name || (p.player_kind === '1' ? '외국인' : '국내')}</span></td>
+                        <td>
+                            <button class="btn btn-sm" onclick="openPlayerModal('${p.id}')">
+                                📊 프로젝션 보기
+                            </button>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
+
+            // Update Pagination UI
+            document.getElementById('dir-pagination-info').textContent = `Page ${dirCurrentPage} of ${totalPages} (총 ${total}명)`;
+            document.getElementById('dir-prev-btn').disabled = (dirCurrentPage <= 1);
+            document.getElementById('dir-next-btn').disabled = (dirCurrentPage >= totalPages);
+
+            const pageSelect = document.getElementById('dir-page-select');
+            pageSelect.innerHTML = '';
+            for (let i = 1; i <= totalPages; i++) {
+                pageSelect.add(new Option(i, i, false, i === dirCurrentPage));
+            }
+        }
+
+        function changeDirPage(delta) {
+            dirCurrentPage += delta;
+            renderDirectory();
+        }
+
+        function jumpDirPage(page) {
+            dirCurrentPage = parseInt(page) || 1;
+            renderDirectory();
+        }
+
+        // 3. Matchup Simulation
+        async function runGameSim() {
+            const home = document.getElementById('sim-home').value;
+            const away = document.getElementById('sim-away').value;
+            const season = document.getElementById('sim-season').value;
+            const neutral = document.getElementById('sim-neutral').checked ? 'true' : 'false';
+
+            const btnText = document.getElementById('sim-btn-text');
+            btnText.innerHTML = '<span class="spinner"></span> 시뮬레이션 중...';
+
+            try {
+                const res = await fetch(`/api/v1/simulate/game?home=${home}&away=${away}&season=${season}&neutral=${neutral}`);
+                if (!res.ok) {
+                    const err = await res.json();
+                    alert('시뮬레이션 오류: ' + (err.error || res.statusText));
+                    return;
+                }
+                const data = await res.json();
+                renderGameSim(data);
+            } catch (e) {
+                alert('네트워크 오류: ' + e.message);
+            } finally {
+                btnText.textContent = '경기 시뮬레이션 실행';
+            }
+        }
+
+        function renderGameSim(data) {
+            document.getElementById('matchup-result').style.display = 'block';
+            document.getElementById('res-home-name').textContent = data.home_team_name;
+            document.getElementById('res-away-name').textContent = data.away_team_name;
+            document.getElementById('res-home-score').textContent = data.expected_home_score.toFixed(1);
+            document.getElementById('res-away-score').textContent = data.expected_away_score.toFixed(1);
+
+            const marginSign = data.expected_margin >= 0 ? '+' : '';
+            document.getElementById('res-margin-label').textContent = `예상 마진: ${marginSign}${data.expected_margin.toFixed(1)}p`;
+
+            const homeProb = (data.home_win_probability * 100).toFixed(1);
+            const awayProb = (data.away_win_probability * 100).toFixed(1);
+            document.getElementById('res-home-prob-label').textContent = `${data.home_team_name} 승률 ${homeProb}%`;
+            document.getElementById('res-away-prob-label').textContent = `${data.away_team_name} 승률 ${awayProb}%`;
+            document.getElementById('res-home-prob-bar').style.width = homeProb + '%';
+            document.getElementById('res-away-prob-bar').style.width = awayProb + '%';
+
+            document.getElementById('res-pace').textContent = data.expected_pace.toFixed(1);
+            document.getElementById('res-spread').textContent = (data.recommended_spread > 0 ? '+' : '') + data.recommended_spread.toFixed(1);
+            document.getElementById('res-ou').textContent = data.over_under_line.toFixed(1);
+
+            const tbody = document.getElementById('matchup-pairs-body');
+            tbody.innerHTML = '';
+            (data.key_matchups || []).forEach(m => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><strong>${m.position}</strong></td>
+                    <td>${m.home_player}</td>
+                    <td style="color: #60a5fa; font-weight:700;">${m.home_proj_ppg}p</td>
+                    <td>${m.away_player}</td>
+                    <td style="color: #fb923c; font-weight:700;">${m.away_proj_ppg}p</td>
+                    <td><span class="badge ${m.advantage_team === 'EVEN' ? 'badge-version' : 'badge-live'}">${m.advantage_team}</span></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // 4. Monte Carlo Simulation
+        async function runMonteCarlo() {
+            const sims = document.getElementById('mc-sims').value;
+            const season = document.getElementById('mc-season').value;
+            const btnText = document.getElementById('mc-btn-text');
+            btnText.innerHTML = `<span class="spinner"></span> ${parseInt(sims).toLocaleString()}회 시뮬레이션 연산 중...`;
+
+            try {
+                const res = await fetch(`/api/v1/simulate/season?season=${season}&sims=${sims}`);
+                if (!res.ok) {
+                    const err = await res.json();
+                    alert('몬테카를로 오류: ' + (err.error || res.statusText));
+                    return;
+                }
+                const data = await res.json();
+                renderMonteCarlo(data);
+            } catch (e) {
+                alert('네트워크 오류: ' + e.message);
+            } finally {
+                btnText.textContent = '몬테카를로 시뮬레이션 실행';
+            }
+        }
+
+        function renderMonteCarlo(data) {
+            const tbody = document.getElementById('mc-table-body');
+            tbody.innerHTML = '';
+            data.teams.forEach((tm, idx) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><span class="rank-badge ${idx === 0 ? 'rank-1' : idx === 1 ? 'rank-2' : idx === 2 ? 'rank-3' : ''}">${idx + 1}</span></td>
+                    <td><strong>${tm.team_name}</strong></td>
+                    <td style="font-weight: 700; color: #38bdf8;">${tm.expected_wins.toFixed(1)}승</td>
+                    <td style="color: var(--text-muted);">${tm.expected_losses.toFixed(1)}패</td>
+                    <td>[${tm.win_interval_90[0]}승 ~ ${tm.win_interval_90[1]}승]</td>
+                    <td>
+                        <div class="progress-cell">
+                            <div class="mini-bar"><div class="mini-fill-gold" style="width: ${tm.championship_prob}%;"></div></div>
+                            <span style="font-weight:700; color: #f59e0b;">${tm.championship_prob.toFixed(1)}%</span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="progress-cell">
+                            <div class="mini-bar"><div class="mini-fill-blue" style="width: ${tm.semifinals_bye_prob}%;"></div></div>
+                            <span style="font-weight:700; color: #60a5fa;">${tm.semifinals_bye_prob.toFixed(1)}%</span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="progress-cell">
+                            <div class="mini-bar"><div class="mini-fill-green" style="width: ${tm.playoff_prob}%;"></div></div>
+                            <span style="font-weight:700; color: #34d399;">${tm.playoff_prob.toFixed(1)}%</span>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // 5. Load Standings with Click-to-Inspect
+        async function loadStandings() {
+            const season = document.getElementById('standings-season').value;
+            const tbody = document.getElementById('standings-table-body');
+            tbody.innerHTML = '<tr><td colspan="13" style="text-align: center; padding: 2rem;"><span class="spinner"></span> 순위표 로딩 중...</td></tr>';
+
+            try {
+                const res = await fetch(`/api/v1/standings?season=${season}`);
+                if (!res.ok) throw new Error(res.statusText);
+                const data = await res.json();
+                tbody.innerHTML = '';
+                data.teams.forEach((t, i) => {
+                    const seed = data.playoff_seeds.find(s => s.team_id === t.team_id);
+                    const roundLabel = seed ? (seed.round === 'SEMIFINALS_BYE' ? '<span class="seed-bye">4강 직행 (1~2위)</span>' : seed.round === 'QUARTERFINALS' ? '<span class="seed-po">6강 PO (3~6위)</span>' : '<span class="seed-out">정규 탈락</span>') : '-';
+                    const tr = document.createElement('tr');
+                    tr.className = 'clickable-row';
+                    tr.title = `클릭 시 ${t.team_name}의 소속 선수별 예상 vs 실제 성적 비교표가 열립니다.`;
+                    tr.onclick = (e) => {
+                        openTeamRosterModal(t.team_id, t.team_name);
+                    };
+
+                    tr.innerHTML = `
+                        <td><span class="rank-badge ${i === 0 ? 'rank-1' : i === 1 ? 'rank-2' : i === 2 ? 'rank-3' : ''}">${i + 1}</span></td>
+                        <td>${roundLabel}</td>
+                        <td><strong style="color: #60a5fa; font-size: 0.95rem;">${t.team_name}</strong></td>
+                        <td style="color:#38bdf8; font-weight:700;">${t.projected_wins.toFixed(1)}승</td>
+                        <td style="color:var(--text-muted);">${t.projected_losses.toFixed(1)}패</td>
+                        <td>${(t.pythagorean_win_pct * 100).toFixed(1)}%</td>
+                        <td>${t.projected_ortg.toFixed(1)}</td>
+                        <td>${t.projected_drtg.toFixed(1)}</td>
+                        <td style="color: ${t.projected_net_rating >= 0 ? '#34d399' : '#f87171'}; font-weight:700;">${t.projected_net_rating >= 0 ? '+' : ''}${t.projected_net_rating.toFixed(2)}</td>
+                        <td>${t.projected_ppg.toFixed(1)}</td>
+                        <td>${t.projected_opp_ppg.toFixed(1)}</td>
+                        <td>${t.projected_pace.toFixed(1)}</td>
+                        <td>
+                            <button class="btn btn-sm" style="background: rgba(59, 130, 246, 0.15); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.3);">
+                                🔍 선수단 비교
+                            </button>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            } catch (e) {
+                tbody.innerHTML = `<tr><td colspan="13" style="text-align: center; color: var(--red); padding: 2rem;">데이터 로드 실패: ${e.message}</td></tr>`;
+            }
+        }
+
+        // 6. Team Roster Deep-Dive Modal (Actual vs Projected)
+        async function openTeamRosterModal(teamId, teamName) {
+            const season = document.getElementById('standings-season') ? document.getElementById('standings-season').value : '2026';
+            const modal = document.getElementById('modal-team');
+            const title = document.getElementById('team-modal-title');
+            const sub = document.getElementById('team-modal-sub');
+            const body = document.getElementById('team-modal-body');
+
+            title.textContent = `🏀 ${teamName} 선수단 상세 성적 비교`;
+            sub.textContent = `${season} 시즌 200분 정규화 예상 성적 vs 직전 시즌(2024-25) 실제 실측 데이터`;
+            body.innerHTML = '<div style="text-align: center; padding: 4rem;"><span class="spinner"></span> 구단 선수단 성적 데이터 연산 중...</div>';
+            modal.classList.add('active');
+
+            try {
+                const res = await fetch(`/api/v1/teams/${teamId}/projection?season=${season}`);
+                if (!res.ok) throw new Error(res.statusText);
+                currentModalTeamData = await res.json();
+                renderTeamModalContent(currentModalTeamData);
+            } catch (e) {
+                body.innerHTML = `<div style="text-align: center; color: var(--red); padding: 3rem;">로스터 데이터를 불러오지 못했습니다: ${e.message}</div>`;
+            }
+        }
+
+        function renderTeamModalContent(data) {
+            const body = document.getElementById('team-modal-body');
+            
+            // Header team summary stats
+            const summaryHtml = `
+                <div class="metrics-grid" style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin-bottom: 1.25rem;">
+                    <div class="metric-card">
+                        <div class="label">예상 성적</div>
+                        <div class="value" style="color: #60a5fa;">${data.projected_wins.toFixed(1)}승 ${data.projected_losses.toFixed(1)}패</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="label">피타고리안 승률</div>
+                        <div class="value">${(data.pythagorean_win_pct * 100).toFixed(1)}%</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="label">순 득실 마진 (Net)</div>
+                        <div class="value" style="color: ${data.projected_net_rating >= 0 ? '#34d399' : '#f87171'};">${data.projected_net_rating >= 0 ? '+' : ''}${data.projected_net_rating.toFixed(2)}</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="label">공격 레이팅 (ORtg)</div>
+                        <div class="value">${data.projected_ortg.toFixed(1)}</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="label">수비 레이팅 (DRtg)</div>
+                        <div class="value">${data.projected_drtg.toFixed(1)}</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="label">예상 득점 / 실점</div>
+                        <div class="value" style="font-size: 1.1rem; padding-top: 0.25rem;">${data.projected_ppg.toFixed(1)} / ${data.projected_opp_ppg.toFixed(1)}</div>
+                    </div>
+                </div>
+
+                <!-- Position filter inside modal -->
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;">
+                    <div style="display: flex; gap: 0.5rem; align-items: center;">
+                        <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;">포지션 필터:</span>
+                        <select id="modal-pos-filter" onchange="filterModalRoster()" style="padding: 0.35rem 0.6rem; font-size: 0.85rem;">
+                            <option value="">전체 포지션 (${data.roster.length}명)</option>
+                            <option value="GD">가드 (GD)</option>
+                            <option value="FW">포워드 (FW/FD)</option>
+                            <option value="C">센터 (C)</option>
+                        </select>
+                    </div>
+                    <div style="font-size: 0.8rem; color: var(--text-muted);">
+                        💡 <span class="diff-pos">+성적상승</span> / <span class="diff-neg">-성적하락</span> (직전 시즌 실측 대비 2026-27 예상치 변화량)
+                    </div>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th rowspan="2" class="sortable" onclick="handleModalSort('player_name')" style="vertical-align: middle;">선수명 <span class="sort-indicator" id="modal-sort-player_name">↕</span></th>
+                                <th rowspan="2" class="sortable" onclick="handleModalSort('position')" style="vertical-align: middle;">포지션 <span class="sort-indicator" id="modal-sort-position">↕</span></th>
+                                <th rowspan="2" class="sortable" onclick="handleModalSort('player_kind')" style="vertical-align: middle;">구분 <span class="sort-indicator" id="modal-sort-player_kind">↕</span></th>
+                                <th colspan="5" style="text-align: center; background: #172554; border-bottom: 1px solid rgba(255,255,255,0.1);">2026-27 예상 성적 (Projected)</th>
+                                <th colspan="4" style="text-align: center; background: #1e293b; border-bottom: 1px solid rgba(255,255,255,0.1);">직전 시즌 실제 성적 (Actual)</th>
+                                <th colspan="2" style="text-align: center; background: #0f172a; border-bottom: 1px solid rgba(255,255,255,0.1);">변화량 (Δ)</th>
+                                <th rowspan="2" class="sortable" onclick="handleModalSort('confidence_grade')" style="vertical-align: middle;">신뢰등급 <span class="sort-indicator" id="modal-sort-confidence_grade">↕</span></th>
+                                <th rowspan="2" style="vertical-align: middle;">상세</th>
+                            </tr>
+                            <tr>
+                                <th class="sortable sort-active" onclick="handleModalSort('normalized_mpg')" style="background: #172554;">예상 MPG <span class="sort-indicator" id="modal-sort-normalized_mpg">▼</span></th>
+                                <th class="sortable" onclick="handleModalSort('normalized_ppg')" style="background: #172554;">예상 PPG <span class="sort-indicator" id="modal-sort-normalized_ppg">↕</span></th>
+                                <th class="sortable" onclick="handleModalSort('normalized_rpg')" style="background: #172554;">예상 RPG <span class="sort-indicator" id="modal-sort-normalized_rpg">↕</span></th>
+                                <th class="sortable" onclick="handleModalSort('normalized_apg')" style="background: #172554;">예상 APG <span class="sort-indicator" id="modal-sort-normalized_apg">↕</span></th>
+                                <th class="sortable" onclick="handleModalSort('normalized_game_score')" style="background: #172554;">GameScore <span class="sort-indicator" id="modal-sort-normalized_game_score">↕</span></th>
+
+                                <th class="sortable" onclick="handleModalSort('actual_gp')" style="background: #1e293b;">실제 경기 <span class="sort-indicator" id="modal-sort-actual_gp">↕</span></th>
+                                <th class="sortable" onclick="handleModalSort('actual_mpg')" style="background: #1e293b;">실제 MPG <span class="sort-indicator" id="modal-sort-actual_mpg">↕</span></th>
+                                <th class="sortable" onclick="handleModalSort('actual_ppg')" style="background: #1e293b;">실제 PPG <span class="sort-indicator" id="modal-sort-actual_ppg">↕</span></th>
+                                <th class="sortable" onclick="handleModalSort('actual_rpg')" style="background: #1e293b;">실제 RPG <span class="sort-indicator" id="modal-sort-actual_rpg">↕</span></th>
+
+                                <th class="sortable" onclick="handleModalSort('diff_ppg')" style="background: #0f172a;">Δ 득점 <span class="sort-indicator" id="modal-sort-diff_ppg">↕</span></th>
+                                <th class="sortable" onclick="handleModalSort('diff_mpg')" style="background: #0f172a;">Δ 출전시간 <span class="sort-indicator" id="modal-sort-diff_mpg">↕</span></th>
+                            </tr>
+                        </thead>
+                        <tbody id="modal-roster-tbody"></tbody>
+                    </table>
+                </div>
+            `;
+            body.innerHTML = summaryHtml;
+            filterModalRoster();
+        }
+
+        let modalSortState = { key: 'normalized_mpg', dir: 'desc' };
+
+        function handleModalSort(key) {
+            if (modalSortState.key === key) {
+                modalSortState.dir = modalSortState.dir === 'desc' ? 'asc' : 'desc';
+            } else {
+                modalSortState.key = key;
+                modalSortState.dir = 'desc';
+            }
+            filterModalRoster();
+        }
+
+        function filterModalRoster() {
+            if (!currentModalTeamData) return;
+            const posFilter = document.getElementById('modal-pos-filter') ? document.getElementById('modal-pos-filter').value : '';
+            const tbody = document.getElementById('modal-roster-tbody');
+            tbody.innerHTML = '';
+
+            // Update sort indicators on modal headers
+            const modalCols = ['player_name', 'position', 'player_kind', 'normalized_mpg', 'normalized_ppg', 'normalized_rpg', 'normalized_apg', 'normalized_game_score', 'actual_gp', 'actual_mpg', 'actual_ppg', 'actual_rpg', 'diff_ppg', 'diff_mpg', 'confidence_grade'];
+            modalCols.forEach(col => {
+                const el = document.getElementById(`modal-sort-${col}`);
+                const th = el ? el.closest('th') : null;
+                if (el) {
+                    if (col === modalSortState.key) {
+                        el.textContent = modalSortState.dir === 'desc' ? '▼' : '▲';
+                        if (th) th.classList.add('sort-active');
+                    } else {
+                        el.textContent = '↕';
+                        if (th) th.classList.remove('sort-active');
+                    }
+                }
+            });
+
+            let list = currentModalTeamData.roster.filter(p => {
+                if (!posFilter) return true;
+                if (posFilter === 'FW') return p.position === 'FW' || p.position === 'FD';
+                return p.position === posFilter;
+            });
+
+            // Sort list
+            const { key, dir } = modalSortState;
+            list.sort((a, b) => {
+                let va, vb;
+                if (key === 'diff_ppg') {
+                    va = a.actual_gp > 0 ? a.normalized_ppg - a.actual_ppg : -999;
+                    vb = b.actual_gp > 0 ? b.normalized_ppg - b.actual_ppg : -999;
+                } else if (key === 'diff_mpg') {
+                    va = a.actual_gp > 0 ? a.normalized_mpg - a.actual_mpg : -999;
+                    vb = b.actual_gp > 0 ? b.normalized_mpg - b.actual_mpg : -999;
+                } else {
+                    va = a[key];
+                    vb = b[key];
+                }
+
+                if (typeof va === 'string' || typeof vb === 'string') {
+                    va = String(va || '');
+                    vb = String(vb || '');
+                    return dir === 'desc' ? vb.localeCompare(va, 'ko') : va.localeCompare(vb, 'ko');
+                }
+                va = (va !== undefined && va !== null) ? Number(va) : 0;
+                vb = (vb !== undefined && vb !== null) ? Number(vb) : 0;
+                return dir === 'desc' ? vb - va : va - vb;
+            });
+
+            list.forEach(p => {
+                const tr = document.createElement('tr');
+                tr.className = 'clickable-row';
+                tr.onclick = (e) => {
+                    if (e.target.tagName !== 'BUTTON') openPlayerModal(p.player_id);
+                };
+
+                const posClass = p.position === 'GD' ? 'pos-gd' : p.position === 'C' ? 'pos-c' : 'pos-fw';
+                const kindClass = p.player_kind === '1' ? 'kind-foreign' : p.player_kind === '2' ? 'kind-asia' : 'kind-domestic';
+                const kindLabel = p.player_kind === '1' ? '외국인' : p.player_kind === '2' ? '아시아' : '국내';
+
+                // Differences
+                let actualGpHtml = '-';
+                let actualMpgHtml = '-';
+                let actualPpgHtml = '-';
+                let actualRpgHtml = '-';
+                let diffPpgHtml = '<span class="diff-zero">-</span>';
+                let diffMpgHtml = '<span class="diff-zero">-</span>';
+
+                if (p.actual_gp > 0) {
+                    actualGpHtml = `${p.actual_gp}경기`;
+                    actualMpgHtml = `${p.actual_mpg.toFixed(1)}분`;
+                    actualPpgHtml = `${p.actual_ppg.toFixed(1)}p`;
+                    actualRpgHtml = `${p.actual_rpg.toFixed(1)}`;
+
+                    const dPPG = p.normalized_ppg - p.actual_ppg;
+                    const dMPG = p.normalized_mpg - p.actual_mpg;
+
+                    diffPpgHtml = dPPG > 0 ? `<span class="diff-pos">+${dPPG.toFixed(1)}p</span>` :
+                                  dPPG < 0 ? `<span class="diff-neg">${dPPG.toFixed(1)}p</span>` : `<span class="diff-zero">0.0p</span>`;
+
+                    diffMpgHtml = dMPG > 0 ? `<span class="diff-pos">+${dMPG.toFixed(1)}분</span>` :
+                                  dMPG < 0 ? `<span class="diff-neg">${dMPG.toFixed(1)}분</span>` : `<span class="diff-zero">0.0분</span>`;
+                } else {
+                    actualGpHtml = '<span style="color:var(--text-muted); font-size:0.78rem;">신규/해외</span>';
+                }
+
+                tr.innerHTML = `
+                    <td><strong>${p.player_name}</strong></td>
+                    <td><span class="pos-tag ${posClass}">${p.position}</span></td>
+                    <td><span class="${kindClass}">${kindLabel}</span></td>
+
+                    <td style="color:#38bdf8; font-weight:700;">${p.normalized_mpg.toFixed(1)}분</td>
+                    <td style="font-weight:700; color:#f8fafc;">${p.normalized_ppg.toFixed(1)}p</td>
+                    <td>${p.normalized_rpg.toFixed(1)}</td>
+                    <td>${p.normalized_apg.toFixed(1)}</td>
+                    <td style="color:#fbbf24; font-weight:600;">${p.normalized_game_score.toFixed(1)}</td>
+
+                    <td style="color:var(--text-muted);">${actualGpHtml}</td>
+                    <td style="color:var(--text-muted);">${actualMpgHtml}</td>
+                    <td style="color:var(--text-muted);">${actualPpgHtml}</td>
+                    <td style="color:var(--text-muted);">${actualRpgHtml}</td>
+
+                    <td>${diffPpgHtml}</td>
+                    <td>${diffMpgHtml}</td>
+
+                    <td><span class="badge ${p.confidence_grade === 'GRADE_A' ? 'badge-live' : 'badge-version'}">${p.confidence_grade || 'B'}</span></td>
+                    <td>
+                        <button class="btn btn-sm" onclick="openPlayerModal('${p.player_id}')">
+                            상세
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // 7. Open Player Modal
+        async function openPlayerModal(playerId) {
+            const season = document.getElementById('player-season') ? document.getElementById('player-season').value : '2026';
+            const modal = document.getElementById('modal-player');
+            const title = document.getElementById('player-modal-title');
+            const sub = document.getElementById('player-modal-sub');
+            const body = document.getElementById('player-modal-body');
+
+            title.textContent = `👤 선수 정밀 프로젝션 분석`;
+            body.innerHTML = '<div style="text-align: center; padding: 4rem;"><span class="spinner"></span> 선수 프로젝션 데이터 연산 중...</div>';
+            modal.classList.add('active');
+
+            try {
+                const res = await fetch(`/api/v1/players/${playerId}/projection?season=${season}`);
+                if (!res.ok) throw new Error(res.statusText);
+                const p = await res.json();
+
+                title.textContent = `👤 ${p.player_name} 정밀 프로젝션`;
+                sub.textContent = `선수 ID: ${p.player_id} | 나이: 만 ${p.age_at_season || '-'}세 | 팀: ${p.team_id || '-'}`;
+
+                let flagsHtml = '';
+                (p.metadata.status_flags || []).forEach(f => {
+                    flagsHtml += `<span class="badge" style="background: rgba(255,255,255,0.06); color: var(--text-muted);">${f}</span>`;
+                });
+
+                const ibodyHtml = `
+                    <tr>
+                        <td><strong>득점 (PTS)</strong></td>
+                        <td style="color: #60a5fa; font-weight:700;">${p.projected_ppg.toFixed(1)}p</td>
+                        <td>${p.ppg_intervals ? `[${p.ppg_intervals.interval_80.lower.toFixed(1)} ~ ${p.ppg_intervals.interval_80.upper.toFixed(1)}]` : '-'}</td>
+                        <td>${p.ppg_intervals ? `[${p.ppg_intervals.interval_90.lower.toFixed(1)} ~ ${p.ppg_intervals.interval_90.upper.toFixed(1)}]` : '-'}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>리바운드 (REB)</strong></td>
+                        <td style="color: #34d399; font-weight:700;">${p.projected_rpg.toFixed(1)}</td>
+                        <td>${p.rpg_intervals ? `[${p.rpg_intervals.interval_80.lower.toFixed(1)} ~ ${p.rpg_intervals.interval_80.upper.toFixed(1)}]` : '-'}</td>
+                        <td>${p.rpg_intervals ? `[${p.rpg_intervals.interval_90.lower.toFixed(1)} ~ ${p.rpg_intervals.interval_90.upper.toFixed(1)}]` : '-'}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>어시스트 (AST)</strong></td>
+                        <td style="color: #fbbf24; font-weight:700;">${p.projected_apg.toFixed(1)}</td>
+                        <td>${p.apg_intervals ? `[${p.apg_intervals.interval_80.lower.toFixed(1)} ~ ${p.apg_intervals.interval_80.upper.toFixed(1)}]` : '-'}</td>
+                        <td>${p.apg_intervals ? `[${p.apg_intervals.interval_90.lower.toFixed(1)} ~ ${p.apg_intervals.interval_90.upper.toFixed(1)}]` : '-'}</td>
+                    </tr>
+                `;
+
+                body.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;">
+                        <div>
+                            <span style="font-size: 1.6rem; font-weight: 800;">${p.player_name}</span>
+                            <span style="font-size: 0.9rem; color: var(--text-muted); margin-left: 0.5rem;">포지션: ${p.position || '-'} | 출전기회: ${p.projected_mpg.toFixed(1)}분</span>
+                        </div>
+                        <span class="badge ${p.metadata.confidence_grade === 'GRADE_A' ? 'badge-live' : 'badge-version'}">${p.metadata.confidence_grade}</span>
+                    </div>
+
+                    <div style="display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 1.25rem;">
+                        ${flagsHtml}
+                    </div>
+
+                    <div class="metrics-grid" style="grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); margin-bottom: 1.5rem;">
+                        <div class="metric-card"><div class="label">예상 득점 (PPG)</div><div class="value" style="color: #60a5fa;">${p.projected_ppg.toFixed(1)}</div></div>
+                        <div class="metric-card"><div class="label">출전시간 (MPG)</div><div class="value">${p.projected_mpg.toFixed(1)}</div></div>
+                        <div class="metric-card"><div class="label">리바운드 (RPG)</div><div class="value">${p.projected_rpg.toFixed(1)}</div></div>
+                        <div class="metric-card"><div class="label">어시스트 (APG)</div><div class="value">${p.projected_apg.toFixed(1)}</div></div>
+                        <div class="metric-card"><div class="label">스틸 (SPG)</div><div class="value">${p.projected_spg.toFixed(1)}</div></div>
+                        <div class="metric-card"><div class="label">블록 (BPG)</div><div class="value">${p.projected_bpg.toFixed(1)}</div></div>
+                        <div class="metric-card"><div class="label">3점 성공 (3PM)</div><div class="value">${p.projected_3pm.toFixed(1)}</div></div>
+                        <div class="metric-card"><div class="label">분당 득점력</div><div class="value" style="font-size: 1.2rem;">${p.rate_per_min_pts.toFixed(3)}</div></div>
+                    </div>
+
+                    <div class="card-title" style="font-size: 0.95rem; margin-bottom: 0.75rem;">컨포멀 비모수 80% / 90% 예측 구간</div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>지표</th>
+                                    <th>예측 평균치</th>
+                                    <th>80% 신뢰 구간 (하한 ~ 상한)</th>
+                                    <th>90% 신뢰 구간 (하한 ~ 상한)</th>
+                                </tr>
+                            </thead>
+                            <tbody>${ibodyHtml}</tbody>
+                        </table>
+                    </div>
+
+                    <div style="margin-top: 1.5rem; text-align: right;">
+                        <button class="btn" onclick="goToPlayerTab('${p.player_id}')">선수 프로젝션 탭에서 열기 &rarr;</button>
+                    </div>
+                `;
+            } catch (e) {
+                body.innerHTML = `<div style="text-align: center; color: var(--red); padding: 3rem;">선수 데이터를 불러오지 못했습니다: ${e.message}</div>`;
+            }
+        }
+
+        function goToPlayerTab(playerId) {
+            closeModal('modal-player');
+            closeModal('modal-team');
+            switchTab('player');
+
+            // Reset filters in player tab so player is selected
+            document.getElementById('player-tab-search').value = '';
+            document.getElementById('player-tab-team').value = '';
+            document.getElementById('player-tab-pos').value = '';
+            filterPlayerDropdown();
+
+            const sel = document.getElementById('player-select');
+            sel.value = playerId;
+            loadPlayerProjection();
+        }
+
+        // 8. Load Player Tab Projection
+        async function loadPlayerProjection() {
+            const pid = document.getElementById('player-select').value;
+            const season = document.getElementById('player-season').value;
+            if (!pid) { alert('선수를 선택해 주세요.'); return; }
+
+            try {
+                const res = await fetch(`/api/v1/players/${pid}/projection?season=${season}`);
+                if (!res.ok) {
+                    const err = await res.json();
+                    alert('선수 분석 실패: ' + (err.error || res.statusText));
+                    return;
+                }
+                const p = await res.json();
+                document.getElementById('player-result').style.display = 'block';
+                document.getElementById('p-name').textContent = p.player_name;
+                document.getElementById('p-sub').textContent = `ID: ${p.player_id} | 나이: 만 ${p.age_at_season || '-'}세 | 팀: ${p.team_id || '-'}`;
+                document.getElementById('p-grade-badge').innerHTML = `<span class="badge ${p.metadata.confidence_grade === 'GRADE_A' ? 'badge-live' : 'badge-version'}">${p.metadata.confidence_grade}</span>`;
+
+                const flagsWrap = document.getElementById('p-flags');
+                flagsWrap.innerHTML = '';
+                (p.metadata.status_flags || []).forEach(f => {
+                    flagsWrap.innerHTML += `<span class="badge" style="background: rgba(255,255,255,0.06); color: var(--text-muted);">${f}</span>`;
+                });
+
+                document.getElementById('p-ppg').textContent = p.projected_ppg.toFixed(1);
+                document.getElementById('p-mpg').textContent = p.projected_mpg.toFixed(1);
+                document.getElementById('p-rpg').textContent = p.projected_rpg.toFixed(1);
+                document.getElementById('p-apg').textContent = p.projected_apg.toFixed(1);
+                document.getElementById('p-spg').textContent = p.projected_spg.toFixed(1);
+                document.getElementById('p-bpg').textContent = p.projected_bpg.toFixed(1);
+                document.getElementById('p-3pm').textContent = p.projected_3pm.toFixed(1);
+                document.getElementById('p-rpm').textContent = p.rate_per_min_pts.toFixed(3);
+
+                const ibody = document.getElementById('p-intervals-body');
+                ibody.innerHTML = '';
+                const rows = [
+                    {label: '득점 (PTS)', avg: p.projected_ppg, i: p.ppg_intervals},
+                    {label: '리바운드 (REB)', avg: p.projected_rpg, i: p.rpg_intervals},
+                    {label: '어시스트 (AST)', avg: p.projected_apg, i: p.apg_intervals}
+                ];
+                rows.forEach(r => {
+                    const i80 = r.i ? `[${r.i.interval_80.lower.toFixed(1)} ~ ${r.i.interval_80.upper.toFixed(1)}]` : '-';
+                    const i90 = r.i ? `[${r.i.interval_90.lower.toFixed(1)} ~ ${r.i.interval_90.upper.toFixed(1)}]` : '-';
+                    ibody.innerHTML += `<tr><td><strong>${r.label}</strong></td><td style="font-weight:700;">${r.avg.toFixed(1)}</td><td>${i80}</td><td>${i90}</td></tr>`;
+                });
+            } catch (e) {
+                alert('선수 데이터 로드 실패: ' + e.message);
+            }
+        }
+
+        // 9. Load Team 200-min Roster with interactive column sorting
+        let currentRosterData = null;
+        let rosterSortState = { key: 'normalized_mpg', dir: 'desc' };
+
+        function handleRosterSort(key) {
+            if (rosterSortState.key === key) {
+                rosterSortState.dir = rosterSortState.dir === 'desc' ? 'asc' : 'desc';
+            } else {
+                rosterSortState.key = key;
+                rosterSortState.dir = 'desc';
+            }
+            renderRosterRows();
+        }
+
+        async function loadTeamRoster() {
+            const tid = document.getElementById('roster-team').value;
+            const season = document.getElementById('roster-season').value;
+            const tbody = document.getElementById('roster-table-body');
+            tbody.innerHTML = '<tr><td colspan="13" style="text-align: center; padding: 2rem;"><span class="spinner"></span> 로스터 연산 중...</td></tr>';
+
+            try {
+                const res = await fetch(`/api/v1/teams/${tid}/projection?season=${season}`);
+                if (!res.ok) throw new Error(res.statusText);
+                currentRosterData = await res.json();
+                renderRosterRows();
+            } catch (e) {
+                tbody.innerHTML = `<tr><td colspan="13" style="text-align: center; color: var(--red); padding: 2rem;">로스터 로드 실패: ${e.message}</td></tr>`;
+            }
+        }
+
+        function renderRosterRows() {
+            if (!currentRosterData || !currentRosterData.roster) return;
+            const tbody = document.getElementById('roster-table-body');
+            tbody.innerHTML = '';
+
+            const { key, dir } = rosterSortState;
+
+            // Update sort indicators on headers
+            const cols = ['player_name', 'position', 'player_kind', 'normalized_mpg', 'raw_mpg', 'normalized_ppg', 'normalized_rpg', 'normalized_apg', 'normalized_spg', 'normalized_bpg', 'normalized_3pm', 'normalized_game_score', 'confidence_grade'];
+            cols.forEach(col => {
+                const el = document.getElementById(`roster-sort-${col}`);
+                const th = el ? el.closest('th') : null;
+                if (el) {
+                    if (col === key) {
+                        el.textContent = dir === 'desc' ? '▼' : '▲';
+                        if (th) th.classList.add('sort-active');
+                    } else {
+                        el.textContent = '↕';
+                        if (th) th.classList.remove('sort-active');
+                    }
+                }
+            });
+
+            const colNameMap = {
+                'player_name': '선수명', 'position': '포지션', 'player_kind': '구분',
+                'normalized_mpg': '정규화 MPG', 'raw_mpg': '원시 MPG', 'normalized_ppg': '예상 PPG',
+                'normalized_rpg': '예상 RPG', 'normalized_apg': '예상 APG', 'normalized_spg': '예상 SPG',
+                'normalized_bpg': '예상 BPG', 'normalized_3pm': '예상 3PM', 'normalized_game_score': 'GameScore',
+                'confidence_grade': '신뢰 등급'
+            };
+            const statusEl = document.getElementById('roster-sort-status');
+            if (statusEl) {
+                statusEl.textContent = `정렬: ${colNameMap[key] || key} (${dir === 'desc' ? '내림차순 ▼' : '오름차순 ▲'})`;
+            }
+
+            const sorted = [...currentRosterData.roster].sort((a, b) => {
+                let va = a[key], vb = b[key];
+                if (typeof va === 'string' || typeof vb === 'string') {
+                    va = String(va || '');
+                    vb = String(vb || '');
+                    return dir === 'desc' ? vb.localeCompare(va, 'ko') : va.localeCompare(vb, 'ko');
+                }
+                va = (va !== undefined && va !== null) ? Number(va) : 0;
+                vb = (vb !== undefined && vb !== null) ? Number(vb) : 0;
+                return dir === 'desc' ? vb - va : va - vb;
+            });
+
+            sorted.forEach(p => {
+                const tr = document.createElement('tr');
+                tr.className = 'clickable-row';
+                tr.onclick = (e) => {
+                    if (e.target.tagName !== 'BUTTON') openPlayerModal(p.player_id);
+                };
+
+                const posClass = p.position === 'GD' ? 'pos-gd' : p.position === 'C' ? 'pos-c' : 'pos-fw';
+                const kindClass = p.player_kind === '1' ? 'kind-foreign' : p.player_kind === '2' ? 'kind-asia' : 'kind-domestic';
+                const kindLabel = p.player_kind === '1' ? '외국인' : p.player_kind === '2' ? '아시아' : '국내';
+
+                tr.innerHTML = `
+                    <td><strong>${p.player_name}</strong></td>
+                    <td><span class="pos-tag ${posClass}">${p.position}</span></td>
+                    <td><span class="${kindClass}">${kindLabel}</span></td>
+                    <td style="color:#38bdf8; font-weight:700;">${p.normalized_mpg.toFixed(1)}분</td>
+                    <td style="color:var(--text-muted);">${p.raw_mpg.toFixed(1)}분</td>
+                    <td style="font-weight:700; color:#f8fafc;">${p.normalized_ppg.toFixed(1)}p</td>
+                    <td>${p.normalized_rpg.toFixed(1)}</td>
+                    <td>${p.normalized_apg.toFixed(1)}</td>
+                    <td>${p.normalized_spg.toFixed(1)}</td>
+                    <td>${p.normalized_bpg.toFixed(1)}</td>
+                    <td>${p.normalized_3pm.toFixed(1)}</td>
+                    <td style="color:#fbbf24; font-weight:600;">${p.normalized_game_score.toFixed(1)}</td>
+                    <td><span class="badge badge-version">${p.confidence_grade || 'B'}</span></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // 10. Console API Test
+        async function testAPI(endpoint) {
+            const out = document.getElementById('console-output');
+            out.textContent = `Fetching ${endpoint} ...`;
+            try {
+                const res = await fetch(endpoint);
+                const json = await res.json();
+                out.textContent = JSON.stringify(json, null, 2);
+            } catch (e) {
+                out.textContent = `Error: ${e.message}`;
+            }
+        }
+
+        // Init on Load
+        window.addEventListener('DOMContentLoaded', () => {
+            initSelectors();
+            loadPlayersList();
+            runGameSim();
+        });
+    </script>
+</body>
+</html>

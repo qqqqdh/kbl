@@ -1,0 +1,83 @@
+{
+  "n_samples": 896,
+  "comparison": {
+    "mean_oliver_usg": 18.88,
+    "mean_heuristic_usg": 112.31,
+    "mean_difference": 93.43,
+    "std_difference": 33.75,
+    "mean_ratio_heuristic_over_oliver": 5.949,
+    "correlation": 0.9992
+  },
+  "top_load_leaders": [
+    {
+      "player_name": "론데 홀리스 제퍼슨",
+      "season": 2022,
+      "min": 435.75,
+      "usg_oliver": 45.63,
+      "load_40m": 37.05
+    },
+    {
+      "player_name": "닉 미네라스",
+      "season": 2020,
+      "min": 812.52,
+      "usg_oliver": 42.14,
+      "load_40m": 36.48
+    },
+    {
+      "player_name": "토마스 로빈슨",
+      "season": 2021,
+      "min": 345.73,
+      "usg_oliver": 42.34,
+      "load_40m": 36.36
+    },
+    {
+      "player_name": "베니 보트라이트",
+      "season": 2025,
+      "min": 284.42,
+      "usg_oliver": 44.01,
+      "load_40m": 35.96
+    },
+    {
+      "player_name": "다랄 윌리스",
+      "season": 2022,
+      "min": 246.17,
+      "usg_oliver": 41.96,
+      "load_40m": 34.95
+    },
+    {
+      "player_name": "조니 오브라이언트",
+      "season": 2024,
+      "min": 459.95,
+      "usg_oliver": 40.45,
+      "load_40m": 34.3
+    },
+    {
+      "player_name": "얀테 메이튼",
+      "season": 2021,
+      "min": 145.07,
+      "usg_oliver": 38.56,
+      "load_40m": 33.21
+    },
+    {
+      "player_name": "게이지 프림",
+      "season": 2024,
+      "min": 1110.02,
+      "usg_oliver": 37.85,
+      "load_40m": 32.98
+    },
+    {
+      "player_name": "조나단 모트리",
+      "season": 2020,
+      "min": 333.08,
+      "usg_oliver": 39.25,
+      "load_40m": 32.89
+    },
+    {
+      "player_name": "데빈 윌리엄스",
+      "season": 2020,
+      "min": 325.13,
+      "usg_oliver": 38.39,
+      "load_40m": 32.82
+    }
+  ]
+}

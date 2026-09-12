@@ -1,0 +1,28 @@
+Team: 서울 삼성 썬더스
+Projected Wins: 32.9 | Losses: 21.1
+PPG: 82.0 | OppPPG: 78.8
+ORtg: 113.1 | DRtg: 108.7 | NetRating: 4.39
+Pace: 72.4 | WinPct: 0.610
+-----------------------------------------------------------------
+앤드류 니콜슨      | normMPG=36.0 | normPPG=28.8 | rawMPG=23.3 | GP=46.9 | Kind=1        | Rate=0.799
+이원석          | normMPG=16.9 | normPPG= 6.5 | rawMPG=24.2 | GP=42.6 | Kind=0        | Rate=0.388
+이대성          | normMPG=16.6 | normPPG= 7.5 | rawMPG=23.8 | GP=15.7 | Kind=0        | Rate=0.456
+신동혁          | normMPG=15.2 | normPPG= 4.6 | rawMPG=22.4 | GP=28.2 | Kind=0        | Rate=0.304
+저스틴 구탕       | normMPG=12.1 | normPPG= 5.4 | rawMPG=18.8 | GP=49.4 | Kind=2        | Rate=0.448
+최성모          | normMPG=11.6 | normPPG= 3.5 | rawMPG=18.3 | GP=44.0 | Kind=0        | Rate=0.304
+이관희          | normMPG=11.3 | normPPG= 4.6 | rawMPG=17.9 | GP=47.4 | Kind=0        | Rate=0.411
+한호빈          | normMPG=10.8 | normPPG= 2.7 | rawMPG=17.4 | GP=42.5 | Kind=0        | Rate=0.248
+최현민          | normMPG=10.2 | normPPG= 2.7 | rawMPG=16.6 | GP=44.9 | Kind=0        | Rate=0.266
+이동엽          | normMPG= 9.5 | normPPG= 2.3 | rawMPG=15.8 | GP=28.4 | Kind=0        | Rate=0.238
+이근휘          | normMPG= 9.2 | normPPG= 2.9 | rawMPG=15.3 | GP=51.2 | Kind=0        | Rate=0.320
+차민석          | normMPG= 7.8 | normPPG= 2.1 | rawMPG=13.6 | GP=24.7 | Kind=0        | Rate=0.278
+최승욱          | normMPG= 6.8 | normPPG= 1.7 | rawMPG=12.4 | GP=41.4 | Kind=0        | Rate=0.252
+이원대          | normMPG= 4.5 | normPPG= 0.8 | rawMPG= 9.0 | GP=26.3 | Kind=0        | Rate=0.192
+박승재          | normMPG= 4.1 | normPPG= 1.1 | rawMPG= 8.5 | GP=36.7 | Kind=0        | Rate=0.275
+윤성원          | normMPG= 4.1 | normPPG= 1.3 | rawMPG= 8.5 | GP=30.8 | Kind=0        | Rate=0.309
+조준희          | normMPG= 2.2 | normPPG= 0.7 | rawMPG= 5.4 | GP=12.5 | Kind=0        | Rate=0.317
+김한솔          | normMPG= 2.2 | normPPG= 0.7 | rawMPG= 5.3 | GP= 7.5 | Kind=0        | Rate=0.331
+김진용          | normMPG= 2.1 | normPPG= 0.8 | rawMPG= 5.1 | GP= 6.5 | Kind=0        | Rate=0.385
+김근현          | normMPG= 1.0 | normPPG= 0.3 | rawMPG= 2.1 | GP= 5.2 | Kind=0        | Rate=0.333
+임동언          | normMPG= 1.0 | normPPG= 0.3 | rawMPG= 2.5 | GP=13.4 | Kind=0        | Rate=0.315
+황영찬          | normMPG= 1.0 | normPPG= 0.3 | rawMPG= 2.9 | GP=12.7 | Kind=0        | Rate=0.337

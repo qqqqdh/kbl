@@ -1,0 +1,577 @@
+{
+  "version": "gamescore-nextseason-v0.1",
+  "generated_at": "2026-09-12T10:11:42.129350+00:00",
+  "source": "C:\\Users\\user\\Desktop\\kbl\\output\\game_score_research\\season_scores.json",
+  "source_sha256": "86f486e85ce57c399aeb7cbd54b9665534e76872da702e3e26146257e072e932",
+  "purpose": "Research-only next-season validation of Game Score/40 incremental information.",
+  "thresholds": [
+    {
+      "min_prior_minutes": 250,
+      "pair_count": 457,
+      "direct_carry_forward": {
+        "target_gmsc40": {
+          "n": 457,
+          "mae": 2.6703642553755293,
+          "rmse": 3.9757271121757616,
+          "median_absolute_error": 1.9724345580400673,
+          "bias_prediction_minus_actual": 1.129376575006108,
+          "spearman_prediction_actual": 0.747709095773652
+        },
+        "target_ppg": {
+          "n": 457,
+          "mae": 2.209208514296002,
+          "rmse": 2.965016784655157,
+          "median_absolute_error": 1.6126255380200858,
+          "bias_prediction_minus_actual": 0.6976892005999916,
+          "spearman_prediction_actual": 0.7899339206318322
+        },
+        "target_mpg": {
+          "n": 457,
+          "mae": 4.767238568814272,
+          "rmse": 6.159191376170432,
+          "median_absolute_error": 3.7115740740740737,
+          "bias_prediction_minus_actual": 1.5192013410571241,
+          "spearman_prediction_actual": 0.7196342172172382
+        }
+      },
+      "expanding_window_primary": {
+        "target": "next-season Game Score/40",
+        "folds": [
+          {
+            "target_season": 2022,
+            "training_pairs": 97,
+            "test_pairs": 88,
+            "models": {
+              "mean_only": {
+                "n": 88,
+                "mae": 4.044161897736866,
+                "rmse": 5.475509121314055,
+                "median_absolute_error": 2.8295459650843737,
+                "bias_prediction_minus_actual": -0.26986459071194163,
+                "spearman_prediction_actual": null
+              },
+              "carry_forward_gmsc40": {
+                "n": 88,
+                "mae": 2.3607547562676583,
+                "rmse": 3.536489221756649,
+                "median_absolute_error": 1.8446568839734048,
+                "bias_prediction_minus_actual": 0.910504030530549,
+                "spearman_prediction_actual": 0.7696805325631363
+              },
+              "prior_gmsc40_ols": {
+                "n": 88,
+                "mae": 2.2770723309098275,
+                "rmse": 3.4544801198330712,
+                "median_absolute_error": 1.4807020415045966,
+                "bias_prediction_minus_actual": -0.3638635680498426,
+                "spearman_prediction_actual": 0.7696805325631363
+              },
+              "simple_pts40_mpg": {
+                "n": 88,
+                "mae": 2.682343682428978,
+                "rmse": 3.7079817240322317,
+                "median_absolute_error": 2.035450544331294,
+                "bias_prediction_minus_actual": -0.36005044246465245,
+                "spearman_prediction_actual": 0.7264978338205771
+              },
+              "simple_plus_gmsc40": {
+                "n": 88,
+                "mae": 2.30042543873675,
+                "rmse": 3.4664992030990938,
+                "median_absolute_error": 1.616999509007175,
+                "bias_prediction_minus_actual": -0.3593054599163541,
+                "spearman_prediction_actual": 0.7631819942939665
+              }
+            }
+          },
+          {
+            "target_season": 2023,
+            "training_pairs": 185,
+            "test_pairs": 89,
+            "models": {
+              "mean_only": {
+                "n": 89,
+                "mae": 4.12902353452637,
+                "rmse": 5.831057714273508,
+                "median_absolute_error": 2.8453445229009873,
+                "bias_prediction_minus_actual": -0.8860490273506645,
+                "spearman_prediction_actual": null
+              },
+              "carry_forward_gmsc40": {
+                "n": 89,
+                "mae": 2.549482401608512,
+                "rmse": 3.464461106776772,
+                "median_absolute_error": 1.9431856779203862,
+                "bias_prediction_minus_actual": 0.3089733956467262,
+                "spearman_prediction_actual": 0.7805924412665985
+              },
+              "prior_gmsc40_ols": {
+                "n": 89,
+                "mae": 2.6866800633931454,
+                "rmse": 3.4989778859822294,
+                "median_absolute_error": 2.3127307045326413,
+                "bias_prediction_minus_actual": -0.8081214091753286,
+                "spearman_prediction_actual": 0.7805924412665985
+              },
+              "simple_pts40_mpg": {
+                "n": 89,
+                "mae": 3.1480834612700943,
+                "rmse": 4.192825664506827,
+                "median_absolute_error": 2.1313046876986554,
+                "bias_prediction_minus_actual": -0.7416725334313274,
+                "spearman_prediction_actual": 0.6980932924753149
+              },
+              "simple_plus_gmsc40": {
+                "n": 89,
+                "mae": 2.6916711349733253,
+                "rmse": 3.5275929951650933,
+                "median_absolute_error": 2.1037870249990203,
+                "bias_prediction_minus_actual": -0.7575158580446963,
+                "spearman_prediction_actual": 0.7718760640108955
+              }
+            }
+          },
+          {
+            "target_season": 2024,
+            "training_pairs": 274,
+            "test_pairs": 92,
+            "models": {
+              "mean_only": {
+                "n": 92,
+                "mae": 4.239902601228562,
+                "rmse": 6.034037231642061,
+                "median_absolute_error": 3.206094955292314,
+                "bias_prediction_minus_actual": 0.5941566714970752,
+                "spearman_prediction_actual": null
+              },
+              "carry_forward_gmsc40": {
+                "n": 92,
+                "mae": 2.7046706598768844,
+                "rmse": 3.8729667220065926,
+                "median_absolute_error": 2.1952672481524864,
+                "bias_prediction_minus_actual": 1.899422484207729,
+                "spearman_prediction_actual": 0.7958324984972952
+              },
+              "prior_gmsc40_ols": {
+                "n": 92,
+                "mae": 2.4514289536437563,
+                "rmse": 3.5529880438858767,
+                "median_absolute_error": 1.7407254946569104,
+                "bias_prediction_minus_actual": 1.0049623607015787,
+                "spearman_prediction_actual": 0.7958324984972952
+              },
+              "simple_pts40_mpg": {
+                "n": 92,
+                "mae": 2.861331894886934,
+                "rmse": 4.070078734414615,
+                "median_absolute_error": 2.106049409816174,
+                "bias_prediction_minus_actual": 0.9984028769000277,
+                "spearman_prediction_actual": 0.7220073054575159
+              },
+              "simple_plus_gmsc40": {
+                "n": 92,
+                "mae": 2.5368165442500232,
+                "rmse": 3.581220147856262,
+                "median_absolute_error": 1.8767944267656818,
+                "bias_prediction_minus_actual": 1.032142927458917,
+                "spearman_prediction_actual": 0.7881725567560071
+              }
+            }
+          },
+          {
+            "target_season": 2025,
+            "training_pairs": 366,
+            "test_pairs": 91,
+            "models": {
+              "mean_only": {
+                "n": 91,
+                "mae": 3.9807577437870303,
+                "rmse": 5.21728509942191,
+                "median_absolute_error": 2.936555974159784,
+                "bias_prediction_minus_actual": 0.6909248283380877,
+                "spearman_prediction_actual": null
+              },
+              "carry_forward_gmsc40": {
+                "n": 91,
+                "mae": 2.5083934025767216,
+                "rmse": 3.2033451854884367,
+                "median_absolute_error": 2.276658831969023,
+                "bias_prediction_minus_actual": 1.194791007109278,
+                "spearman_prediction_actual": 0.7433030737378563
+              },
+              "prior_gmsc40_ols": {
+                "n": 91,
+                "mae": 2.28040675856883,
+                "rmse": 2.9169781245346327,
+                "median_absolute_error": 1.9150975851736156,
+                "bias_prediction_minus_actual": 0.12929487676755563,
+                "spearman_prediction_actual": 0.7433030737378563
+              },
+              "simple_pts40_mpg": {
+                "n": 91,
+                "mae": 2.4014765904738407,
+                "rmse": 3.1321361230923146,
+                "median_absolute_error": 1.758183982863164,
+                "bias_prediction_minus_actual": 0.3555728454481573,
+                "spearman_prediction_actual": 0.7290492116579073
+              },
+              "simple_plus_gmsc40": {
+                "n": 91,
+                "mae": 2.228187412464412,
+                "rmse": 2.846676878304262,
+                "median_absolute_error": 1.9524259993283124,
+                "bias_prediction_minus_actual": 0.14364982284784505,
+                "spearman_prediction_actual": 0.7573817486860965
+              }
+            }
+          }
+        ],
+        "pooled": {
+          "mean_only": {
+            "n": 360,
+            "mae": 4.099137043253719,
+            "rmse": 5.649770137766831,
+            "median_absolute_error": 2.998554688693195,
+            "bias_prediction_minus_actual": 0.04147257149899137,
+            "spearman_prediction_actual": -0.044652824819547944
+          },
+          "carry_forward_gmsc40": {
+            "n": 360,
+            "mae": 2.5326218128829625,
+            "rmse": 3.5286894067404715,
+            "median_absolute_error": 2.042315398352405,
+            "bias_prediction_minus_actual": 1.086377325259173,
+            "spearman_prediction_actual": 0.77482105057395
+          },
+          "prior_gmsc40_ols": {
+            "n": 360,
+            "mae": 2.423737137575122,
+            "rmse": 3.364617903091318,
+            "median_absolute_error": 1.9167622265748192,
+            "bias_prediction_minus_actual": 0.000776587681673334,
+            "spearman_prediction_actual": 0.771817169371163
+          },
+          "simple_pts40_mpg": {
+            "n": 360,
+            "mae": 2.772229378248628,
+            "rmse": 3.797400168760715,
+            "median_absolute_error": 2.0471167064191755,
+            "bias_prediction_minus_actual": 0.07365805332863141,
+            "spearman_prediction_actual": 0.7216807228450838
+          },
+          "simple_plus_gmsc40": {
+            "n": 360,
+            "mae": 2.439300961740899,
+            "rmse": 3.3674536804907795,
+            "median_absolute_error": 1.899178856318768,
+            "bias_prediction_minus_actual": 0.024976364907658657,
+            "spearman_prediction_actual": 0.7710188093015122
+          }
+        },
+        "gmsc40_added_to_pts40_mpg": {
+          "mean_difference_B_minus_A": -0.33292841650772864,
+          "bootstrap_ci95_B_minus_A": [
+            -0.4907974056323754,
+            -0.1804839833480063
+          ],
+          "resamples": 2000
+        }
+      }
+    },
+    {
+      "min_prior_minutes": 500,
+      "pair_count": 352,
+      "direct_carry_forward": {
+        "target_gmsc40": {
+          "n": 352,
+          "mae": 2.3869246436833187,
+          "rmse": 3.4168458967954414,
+          "median_absolute_error": 1.788680897198888,
+          "bias_prediction_minus_actual": 0.9414492364076452,
+          "spearman_prediction_actual": 0.7608224322105341
+        },
+        "target_ppg": {
+          "n": 352,
+          "mae": 2.353202890552995,
+          "rmse": 3.122716783839605,
+          "median_absolute_error": 1.7698981239782732,
+          "bias_prediction_minus_actual": 0.8233632499490935,
+          "spearman_prediction_actual": 0.7719622358660834
+        },
+        "target_mpg": {
+          "n": 352,
+          "mae": 4.690252864218908,
+          "rmse": 6.051215166494572,
+          "median_absolute_error": 3.6263329263329256,
+          "bias_prediction_minus_actual": 1.6998690071237144,
+          "spearman_prediction_actual": 0.6823764917078083
+        }
+      },
+      "expanding_window_primary": {
+        "target": "next-season Game Score/40",
+        "folds": [
+          {
+            "target_season": 2022,
+            "training_pairs": 69,
+            "test_pairs": 67,
+            "models": {
+              "mean_only": {
+                "n": 67,
+                "mae": 4.003928236481044,
+                "rmse": 4.954531673874303,
+                "median_absolute_error": 3.691033220969418,
+                "bias_prediction_minus_actual": -0.1317707211306316,
+                "spearman_prediction_actual": null
+              },
+              "carry_forward_gmsc40": {
+                "n": 67,
+                "mae": 2.0128698492609898,
+                "rmse": 2.5490865839456114,
+                "median_absolute_error": 1.7047578662092118,
+                "bias_prediction_minus_actual": 0.6564246061684613,
+                "spearman_prediction_actual": 0.8283981163700217
+              },
+              "prior_gmsc40_ols": {
+                "n": 67,
+                "mae": 1.950955237148369,
+                "rmse": 2.552528643029961,
+                "median_absolute_error": 1.2465072007077715,
+                "bias_prediction_minus_actual": -0.4876648052198687,
+                "spearman_prediction_actual": 0.8283981163700217
+              },
+              "simple_pts40_mpg": {
+                "n": 67,
+                "mae": 2.514258508561977,
+                "rmse": 3.1535264651232917,
+                "median_absolute_error": 1.9724975292223679,
+                "bias_prediction_minus_actual": -0.32530790421752986,
+                "spearman_prediction_actual": 0.7745630138079657
+              },
+              "simple_plus_gmsc40": {
+                "n": 67,
+                "mae": 1.9743639455974906,
+                "rmse": 2.553559955621414,
+                "median_absolute_error": 1.4542649772744145,
+                "bias_prediction_minus_actual": -0.45485369104365453,
+                "spearman_prediction_actual": 0.824247745231064
+              }
+            }
+          },
+          {
+            "target_season": 2023,
+            "training_pairs": 136,
+            "test_pairs": 71,
+            "models": {
+              "mean_only": {
+                "n": 71,
+                "mae": 3.9911057792994646,
+                "rmse": 5.424389927303808,
+                "median_absolute_error": 2.990070667804093,
+                "bias_prediction_minus_actual": -0.7562595226895644,
+                "spearman_prediction_actual": null
+              },
+              "carry_forward_gmsc40": {
+                "n": 71,
+                "mae": 2.366179800280732,
+                "rmse": 3.206167115076826,
+                "median_absolute_error": 1.7893499498797674,
+                "bias_prediction_minus_actual": 0.14243544187786733,
+                "spearman_prediction_actual": 0.7550972501676726
+              },
+              "prior_gmsc40_ols": {
+                "n": 71,
+                "mae": 2.4665954298812687,
+                "rmse": 3.224164556405811,
+                "median_absolute_error": 2.172560992936937,
+                "bias_prediction_minus_actual": -0.7949198070504344,
+                "spearman_prediction_actual": 0.7550972501676726
+              },
+              "simple_pts40_mpg": {
+                "n": 71,
+                "mae": 3.1266441534433684,
+                "rmse": 4.026154735176757,
+                "median_absolute_error": 2.2149332073720203,
+                "bias_prediction_minus_actual": -0.6982620512292413,
+                "spearman_prediction_actual": 0.6455063715627095
+              },
+              "simple_plus_gmsc40": {
+                "n": 71,
+                "mae": 2.4731558724821068,
+                "rmse": 3.227497422154471,
+                "median_absolute_error": 2.125660682459941,
+                "bias_prediction_minus_actual": -0.7795202234355111,
+                "spearman_prediction_actual": 0.7526827632461435
+              }
+            }
+          },
+          {
+            "target_season": 2024,
+            "training_pairs": 207,
+            "test_pairs": 74,
+            "models": {
+              "mean_only": {
+                "n": 74,
+                "mae": 4.388149112089191,
+                "rmse": 6.073965437089491,
+                "median_absolute_error": 3.0804697232633265,
+                "bias_prediction_minus_actual": 1.0394062761870344,
+                "spearman_prediction_actual": null
+              },
+              "carry_forward_gmsc40": {
+                "n": 74,
+                "mae": 2.7052765248332578,
+                "rmse": 3.8792016228216863,
+                "median_absolute_error": 2.1952672481524864,
+                "bias_prediction_minus_actual": 1.8742112733335878,
+                "spearman_prediction_actual": 0.7768826360607183
+              },
+              "prior_gmsc40_ols": {
+                "n": 74,
+                "mae": 2.4506733481001612,
+                "rmse": 3.6269898370346847,
+                "median_absolute_error": 1.779774413139092,
+                "bias_prediction_minus_actual": 1.1840850155012426,
+                "spearman_prediction_actual": 0.7768826360607183
+              },
+              "simple_pts40_mpg": {
+                "n": 74,
+                "mae": 2.709312407658003,
+                "rmse": 3.972916146216105,
+                "median_absolute_error": 2.0350982153367063,
+                "bias_prediction_minus_actual": 1.199227361053027,
+                "spearman_prediction_actual": 0.7672565716401333
+              },
+              "simple_plus_gmsc40": {
+                "n": 74,
+                "mae": 2.56558614569591,
+                "rmse": 3.672576017071121,
+                "median_absolute_error": 2.0828215926302507,
+                "bias_prediction_minus_actual": 1.1801140254890048,
+                "spearman_prediction_actual": 0.7640281377267678
+              }
+            }
+          },
+          {
+            "target_season": 2025,
+            "training_pairs": 281,
+            "test_pairs": 71,
+            "models": {
+              "mean_only": {
+                "n": 71,
+                "mae": 3.6803589905138474,
+                "rmse": 4.826093278850477,
+                "median_absolute_error": 2.8500554458279765,
+                "bias_prediction_minus_actual": 0.8855830917545187,
+                "spearman_prediction_actual": null
+              },
+              "carry_forward_gmsc40": {
+                "n": 71,
+                "mae": 2.1684363159902866,
+                "rmse": 2.7101964643238614,
+                "median_absolute_error": 2.1577464860131217,
+                "bias_prediction_minus_actual": 0.7655369261934973,
+                "spearman_prediction_actual": 0.7353789403085177
+              },
+              "prior_gmsc40_ols": {
+                "n": 71,
+                "mae": 1.9638693696064102,
+                "rmse": 2.5089628888374156,
+                "median_absolute_error": 1.5913376790561173,
+                "bias_prediction_minus_actual": -0.10453675104160377,
+                "spearman_prediction_actual": 0.7353789403085177
+              },
+              "simple_pts40_mpg": {
+                "n": 71,
+                "mae": 2.0438988620051326,
+                "rmse": 2.6029767273548026,
+                "median_absolute_error": 1.6000339516482924,
+                "bias_prediction_minus_actual": 0.05979390283365522,
+                "spearman_prediction_actual": 0.7357142857142857
+              },
+              "simple_plus_gmsc40": {
+                "n": 71,
+                "mae": 1.9922390208763172,
+                "rmse": 2.5379910468984903,
+                "median_absolute_error": 1.6792038490801486,
+                "bias_prediction_minus_actual": -0.08420034678490275,
+                "spearman_prediction_actual": 0.7277665995975854
+              }
+            }
+          }
+        ],
+        "pooled": {
+          "mean_only": {
+            "n": 283,
+            "mae": 4.020000794330654,
+            "rmse": 5.355733640618962,
+            "median_absolute_error": 3.1163436974586682,
+            "bias_prediction_minus_actual": 0.273036747440636,
+            "spearman_prediction_actual": -0.0030209684213596552
+          },
+          "carry_forward_gmsc40": {
+            "n": 283,
+            "mae": 2.321591826831766,
+            "rmse": 3.145625922809359,
+            "median_absolute_error": 1.9107421235824926,
+            "bias_prediction_minus_actual": 0.8732795794100329,
+            "spearman_prediction_actual": 0.7784318874679549
+          },
+          "prior_gmsc40_ols": {
+            "n": 283,
+            "mae": 2.214229079194268,
+            "rmse": 3.0281397680146838,
+            "median_absolute_error": 1.7724208357444802,
+            "bias_prediction_minus_actual": -0.03149352094407762,
+            "spearman_prediction_actual": 0.7744879925368314
+          },
+          "simple_pts40_mpg": {
+            "n": 283,
+            "mae": 2.600893965855789,
+            "rmse": 3.499763540585826,
+            "median_absolute_error": 1.9724975292223679,
+            "bias_prediction_minus_actual": 0.07638147208220106,
+            "spearman_prediction_actual": 0.7324600183614278
+          },
+          "simple_plus_gmsc40": {
+            "n": 283,
+            "mae": 2.2585823200175876,
+            "rmse": 3.0495964374655022,
+            "median_absolute_error": 1.754757678290181,
+            "bias_prediction_minus_actual": -0.015798303531405947,
+            "spearman_prediction_actual": 0.7677507039076803
+          }
+        },
+        "gmsc40_added_to_pts40_mpg": {
+          "mean_difference_B_minus_A": -0.3423116458382012,
+          "bootstrap_ci95_B_minus_A": [
+            -0.5269212733727295,
+            -0.17168132617673448
+          ],
+          "resamples": 2000
+        }
+      }
+    }
+  ],
+  "design": {
+    "time_order": "For target season T, train only on pairs whose target season is earlier than T.",
+    "primary_target": "target-season Game Score/40",
+    "secondary_targets": [
+      "target-season PPG",
+      "target-season MPG"
+    ],
+    "models": {
+      "mean_only": "expanding training mean",
+      "prior_gmsc40": "prior-season Game Score/40",
+      "simple_pts40_mpg": "prior PTS/40 + prior MPG",
+      "simple_plus_gmsc40": "prior PTS/40 + prior MPG + prior Game Score/40"
+    },
+    "exclusion": "No target-season appearances are imputed; players absent from target season are excluded from per-game metrics.",
+    "retrospective_caveat": "The source is a corrected retrospective snapshot, not historical-vintage data. Evaluation choices were made after prior inspection; results are exploratory."
+  },
+  "limitations": [
+    "Player-season pairs can repeat the same player across years.",
+    "Player identity, roster context and injuries are not modeled.",
+    "No claim of prospective or causal validity.",
+    "The 2025 target fold is design-exposed because 2025 cases informed earlier project decisions."
+  ]
+}

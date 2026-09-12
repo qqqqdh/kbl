@@ -1,0 +1,6 @@
+{
+  "url": "https://api.kbl.or.kr/match/list?fromDate=20241019\u0026seasonCategory=R\u0026tcodeList=all\u0026toDate=20250408",
+  "sha256": "3baa796eb6a51330e7f4f34cb7fe1ef3e39659faba274e9772764f540a0b838b",
+  "path": "data\\raw\\objects\\3baa796eb6a51330e7f4f34cb7fe1ef3e39659faba274e9772764f540a0b838b.json",
+  "collected_at": "2026-09-11T07:50:40.9760333Z"
+}

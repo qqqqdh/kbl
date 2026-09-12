@@ -1,0 +1,1683 @@
+{
+  "scope": "Research reference implementation with archived audit snapshot; not production RCR",
+  "analysis_type": "Post-hoc descriptive sensitivity; not independent validation",
+  "exclusion_rule": "Remove exactly the two largest actual absolute MPG errors among the 110 paired players; selected after seeing the chart. Not a data-cleaning rule.",
+  "excluded_two": [
+    {
+      "player_id": "291276",
+      "name": "박찬호",
+      "grade": "UNCALIBRATED",
+      "score": 0.21944069493200688,
+      "H": 1.5166732655148996,
+      "actual_gp": 1,
+      "predicted_mpg": 3.378055555555555,
+      "training_gp": 7,
+      "absolute_ppg_error": 4.774753848353014,
+      "absolute_mpg_error": 19.83861111111111
+    },
+    {
+      "player_id": "291208",
+      "name": "조한진",
+      "grade": "UNCALIBRATED",
+      "score": 0.2218744229632148,
+      "H": 1.5056437194850114,
+      "actual_gp": 43,
+      "predicted_mpg": 7.767750000000001,
+      "training_gp": 52,
+      "absolute_ppg_error": 3.483095267609206,
+      "absolute_mpg_error": 18.629536821705422
+    }
+  ],
+  "correlations": {
+    "absolute_ppg_error": {
+      "full_n": 110,
+      "full_rho": 0.05752992358496946,
+      "without_two_largest_mpg_errors_n": 108,
+      "without_two_largest_mpg_errors_rho": 0.10322291767888954,
+      "leave_one_out_rho_min": 0.03239736817718469,
+      "leave_one_out_rho_max": 0.08192938559911037,
+      "largest_single_deletion_change": {
+        "player_id": "291388",
+        "name": "이도헌",
+        "rho": 0.03239736817718469,
+        "change": -0.025132555407784765
+      },
+      "transformations": {
+        "minmax_to_0_1": 0.05752992358496946,
+        "z_score": 0.05752992358496946,
+        "H": -0.05752992358496946,
+        "negative_H": 0.05752992358496946
+      }
+    },
+    "absolute_mpg_error": {
+      "full_n": 110,
+      "full_rho": -0.12706534724883348,
+      "without_two_largest_mpg_errors_n": 108,
+      "without_two_largest_mpg_errors_rho": -0.07998704354701953,
+      "leave_one_out_rho_min": -0.1485682513205449,
+      "leave_one_out_rho_max": -0.10395700120470763,
+      "largest_single_deletion_change": {
+        "player_id": "291208",
+        "name": "조한진",
+        "rho": -0.10395700120470763,
+        "change": 0.023108346044125844
+      },
+      "transformations": {
+        "minmax_to_0_1": -0.12706534724883348,
+        "z_score": -0.12706534724883348,
+        "H": 0.12706534724883348,
+        "negative_H": -0.12706534724883348
+      }
+    }
+  },
+  "score_distributions": {
+    "paired_110": {
+      "n": 110,
+      "unique_values": 110,
+      "quantiles": {
+        "min": 0.19081044242930165,
+        "p05": 0.2795653993810231,
+        "p25": 0.3983416171884465,
+        "p50": 0.4422987939542956,
+        "p75": 0.45881927101138253,
+        "p95": 0.4945399226713089,
+        "max": 0.5125161802904339
+      },
+      "mean": 0.42079588764052955,
+      "sample_sd": 0.06526988503960116,
+      "iqr": 0.06047765382293602,
+      "count_035_to_050": 93
+    },
+    "all_scoreable_156": {
+      "n": 156,
+      "unique_values": 156,
+      "quantiles": {
+        "min": 0.14352062721886918,
+        "p05": 0.25701887461224937,
+        "p25": 0.3697016599867412,
+        "p50": 0.4354639199054118,
+        "p75": 0.4565485196514773,
+        "p95": 0.4937730182278076,
+        "max": 0.5125161802904339
+      },
+      "mean": 0.4073057186510991,
+      "sample_sd": 0.07585386952184256,
+      "iqr": 0.0868468596647361,
+      "count_035_to_050": 119
+    },
+    "no_target_appearance_46": {
+      "n": 46,
+      "unique_values": 46,
+      "quantiles": {
+        "min": 0.14352062721886918,
+        "p05": 0.23792611454961646,
+        "p25": 0.30974861919876656,
+        "p50": 0.40015098982812614,
+        "p75": 0.4452077718262213,
+        "p95": 0.48819628717758634,
+        "max": 0.50689783169846
+      },
+      "mean": 0.37504661889376584,
+      "sample_sd": 0.08939240275420299,
+      "iqr": 0.13545915262745473,
+      "count_035_to_050": 26
+    }
+  },
+  "limitations": [
+    "2025 outcomes already informed RCR design: exploratory only.",
+    "One season; no independent validation or causal/error-reduction claim.",
+    "Only players with a score AND positive actual GP; no imputation of missing scores.",
+    "Simple correlations do not establish incremental value beyond role/volume.",
+    "No significance tests; dependent players and design selection not accounted for.",
+    "Neither single nor two-case deletion establishes population validity.",
+    "A narrow numeric scale is distinct from population range restriction or measurement error.",
+    "No corrections for range restriction applied; outcomes unavailable for absent players.",
+    "Design-exposed results remain exploratory; lack of correlation is not proof of no utility."
+  ],
+  "source_sha256": {
+    "output\\rcr\\exploratory_error_check\\results.json": "87da721630c378cc095a4a688f782983a88487bc99e1dfb5abc9f7e06b4f7699",
+    "output\\rcr\\rcr_diagnostics.json": "4faf5ee0df9c2d04302426f52be562de270f158ac33523785a9d4a35aa78a8aa"
+  },
+  "leave_one_out_details": [
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "290100",
+      "excluded_name": "함지훈",
+      "rho": 0.058706329348531185,
+      "change_from_full": 0.0011764057635617262
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "290284",
+      "excluded_name": "허일영",
+      "rho": 0.05752942266703735,
+      "change_from_full": -5.009179321058266e-07
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "290381",
+      "excluded_name": "이정현",
+      "rho": 0.05578723009915671,
+      "change_from_full": -0.0017426934858127477
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "290407",
+      "excluded_name": "김선형",
+      "rho": 0.052923732740246504,
+      "change_from_full": -0.004606190844722954
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "290417",
+      "excluded_name": "최진수",
+      "rho": 0.05341488277268094,
+      "change_from_full": -0.0041150408122885215
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "290435",
+      "excluded_name": "홍경기",
+      "rho": 0.0397368177184691,
+      "change_from_full": -0.01779310586650036
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "290440",
+      "excluded_name": "이관희",
+      "rho": 0.05815957742563247,
+      "change_from_full": 0.0006296538406630123
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "290450",
+      "excluded_name": "오세근",
+      "rho": 0.05815957742563247,
+      "change_from_full": 0.0006296538406630123
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "290454",
+      "excluded_name": "정창영",
+      "rho": 0.05790010193679919,
+      "change_from_full": 0.0003701783518297308
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "290478",
+      "excluded_name": "장민국",
+      "rho": 0.04776202390881291,
+      "change_from_full": -0.009767899676156551
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "290485",
+      "excluded_name": "최부경",
+      "rho": 0.05895653785562043,
+      "change_from_full": 0.0014266142706509735
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "290488",
+      "excluded_name": "차바위",
+      "rho": 0.06728755444351775,
+      "change_from_full": 0.009757630858548291
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "290489",
+      "excluded_name": "정준원",
+      "rho": 0.06340468909276248,
+      "change_from_full": 0.00587476550779302
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "290501",
+      "excluded_name": "최현민",
+      "rho": 0.06359002872764341,
+      "change_from_full": 0.006060105142673952
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "290503",
+      "excluded_name": "박지훈",
+      "rho": 0.05755722361226949,
+      "change_from_full": 2.7300027300031227e-05
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "290529",
+      "excluded_name": "정희재",
+      "rho": 0.06007784264664999,
+      "change_from_full": 0.0025479190616805314
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "290539",
+      "excluded_name": "장재석",
+      "rho": 0.052562320452228715,
+      "change_from_full": -0.004967603132740743
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "290542",
+      "excluded_name": "임동섭",
+      "rho": 0.05052358446853861,
+      "change_from_full": -0.007006339116430851
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "290553",
+      "excluded_name": "배병준",
+      "rho": 0.05302566953943102,
+      "change_from_full": -0.00450425404553844
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "290583",
+      "excluded_name": "한희원",
+      "rho": 0.05889166898341211,
+      "change_from_full": 0.0013617453984426514
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "290585",
+      "excluded_name": "최창진",
+      "rho": 0.05697340376239459,
+      "change_from_full": -0.0005565198225748677
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "290599",
+      "excluded_name": "서민수",
+      "rho": 0.05519414326753777,
+      "change_from_full": -0.0023357803174316877
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "290603",
+      "excluded_name": "이대헌",
+      "rho": 0.05314614030210361,
+      "change_from_full": -0.004383783282865851
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "290648",
+      "excluded_name": "한상혁",
+      "rho": 0.042136965990177,
+      "change_from_full": -0.015392957594792457
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "290661",
+      "excluded_name": "문성곤",
+      "rho": 0.0571958113242517,
+      "change_from_full": -0.0003341122607177574
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "290662",
+      "excluded_name": "이동엽",
+      "rho": 0.07459920303957002,
+      "change_from_full": 0.01706927945460056
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "290740",
+      "excluded_name": "전준범",
+      "rho": 0.05596330275229358,
+      "change_from_full": -0.0015666208326758774
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "290741",
+      "excluded_name": "김영현",
+      "rho": 0.057001204707626735,
+      "change_from_full": -0.0005287188773427237
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "290750",
+      "excluded_name": "김종규",
+      "rho": 0.07722175887313502,
+      "change_from_full": 0.019691835288165566
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "290754",
+      "excluded_name": "한호빈",
+      "rho": 0.057121675470299324,
+      "change_from_full": -0.00040824811467013444
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "290763",
+      "excluded_name": "전성현",
+      "rho": 0.06659253081271431,
+      "change_from_full": 0.009062607227744851
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "290765",
+      "excluded_name": "이재도",
+      "rho": 0.05470299323510333,
+      "change_from_full": -0.0028269303498661275
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "290776",
+      "excluded_name": "허웅",
+      "rho": 0.05310907237512742,
+      "change_from_full": -0.004420851209842036
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "290781",
+      "excluded_name": "김준일",
+      "rho": 0.0670744138634047,
+      "change_from_full": 0.009544490278435236
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "290783",
+      "excluded_name": "이현석",
+      "rho": 0.057251413214715975,
+      "change_from_full": -0.0002785103702534833
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "290784",
+      "excluded_name": "최원혁",
+      "rho": 0.05405430451302012,
+      "change_from_full": -0.0034756190719493416
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "290785",
+      "excluded_name": "최승욱",
+      "rho": 0.06263552960800667,
+      "change_from_full": 0.00510560602303721
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "290787",
+      "excluded_name": "이승현",
+      "rho": 0.06308961171346493,
+      "change_from_full": 0.005559688128495471
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "290788",
+      "excluded_name": "이호현",
+      "rho": 0.05184876285793717,
+      "change_from_full": -0.005681160727032286
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "290790",
+      "excluded_name": "정효근",
+      "rho": 0.06197757390417942,
+      "change_from_full": 0.0044476503192099615
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "290897",
+      "excluded_name": "송교창",
+      "rho": 0.06457232879251229,
+      "change_from_full": 0.007042405207542832
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "290901",
+      "excluded_name": "정성우",
+      "rho": 0.060189046427578545,
+      "change_from_full": 0.0026591228426090865
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "290985",
+      "excluded_name": "최성모",
+      "rho": 0.06472986748216106,
+      "change_from_full": 0.007199943897191599
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "290993",
+      "excluded_name": "최준용",
+      "rho": 0.0777407098508016,
+      "change_from_full": 0.020210786265832142
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "290996",
+      "excluded_name": "정인덕",
+      "rho": 0.05638958391251969,
+      "change_from_full": -0.0011403396724497666
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "290997",
+      "excluded_name": "김진유",
+      "rho": 0.058613659531090725,
+      "change_from_full": 0.001083735946121267
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291001",
+      "excluded_name": "강상재",
+      "rho": 0.05210823834677046,
+      "change_from_full": -0.005421685238198998
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291008",
+      "excluded_name": "박지훈",
+      "rho": 0.0769530164025577,
+      "change_from_full": 0.019423092817588236
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291068",
+      "excluded_name": "김낙현",
+      "rho": 0.05513854137707349,
+      "change_from_full": -0.0023913822078959687
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291070",
+      "excluded_name": "최성원",
+      "rho": 0.04684459271615235,
+      "change_from_full": -0.010685330868817108
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291084",
+      "excluded_name": "안영준",
+      "rho": 0.056862199981466036,
+      "change_from_full": -0.0006677236035034229
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291085",
+      "excluded_name": "허훈",
+      "rho": 0.06838105828931518,
+      "change_from_full": 0.010851134704345719
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291087",
+      "excluded_name": "김국찬",
+      "rho": 0.05588916689834122,
+      "change_from_full": -0.0016407566866282405
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291095",
+      "excluded_name": "윤성원",
+      "rho": 0.049541284403669734,
+      "change_from_full": -0.007988639181299724
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291144",
+      "excluded_name": "대릴 먼로",
+      "rho": 0.04669632100824762,
+      "change_from_full": -0.010833602576721842
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291182",
+      "excluded_name": "우동현",
+      "rho": 0.05721434528773979,
+      "change_from_full": -0.00031557829722966835
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291189",
+      "excluded_name": "서명진",
+      "rho": 0.0555648225372996,
+      "change_from_full": -0.001965101047669858
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291194",
+      "excluded_name": "전현우",
+      "rho": 0.06324715040311371,
+      "change_from_full": 0.005717226818144253
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291208",
+      "excluded_name": "조한진",
+      "rho": 0.07802798628486703,
+      "change_from_full": 0.020498062699897568
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291209",
+      "excluded_name": "김한솔",
+      "rho": 0.060457788898155874,
+      "change_from_full": 0.002927865313186416
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291210",
+      "excluded_name": "김준형",
+      "rho": 0.03893985728848114,
+      "change_from_full": -0.018590066296488315
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291220",
+      "excluded_name": "변준형",
+      "rho": 0.05287739783152628,
+      "change_from_full": -0.0046525257534431805
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291226",
+      "excluded_name": "박준영",
+      "rho": 0.07056806598091002,
+      "change_from_full": 0.01303814239594056
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291248",
+      "excluded_name": "자밀 워니",
+      "rho": 0.0509869335557409,
+      "change_from_full": -0.006542990029228556
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291274",
+      "excluded_name": "양재혁",
+      "rho": 0.06156055972569734,
+      "change_from_full": 0.004030636140727885
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291275",
+      "excluded_name": "김경원",
+      "rho": 0.0440922991381707,
+      "change_from_full": -0.01343762444679876
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291276",
+      "excluded_name": "박찬호",
+      "rho": 0.08192938559911037,
+      "change_from_full": 0.024399462014140907
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291287",
+      "excluded_name": "김훈",
+      "rho": 0.0606431285330368,
+      "change_from_full": 0.0031132049480673413
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291291",
+      "excluded_name": "박정현",
+      "rho": 0.05587989991659716,
+      "change_from_full": -0.0016500236683722955
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291293",
+      "excluded_name": "최진광",
+      "rho": 0.04584375868779539,
+      "change_from_full": -0.01168616489717407
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291303",
+      "excluded_name": "김형빈",
+      "rho": 0.05571309424520434,
+      "change_from_full": -0.0018168293397651178
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291304",
+      "excluded_name": "이윤수",
+      "rho": 0.0744323973681772,
+      "change_from_full": 0.016902473783207736
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291351",
+      "excluded_name": "이윤기",
+      "rho": 0.049541284403669734,
+      "change_from_full": -0.007988639181299724
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291352",
+      "excluded_name": "박지원",
+      "rho": 0.05955889166898341,
+      "change_from_full": 0.0020289680840139546
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291355",
+      "excluded_name": "이용우",
+      "rho": 0.05221017514595497,
+      "change_from_full": -0.005319748439014491
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291368",
+      "excluded_name": "오재현",
+      "rho": 0.05304420350291911,
+      "change_from_full": -0.004485720082050351
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291370",
+      "excluded_name": "박진철",
+      "rho": 0.06965063478824948,
+      "change_from_full": 0.012120711203280024
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291372",
+      "excluded_name": "한승희",
+      "rho": 0.058270781206561026,
+      "change_from_full": 0.0007408576215915674
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291374",
+      "excluded_name": "이근휘",
+      "rho": 0.07738856454452786,
+      "change_from_full": 0.019858640959558402
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291388",
+      "excluded_name": "이도헌",
+      "rho": 0.03239736817718469,
+      "change_from_full": -0.025132555407784765
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291430",
+      "excluded_name": "앤드류 니콜슨",
+      "rho": 0.05670466129181726,
+      "change_from_full": -0.0008252622931521972
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291432",
+      "excluded_name": "아셈 마레이",
+      "rho": 0.04862385321100917,
+      "change_from_full": -0.008906070373960288
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291478",
+      "excluded_name": "이원석",
+      "rho": 0.04152534519506997,
+      "change_from_full": -0.016004578389899486
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291479",
+      "excluded_name": "신승민",
+      "rho": 0.05779816513761469,
+      "change_from_full": 0.0002682415526452306
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291483",
+      "excluded_name": "정호영",
+      "rho": 0.05972569734037624,
+      "change_from_full": 0.002195773755406784
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291485",
+      "excluded_name": "이승우",
+      "rho": 0.053081271429895285,
+      "change_from_full": -0.004448652155074173
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291488",
+      "excluded_name": "이정현",
+      "rho": 0.06632378834213698,
+      "change_from_full": 0.008793864757167522
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291490",
+      "excluded_name": "김동현",
+      "rho": 0.04551014734500974,
+      "change_from_full": -0.012019776239959722
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291492",
+      "excluded_name": "하윤기",
+      "rho": 0.06886294134000558,
+      "change_from_full": 0.011333017755036118
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291494",
+      "excluded_name": "김동준",
+      "rho": 0.05024557501621722,
+      "change_from_full": -0.007284348568752236
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291499",
+      "excluded_name": "조은후",
+      "rho": 0.043638217032712444,
+      "change_from_full": -0.013891706552257015
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291511",
+      "excluded_name": "이선 알바노",
+      "rho": 0.050718191085163566,
+      "change_from_full": -0.006811732499805892
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291512",
+      "excluded_name": "저스틴 구탕",
+      "rho": 0.0769530164025577,
+      "change_from_full": 0.019423092817588236
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291556",
+      "excluded_name": "샘조세프 벨란겔",
+      "rho": 0.037985358168844414,
+      "change_from_full": -0.019544565416125044
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291576",
+      "excluded_name": "양준석",
+      "rho": 0.06780650542118434,
+      "change_from_full": 0.010276581836214882
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291586",
+      "excluded_name": "이두원",
+      "rho": 0.06797331109257715,
+      "change_from_full": 0.01044338750760769
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291588",
+      "excluded_name": "박인웅",
+      "rho": 0.06404411083310167,
+      "change_from_full": 0.006514187248132214
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291592",
+      "excluded_name": "여준형",
+      "rho": 0.06583263830970253,
+      "change_from_full": 0.008302714724733068
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291601",
+      "excluded_name": "고찬혁",
+      "rho": 0.05953109072375128,
+      "change_from_full": 0.0020011671387818245
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291603",
+      "excluded_name": "문가온",
+      "rho": 0.07395978129923084,
+      "change_from_full": 0.01642985771426138
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291640",
+      "excluded_name": "유기상",
+      "rho": 0.05356315448058568,
+      "change_from_full": -0.003966769104383781
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291641",
+      "excluded_name": "박종하",
+      "rho": 0.04669632100824762,
+      "change_from_full": -0.010833602576721842
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291649",
+      "excluded_name": "박무빈",
+      "rho": 0.05715874339727551,
+      "change_from_full": -0.0003711801876939494
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291651",
+      "excluded_name": "이주영",
+      "rho": 0.04582522472430729,
+      "change_from_full": -0.011704698860662166
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291655",
+      "excluded_name": "나성호",
+      "rho": 0.04129367065146882,
+      "change_from_full": -0.016236252933500638
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291660",
+      "excluded_name": "박승재",
+      "rho": 0.046214437957557225,
+      "change_from_full": -0.011315485627412233
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291662",
+      "excluded_name": "최승빈",
+      "rho": 0.05237698081734779,
+      "change_from_full": -0.005152942767621668
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291667",
+      "excluded_name": "문정현",
+      "rho": 0.061959039940691324,
+      "change_from_full": 0.0044291163557218655
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291668",
+      "excluded_name": "신주영",
+      "rho": 0.05710314150681123,
+      "change_from_full": -0.00042678207815823044
+    },
+    {
+      "outcome": "absolute_ppg_error",
+      "excluded_player_id": "291692",
+      "excluded_name": "미구엘 안드레 옥존",
+      "rho": 0.053229543137800026,
+      "change_from_full": -0.004300380447169433
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "290100",
+      "excluded_name": "함지훈",
+      "rho": -0.12935779816513765,
+      "change_from_full": -0.002292450916304173
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "290284",
+      "excluded_name": "허일영",
+      "rho": -0.12794921694004263,
+      "change_from_full": -0.0008838696912091548
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "290381",
+      "excluded_name": "이정현",
+      "rho": -0.13008988972291724,
+      "change_from_full": -0.0030245424740837634
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "290407",
+      "excluded_name": "김선형",
+      "rho": -0.13331479936984525,
+      "change_from_full": -0.006249452121011773
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "290417",
+      "excluded_name": "최진수",
+      "rho": -0.1332313965341488,
+      "change_from_full": -0.006166049285315334
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "290435",
+      "excluded_name": "홍경기",
+      "rho": -0.1481975720507831,
+      "change_from_full": -0.021132224801949623
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "290440",
+      "excluded_name": "이관희",
+      "rho": -0.12775461032341767,
+      "change_from_full": -0.0006892630745841954
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "290450",
+      "excluded_name": "오세근",
+      "rho": -0.1290427207858401,
+      "change_from_full": -0.0019773735370066103
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "290454",
+      "excluded_name": "정창영",
+      "rho": -0.13187841719951812,
+      "change_from_full": -0.004813069950684645
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "290478",
+      "excluded_name": "장민국",
+      "rho": -0.13847650820127888,
+      "change_from_full": -0.011411160952445404
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "290485",
+      "excluded_name": "최부경",
+      "rho": -0.12353813362987676,
+      "change_from_full": 0.0035272136189567205
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "290488",
+      "excluded_name": "차바위",
+      "rho": -0.11623575201556854,
+      "change_from_full": 0.010829595233264933
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "290489",
+      "excluded_name": "정준원",
+      "rho": -0.12604021870076917,
+      "change_from_full": 0.0010251285480643024
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "290501",
+      "excluded_name": "최현민",
+      "rho": -0.12133259197479382,
+      "change_from_full": 0.005732755274039658
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "290503",
+      "excluded_name": "박지훈",
+      "rho": -0.12592901491984063,
+      "change_from_full": 0.0011363323289928506
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "290529",
+      "excluded_name": "정희재",
+      "rho": -0.1175794643684552,
+      "change_from_full": 0.009485882880378271
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "290539",
+      "excluded_name": "장재석",
+      "rho": -0.12111018441293671,
+      "change_from_full": 0.005955162835896768
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "290542",
+      "excluded_name": "임동섭",
+      "rho": -0.1480400333611343,
+      "change_from_full": -0.020974686112300828
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "290553",
+      "excluded_name": "배병준",
+      "rho": -0.13343527013251788,
+      "change_from_full": -0.0063699228836844035
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "290583",
+      "excluded_name": "한희원",
+      "rho": -0.13303678991752388,
+      "change_from_full": -0.005971442668690402
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "290585",
+      "excluded_name": "최창진",
+      "rho": -0.1282828282828283,
+      "change_from_full": -0.0012174810339948272
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "290599",
+      "excluded_name": "서민수",
+      "rho": -0.13048836993791124,
+      "change_from_full": -0.003423022689077765
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "290603",
+      "excluded_name": "이대헌",
+      "rho": -0.13343527013251788,
+      "change_from_full": -0.0063699228836844035
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "290648",
+      "excluded_name": "한상혁",
+      "rho": -0.1406820498563618,
+      "change_from_full": -0.013616702607528314
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "290661",
+      "excluded_name": "문성곤",
+      "rho": -0.1292095264572329,
+      "change_from_full": -0.0021441792083994327
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "290662",
+      "excluded_name": "이동엽",
+      "rho": -0.10682049856361783,
+      "change_from_full": 0.020244848685215644
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "290740",
+      "excluded_name": "전준범",
+      "rho": -0.13202668890742286,
+      "change_from_full": -0.0049613416585893855
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "290741",
+      "excluded_name": "김영현",
+      "rho": -0.12942266703734595,
+      "change_from_full": -0.002357319788512474
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "290750",
+      "excluded_name": "김종규",
+      "rho": -0.12134185895653786,
+      "change_from_full": 0.005723488292295617
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "290754",
+      "excluded_name": "한호빈",
+      "rho": -0.12814382355666762,
+      "change_from_full": -0.001078476307834142
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "290763",
+      "excluded_name": "전성현",
+      "rho": -0.11994254471318691,
+      "change_from_full": 0.007122802535646566
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "290765",
+      "excluded_name": "이재도",
+      "rho": -0.1296728755444352,
+      "change_from_full": -0.0026075282956017354
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "290776",
+      "excluded_name": "허웅",
+      "rho": -0.12615142248169772,
+      "change_from_full": 0.0009139247671357542
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "290781",
+      "excluded_name": "김준일",
+      "rho": -0.11674543601149107,
+      "change_from_full": 0.01031991123734241
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "290783",
+      "excluded_name": "이현석",
+      "rho": -0.12944120100083403,
+      "change_from_full": -0.0023758537520005563
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "290784",
+      "excluded_name": "최원혁",
+      "rho": -0.13297192104531558,
+      "change_from_full": -0.005906573796482101
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "290785",
+      "excluded_name": "최승욱",
+      "rho": -0.13104438884255398,
+      "change_from_full": -0.003979041593720506
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "290787",
+      "excluded_name": "이승현",
+      "rho": -0.12557686961356687,
+      "change_from_full": 0.0014884776352666051
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "290788",
+      "excluded_name": "이호현",
+      "rho": -0.13428783245297007,
+      "change_from_full": -0.007222485204136597
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "290790",
+      "excluded_name": "정효근",
+      "rho": -0.12454823463997777,
+      "change_from_full": 0.002517112608855704
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "290897",
+      "excluded_name": "송교창",
+      "rho": -0.12707812065610233,
+      "change_from_full": -1.2773407268851233e-05
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "290901",
+      "excluded_name": "정성우",
+      "rho": -0.1261699564451858,
+      "change_from_full": 0.0008953908036476721
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "290985",
+      "excluded_name": "최성모",
+      "rho": -0.12706885367435827,
+      "change_from_full": -3.506425524796297e-06
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "290993",
+      "excluded_name": "최준용",
+      "rho": -0.1243721619868409,
+      "change_from_full": 0.002693185261992581
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "290996",
+      "excluded_name": "정인덕",
+      "rho": -0.11698637753683627,
+      "change_from_full": 0.010078969711997204
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "290997",
+      "excluded_name": "김진유",
+      "rho": -0.12518765638031695,
+      "change_from_full": 0.001877690868516524
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291001",
+      "excluded_name": "강상재",
+      "rho": -0.10398480214993977,
+      "change_from_full": 0.023080545098893707
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291008",
+      "excluded_name": "박지훈",
+      "rho": -0.10789546844592716,
+      "change_from_full": 0.019169878802906312
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291068",
+      "excluded_name": "김낙현",
+      "rho": -0.1360022240756186,
+      "change_from_full": -0.008936876826785123
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291070",
+      "excluded_name": "최성원",
+      "rho": -0.1381428968584932,
+      "change_from_full": -0.011077549609659731
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291084",
+      "excluded_name": "안영준",
+      "rho": -0.10828468167917711,
+      "change_from_full": 0.018780665569656366
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291085",
+      "excluded_name": "허훈",
+      "rho": -0.11990547678621073,
+      "change_from_full": 0.007159870462622744
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291087",
+      "excluded_name": "김국찬",
+      "rho": -0.13074784542674453,
+      "change_from_full": -0.0036824981779110533
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291095",
+      "excluded_name": "윤성원",
+      "rho": -0.13083124826244094,
+      "change_from_full": -0.0037659010136074644
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291144",
+      "excluded_name": "대릴 먼로",
+      "rho": -0.13420442961727366,
+      "change_from_full": -0.007139082368440186
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291182",
+      "excluded_name": "우동현",
+      "rho": -0.12646649986099529,
+      "change_from_full": 0.0005988473878381917
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291189",
+      "excluded_name": "서명진",
+      "rho": -0.12972847743489946,
+      "change_from_full": -0.0026631301860659817
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291194",
+      "excluded_name": "전현우",
+      "rho": -0.12242609582059123,
+      "change_from_full": 0.004639251428242244
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291208",
+      "excluded_name": "조한진",
+      "rho": -0.10395700120470763,
+      "change_from_full": 0.023108346044125844
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291209",
+      "excluded_name": "김한솔",
+      "rho": -0.13236956723195256,
+      "change_from_full": -0.005304219983119085
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291210",
+      "excluded_name": "김준형",
+      "rho": -0.11363173014549162,
+      "change_from_full": 0.013433617103341858
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291220",
+      "excluded_name": "변준형",
+      "rho": -0.13237883421369662,
+      "change_from_full": -0.00531348696486314
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291226",
+      "excluded_name": "박준영",
+      "rho": -0.10978593272171255,
+      "change_from_full": 0.017279414527120923
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291248",
+      "excluded_name": "자밀 워니",
+      "rho": -0.12076730608840701,
+      "change_from_full": 0.006298041160426468
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291274",
+      "excluded_name": "양재혁",
+      "rho": -0.12134185895653786,
+      "change_from_full": 0.005723488292295617
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291275",
+      "excluded_name": "김경원",
+      "rho": -0.14502826429431934,
+      "change_from_full": -0.01796291704548586
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291276",
+      "excluded_name": "박찬호",
+      "rho": -0.10395700120470763,
+      "change_from_full": 0.023108346044125844
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291287",
+      "excluded_name": "김훈",
+      "rho": -0.12127699008432954,
+      "change_from_full": 0.005788357164503932
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291291",
+      "excluded_name": "박정현",
+      "rho": -0.13841163932907052,
+      "change_from_full": -0.011346292080237047
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291293",
+      "excluded_name": "최진광",
+      "rho": -0.1174775275692707,
+      "change_from_full": 0.009587819679562778
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291303",
+      "excluded_name": "김형빈",
+      "rho": -0.13714206283013622,
+      "change_from_full": -0.010076715581302742
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291304",
+      "excluded_name": "이윤수",
+      "rho": -0.12045222870910946,
+      "change_from_full": 0.006613118539724017
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291351",
+      "excluded_name": "이윤기",
+      "rho": -0.12630896117134652,
+      "change_from_full": 0.0007563860774869591
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291352",
+      "excluded_name": "박지원",
+      "rho": -0.12635529608006674,
+      "change_from_full": 0.0007100511687667399
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291355",
+      "excluded_name": "이용우",
+      "rho": -0.12768047446946532,
+      "change_from_full": -0.0006151272206318392
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291368",
+      "excluded_name": "오재현",
+      "rho": -0.11925678806412753,
+      "change_from_full": 0.0078085591847059516
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291370",
+      "excluded_name": "박진철",
+      "rho": -0.11465109813733668,
+      "change_from_full": 0.0124142491114968
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291372",
+      "excluded_name": "한승희",
+      "rho": -0.127217125382263,
+      "change_from_full": -0.0001517781334295365
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291374",
+      "excluded_name": "이근휘",
+      "rho": -0.11012881104624225,
+      "change_from_full": 0.016936536202591224
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291388",
+      "excluded_name": "이도헌",
+      "rho": -0.1448151237142063,
+      "change_from_full": -0.01774977646537282
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291430",
+      "excluded_name": "앤드류 니콜슨",
+      "rho": -0.12875544435177466,
+      "change_from_full": -0.0016900971029411849
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291432",
+      "excluded_name": "아셈 마레이",
+      "rho": -0.1297562783801316,
+      "change_from_full": -0.002690931131298119
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291478",
+      "excluded_name": "이원석",
+      "rho": -0.1385877119822074,
+      "change_from_full": -0.011522364733373924
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291479",
+      "excluded_name": "신승민",
+      "rho": -0.13161894171068483,
+      "change_from_full": -0.004553594461851357
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291483",
+      "excluded_name": "정호영",
+      "rho": -0.12712445556482252,
+      "change_from_full": -5.910831598904265e-05
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291485",
+      "excluded_name": "이승우",
+      "rho": -0.13084978222592902,
+      "change_from_full": -0.0037844349770955465
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291488",
+      "excluded_name": "이정현",
+      "rho": -0.10524511166713002,
+      "change_from_full": 0.021820235581703457
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291490",
+      "excluded_name": "김동현",
+      "rho": -0.1267074413863405,
+      "change_from_full": 0.0003579058624929854
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291492",
+      "excluded_name": "하윤기",
+      "rho": -0.13590028727643408,
+      "change_from_full": -0.008834940027600602
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291494",
+      "excluded_name": "김동준",
+      "rho": -0.12053563154480586,
+      "change_from_full": 0.006529715704027619
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291499",
+      "excluded_name": "조은후",
+      "rho": -0.14273931980354,
+      "change_from_full": -0.01567397255470651
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291511",
+      "excluded_name": "이선 알바노",
+      "rho": -0.12086924288759152,
+      "change_from_full": 0.006196104361241961
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291512",
+      "excluded_name": "저스틴 구탕",
+      "rho": -0.13761467889908258,
+      "change_from_full": -0.0105493316502491
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291556",
+      "excluded_name": "샘조세프 벨란겔",
+      "rho": -0.132258363451024,
+      "change_from_full": -0.005193016202190537
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291576",
+      "excluded_name": "양준석",
+      "rho": -0.11670836808451487,
+      "change_from_full": 0.010356979164318603
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291586",
+      "excluded_name": "이두원",
+      "rho": -0.12123992215735337,
+      "change_from_full": 0.00582542509148011
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291588",
+      "excluded_name": "박인웅",
+      "rho": -0.11317764804003337,
+      "change_from_full": 0.013887699208800106
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291592",
+      "excluded_name": "여준형",
+      "rho": -0.12527105921601334,
+      "change_from_full": 0.0017942880328201405
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291601",
+      "excluded_name": "고찬혁",
+      "rho": -0.1272541933092392,
+      "change_from_full": -0.0001888460604057285
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291603",
+      "excluded_name": "문가온",
+      "rho": -0.11523491798721158,
+      "change_from_full": 0.011830429261621894
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291640",
+      "excluded_name": "유기상",
+      "rho": -0.12516912241682884,
+      "change_from_full": 0.0018962248320046338
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291641",
+      "excluded_name": "박종하",
+      "rho": -0.14120100083402837,
+      "change_from_full": -0.01413565358519489
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291649",
+      "excluded_name": "박무빈",
+      "rho": -0.13236030025020853,
+      "change_from_full": -0.005294953001375058
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291651",
+      "excluded_name": "이주영",
+      "rho": -0.14518580298396813,
+      "change_from_full": -0.018120455735134655
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291655",
+      "excluded_name": "나성호",
+      "rho": -0.1485682513205449,
+      "change_from_full": -0.02150290407171143
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291660",
+      "excluded_name": "박승재",
+      "rho": -0.13417662867204153,
+      "change_from_full": -0.007111281423208049
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291662",
+      "excluded_name": "최승빈",
+      "rho": -0.1322768974145121,
+      "change_from_full": -0.005211550165678619
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291667",
+      "excluded_name": "문정현",
+      "rho": -0.13259197479380966,
+      "change_from_full": -0.0055266275449761815
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291668",
+      "excluded_name": "신주영",
+      "rho": -0.1288110462422389,
+      "change_from_full": -0.0017456989934054312
+    },
+    {
+      "outcome": "absolute_mpg_error",
+      "excluded_player_id": "291692",
+      "excluded_name": "미구엘 안드레 옥존",
+      "rho": -0.13262904272078585,
+      "change_from_full": -0.0055636954719523735
+    }
+  ]
+}

@@ -1,0 +1,338 @@
+[
+  {
+    "comparator": "carryover",
+    "metric": "ppg",
+    "loss": "mae",
+    "groups": 11,
+    "group_sizes": {
+      "06": 18,
+      "10": 15,
+      "16": 16,
+      "35": 12,
+      "50": 15,
+      "55": 12,
+      "60": 12,
+      "64": 15,
+      "66": 14,
+      "70": 16,
+      "73": 1
+    },
+    "group_definition": "last observed training-season team; sensitivity, not proof of independent teams",
+    "seed": 20261111,
+    "resamples": 50000,
+    "ci95": [
+      -0.4975486415792643,
+      0.18188120515394085
+    ],
+    "exact_group_sign_flip_two_sided_p": 0.5029296875,
+    "holm_p_within_six_tests": 1.0
+  },
+  {
+    "comparator": "carryover",
+    "metric": "ppg",
+    "loss": "rmse",
+    "groups": 11,
+    "group_sizes": {
+      "06": 18,
+      "10": 15,
+      "16": 16,
+      "35": 12,
+      "50": 15,
+      "55": 12,
+      "60": 12,
+      "64": 15,
+      "66": 14,
+      "70": 16,
+      "73": 1
+    },
+    "group_definition": "last observed training-season team; sensitivity, not proof of independent teams",
+    "seed": 20261112,
+    "resamples": 50000,
+    "ci95": [
+      -1.2260735152909772,
+      -0.09585936448307779
+    ],
+    "exact_group_sign_flip_two_sided_p": 0.033203125,
+    "holm_p_within_six_tests": 0.1328125
+  },
+  {
+    "comparator": "carryover",
+    "metric": "mpg",
+    "loss": "mae",
+    "groups": 11,
+    "group_sizes": {
+      "06": 18,
+      "10": 15,
+      "16": 16,
+      "35": 12,
+      "50": 15,
+      "55": 12,
+      "60": 12,
+      "64": 15,
+      "66": 14,
+      "70": 16,
+      "73": 1
+    },
+    "group_definition": "last observed training-season team; sensitivity, not proof of independent teams",
+    "seed": 20261113,
+    "resamples": 50000,
+    "ci95": [
+      -1.1303016835953248,
+      -0.16806224954318089
+    ],
+    "exact_group_sign_flip_two_sided_p": 0.0244140625,
+    "holm_p_within_six_tests": 0.1220703125
+  },
+  {
+    "comparator": "carryover",
+    "metric": "rpg",
+    "loss": "mae",
+    "groups": 11,
+    "group_sizes": {
+      "06": 18,
+      "10": 15,
+      "16": 16,
+      "35": 12,
+      "50": 15,
+      "55": 12,
+      "60": 12,
+      "64": 15,
+      "66": 14,
+      "70": 16,
+      "73": 1
+    },
+    "group_definition": "last observed training-season team; sensitivity, not proof of independent teams",
+    "seed": 20261114,
+    "resamples": 50000,
+    "ci95": [
+      -0.32008899393077106,
+      -0.08634157722671545
+    ],
+    "exact_group_sign_flip_two_sided_p": 0.005859375,
+    "holm_p_within_six_tests": 0.03515625
+  },
+  {
+    "comparator": "carryover",
+    "metric": "apg",
+    "loss": "mae",
+    "groups": 11,
+    "group_sizes": {
+      "06": 18,
+      "10": 15,
+      "16": 16,
+      "35": 12,
+      "50": 15,
+      "55": 12,
+      "60": 12,
+      "64": 15,
+      "66": 14,
+      "70": 16,
+      "73": 1
+    },
+    "group_definition": "last observed training-season team; sensitivity, not proof of independent teams",
+    "seed": 20261115,
+    "resamples": 50000,
+    "ci95": [
+      -0.09862757380094182,
+      0.09656430034337368
+    ],
+    "exact_group_sign_flip_two_sided_p": 1.0,
+    "holm_p_within_six_tests": 1.0
+  },
+  {
+    "comparator": "carryover",
+    "metric": "3pm",
+    "loss": "mae",
+    "groups": 11,
+    "group_sizes": {
+      "06": 18,
+      "10": 15,
+      "16": 16,
+      "35": 12,
+      "50": 15,
+      "55": 12,
+      "60": 12,
+      "64": 15,
+      "66": 14,
+      "70": 16,
+      "73": 1
+    },
+    "group_definition": "last observed training-season team; sensitivity, not proof of independent teams",
+    "seed": 20261116,
+    "resamples": 50000,
+    "ci95": [
+      -0.04481652035252752,
+      0.020038214776748317
+    ],
+    "exact_group_sign_flip_two_sided_p": 0.5380859375,
+    "holm_p_within_six_tests": 1.0
+  },
+  {
+    "comparator": "naive_marcel",
+    "metric": "ppg",
+    "loss": "mae",
+    "groups": 11,
+    "group_sizes": {
+      "06": 18,
+      "10": 15,
+      "16": 16,
+      "35": 12,
+      "50": 15,
+      "55": 12,
+      "60": 12,
+      "64": 15,
+      "66": 14,
+      "70": 16,
+      "73": 1
+    },
+    "group_definition": "last observed training-season team; sensitivity, not proof of independent teams",
+    "seed": 20261211,
+    "resamples": 50000,
+    "ci95": [
+      -0.2249601957747807,
+      0.0876766952255342
+    ],
+    "exact_group_sign_flip_two_sided_p": 0.3603515625,
+    "holm_p_within_six_tests": 1.0
+  },
+  {
+    "comparator": "naive_marcel",
+    "metric": "ppg",
+    "loss": "rmse",
+    "groups": 11,
+    "group_sizes": {
+      "06": 18,
+      "10": 15,
+      "16": 16,
+      "35": 12,
+      "50": 15,
+      "55": 12,
+      "60": 12,
+      "64": 15,
+      "66": 14,
+      "70": 16,
+      "73": 1
+    },
+    "group_definition": "last observed training-season team; sensitivity, not proof of independent teams",
+    "seed": 20261212,
+    "resamples": 50000,
+    "ci95": [
+      -0.6228702292550136,
+      -0.14470856984974104
+    ],
+    "exact_group_sign_flip_two_sided_p": 0.0029296875,
+    "holm_p_within_six_tests": 0.017578125
+  },
+  {
+    "comparator": "naive_marcel",
+    "metric": "mpg",
+    "loss": "mae",
+    "groups": 11,
+    "group_sizes": {
+      "06": 18,
+      "10": 15,
+      "16": 16,
+      "35": 12,
+      "50": 15,
+      "55": 12,
+      "60": 12,
+      "64": 15,
+      "66": 14,
+      "70": 16,
+      "73": 1
+    },
+    "group_definition": "last observed training-season team; sensitivity, not proof of independent teams",
+    "seed": 20261213,
+    "resamples": 50000,
+    "ci95": [
+      -0.39838645954263563,
+      -0.07789562513156377
+    ],
+    "exact_group_sign_flip_two_sided_p": 0.02734375,
+    "holm_p_within_six_tests": 0.13671875
+  },
+  {
+    "comparator": "naive_marcel",
+    "metric": "rpg",
+    "loss": "mae",
+    "groups": 11,
+    "group_sizes": {
+      "06": 18,
+      "10": 15,
+      "16": 16,
+      "35": 12,
+      "50": 15,
+      "55": 12,
+      "60": 12,
+      "64": 15,
+      "66": 14,
+      "70": 16,
+      "73": 1
+    },
+    "group_definition": "last observed training-season team; sensitivity, not proof of independent teams",
+    "seed": 20261214,
+    "resamples": 50000,
+    "ci95": [
+      -0.07866296092008465,
+      0.029034959760993132
+    ],
+    "exact_group_sign_flip_two_sided_p": 0.3828125,
+    "holm_p_within_six_tests": 1.0
+  },
+  {
+    "comparator": "naive_marcel",
+    "metric": "apg",
+    "loss": "mae",
+    "groups": 11,
+    "group_sizes": {
+      "06": 18,
+      "10": 15,
+      "16": 16,
+      "35": 12,
+      "50": 15,
+      "55": 12,
+      "60": 12,
+      "64": 15,
+      "66": 14,
+      "70": 16,
+      "73": 1
+    },
+    "group_definition": "last observed training-season team; sensitivity, not proof of independent teams",
+    "seed": 20261215,
+    "resamples": 50000,
+    "ci95": [
+      -0.04015077195040613,
+      0.051747128412549276
+    ],
+    "exact_group_sign_flip_two_sided_p": 0.9287109375,
+    "holm_p_within_six_tests": 1.0
+  },
+  {
+    "comparator": "naive_marcel",
+    "metric": "3pm",
+    "loss": "mae",
+    "groups": 11,
+    "group_sizes": {
+      "06": 18,
+      "10": 15,
+      "16": 16,
+      "35": 12,
+      "50": 15,
+      "55": 12,
+      "60": 12,
+      "64": 15,
+      "66": 14,
+      "70": 16,
+      "73": 1
+    },
+    "group_definition": "last observed training-season team; sensitivity, not proof of independent teams",
+    "seed": 20261216,
+    "resamples": 50000,
+    "ci95": [
+      -0.03244219984671381,
+      0.02225546582025862
+    ],
+    "exact_group_sign_flip_two_sided_p": 0.68359375,
+    "holm_p_within_six_tests": 1.0
+  }
+]

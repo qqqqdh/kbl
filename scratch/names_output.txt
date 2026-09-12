@@ -1,0 +1,21 @@
+=== TOP 10 ACCURATE (PPG) ===
+박승재 (291660): Actual=2.30, Marcel=2.33 (Err:0.04), Carry=2.04 (Err:0.26) | MPG act=10.9, pred=8.5
+조엘 카굴랑안 (291777): Actual=7.73, Marcel=7.77 (Err:0.04), Carry=7.29 (Err:0.45) | MPG act=22.2, pred=21.3
+허훈 (291085): Actual=13.07, Marcel=12.93 (Err:0.15), Carry=13.76 (Err:0.68) | MPG act=29.3, pred=28.5
+최준용 (290993): Actual=11.55, Marcel=11.32 (Err:0.22), Carry=14.35 (Err:2.81) | MPG act=24.6, pred=27.7
+칼 타마요 (291699): Actual=14.80, Marcel=14.54 (Err:0.26), Carry=15.10 (Err:0.30) | MPG act=29.2, pred=26.3
+윤원상 (291363): Actual=4.92, Marcel=4.59 (Err:0.33), Carry=0.00 (Err:4.92) | MPG act=12.8, pred=16.8
+저스틴 구탕 (291512): Actual=8.62, Marcel=8.29 (Err:0.33), Carry=9.83 (Err:1.20) | MPG act=26.2, pred=18.8
+박지훈 (291008): Actual=11.40, Marcel=11.03 (Err:0.37), Carry=12.98 (Err:1.58) | MPG act=27.1, pred=27.4
+김영현 (290741): Actual=3.23, Marcel=2.84 (Err:0.38), Carry=2.34 (Err:0.89) | MPG act=15.5, pred=13.1
+김경원 (291275): Actual=3.67, Marcel=4.06 (Err:0.39), Carry=3.00 (Err:0.67) | MPG act=11.9, pred=11.7
+
+=== STAR PLAYERS ===
+허훈 (291085): Actual PPG=13.1, RPG=2.9, APG=6.9, MPG=29.3 | Marcel PPG=12.9, RPG=2.4, APG=4.7, MPG=28.5 | Carryover PPG=13.8
+이선 알바노 (291511): Actual PPG=17.6, RPG=4.2, APG=6.7, MPG=34.6 | Marcel PPG=15.4, RPG=3.5, APG=5.8, MPG=32.2 | Carryover PPG=16.7
+하윤기 (291492): Actual PPG=8.9, RPG=4.7, APG=1.6, MPG=29.7 | Marcel PPG=13.3, RPG=6.0, APG=1.4, MPG=27.9 | Carryover PPG=10.2
+김선형 (290407): Actual PPG=9.8, RPG=2.4, APG=3.4, MPG=25.6 | Marcel PPG=10.5, RPG=2.2, APG=3.9, MPG=25.5 | Carryover PPG=12.9
+박지훈 (291008): Actual PPG=11.4, RPG=3.8, APG=4.6, MPG=27.1 | Marcel PPG=11.0, RPG=3.5, APG=4.1, MPG=27.4 | Carryover PPG=13.0
+최준용 (290993): Actual PPG=11.5, RPG=5.4, APG=2.9, MPG=24.6 | Marcel PPG=11.3, RPG=5.3, APG=3.1, MPG=27.7 | Carryover PPG=14.4
+칼 타마요 (291699): Actual PPG=14.8, RPG=5.8, APG=2.5, MPG=29.2 | Marcel PPG=14.5, RPG=5.6, APG=2.4, MPG=26.3 | Carryover PPG=15.1
+문정현 (291667): Actual PPG=7.9, RPG=5.5, APG=1.6, MPG=27.9 | Marcel PPG=6.5, RPG=4.2, APG=1.6, MPG=22.1 | Carryover PPG=7.7

@@ -1,0 +1,305 @@
+{
+  "investigation_version": "team-reconciliation-investigation-v1",
+  "audited_at": "2026-09-12",
+  "cases": [
+    {
+      "game_id": "S47G01N101",
+      "team_id": "35",
+      "player_stat_rows": 12,
+      "team_record_minutes": 200.0,
+      "player_sum_minutes": 200.0,
+      "team_record_points": 84,
+      "player_sum_points": 84,
+      "normalized_points": 84,
+      "differences": [
+        {
+          "field": "fga",
+          "raw_team_record": 60,
+          "player_stat_sum": 59,
+          "normalized_db": 59
+        }
+      ],
+      "raw_evidence": {
+        "team_record": {
+          "request_index": "data\\raw\\requests\\956a1ade67fae3282e8ab52ae32e22a307772b8e146a3e7c3a2c169f9093ee72.json",
+          "raw_object": "data\\raw\\objects\\3a623f62dcb9467dbbac763ccf7e8149be3bef43434e25a5da2827d199950ed6.json",
+          "request_sha256": "e56018354c127198ea829cf07059e2977f38ece589fa425bf6c8f77251c046c8",
+          "raw_object_sha256": "3a623f62dcb9467dbbac763ccf7e8149be3bef43434e25a5da2827d199950ed6"
+        },
+        "player_stat": {
+          "request_index": "data\\raw\\requests\\edb14d8865858b17195dcc2cf47987312ca9ed20c6a1f47e2787c248a14517e7.json",
+          "raw_object": "data\\raw\\objects\\a6265c19bf4217614a3f208f148b35d6cd492edb7e7f1ae62a069f58ba40c8fb.json",
+          "request_sha256": "c446d6f7d77eeb5ea0b44984a38d0edf7eab6873140c052373ebcf7912b44296",
+          "raw_object_sha256": "a6265c19bf4217614a3f208f148b35d6cd492edb7e7f1ae62a069f58ba40c8fb"
+        }
+      },
+      "classification": "TEAM_SHOOTING_FIELD_ERROR",
+      "finding": "team-record FG total differs by one attempt or make; player-detail sums match normalized DB and points identity."
+    },
+    {
+      "game_id": "S47G01N153",
+      "team_id": "64",
+      "player_stat_rows": 12,
+      "team_record_minutes": 172.76666666666668,
+      "player_sum_minutes": 200.0,
+      "team_record_points": 80,
+      "player_sum_points": 80,
+      "normalized_points": 80,
+      "differences": [
+        {
+          "field": "total_minutes",
+          "raw_team_record": 172.76666666666668,
+          "player_stat_sum": 200.0,
+          "normalized_db": 200.0
+        }
+      ],
+      "raw_evidence": {
+        "team_record": {
+          "request_index": "data\\raw\\requests\\f8b85c85f0a2cc5cf73b3620f6e9ce290270f537dedfacb049596788b59ed0a4.json",
+          "raw_object": "data\\raw\\objects\\dedae8cfc31cf25ca1e230ba9a50de22ba62966fcb914cfbc84d32baa37bd49b.json",
+          "request_sha256": "eb36ee2233988bd209f5421e1145b42a89a0b750b7c5e0e5a0ead43bbe2dc132",
+          "raw_object_sha256": "dedae8cfc31cf25ca1e230ba9a50de22ba62966fcb914cfbc84d32baa37bd49b"
+        },
+        "player_stat": {
+          "request_index": "data\\raw\\requests\\082bedbe76c2a6446d1506a97aed985c5f8f01a14c388bebcfd731b65680c56d.json",
+          "raw_object": "data\\raw\\objects\\27f0c3840d73e6aeba069fc7e3946deb4416ade39ddffa056b549cbe0baab6a2.json",
+          "request_sha256": "ff03cfd619712311ea28064292e81aac37717e3f9f44bea6276d94a7891d68b4",
+          "raw_object_sha256": "27f0c3840d73e6aeba069fc7e3946deb4416ade39ddffa056b549cbe0baab6a2"
+        }
+      },
+      "classification": "TEAM_MINUTES_FIELD_ERROR",
+      "finding": "team-record reports 172:46, while all 12 player rows sum to 200:00; normalized DB uses the player-minute sum."
+    },
+    {
+      "game_id": "S47G01N4",
+      "team_id": "60",
+      "player_stat_rows": 12,
+      "team_record_minutes": 200.0,
+      "player_sum_minutes": 200.0,
+      "team_record_points": 67,
+      "player_sum_points": 67,
+      "normalized_points": 67,
+      "differences": [
+        {
+          "field": "fgm",
+          "raw_team_record": 24,
+          "player_stat_sum": 25,
+          "normalized_db": 25
+        },
+        {
+          "field": "fga",
+          "raw_team_record": 67,
+          "player_stat_sum": 68,
+          "normalized_db": 68
+        }
+      ],
+      "raw_evidence": {
+        "team_record": {
+          "request_index": "data\\raw\\requests\\5503bf1bbbeba06af28fd4debed32173ce075a336c2843e785566bd9ec4932a1.json",
+          "raw_object": "data\\raw\\objects\\bbfbbcfbe17f34e1f7aa06d9e0ab4c7bc4b87dfb94d9e5b482d3a100d3f4f83d.json",
+          "request_sha256": "00bcc04b277d7ca0b83680297f5dac0a635c23e4d84532e99696bb327dde18ba",
+          "raw_object_sha256": "bbfbbcfbe17f34e1f7aa06d9e0ab4c7bc4b87dfb94d9e5b482d3a100d3f4f83d"
+        },
+        "player_stat": {
+          "request_index": "data\\raw\\requests\\b3a763e8e23b48ccac4ec4176e3f27b897328209025c62484401838b397e4a5d.json",
+          "raw_object": "data\\raw\\objects\\5e08c2f0ef91e1f7c306790bf4991016237a37f1beb3f81533a93b967e264510.json",
+          "request_sha256": "9b35874eaf3fe8d95d8f2271066d9bd8de67b8f25fee68331563d5e938827b3c",
+          "raw_object_sha256": "5e08c2f0ef91e1f7c306790bf4991016237a37f1beb3f81533a93b967e264510"
+        }
+      },
+      "classification": "TEAM_SHOOTING_FIELD_ERROR",
+      "finding": "team-record FG total differs by one attempt or make; player-detail sums match normalized DB and points identity."
+    },
+    {
+      "game_id": "S47G01N52",
+      "team_id": "06",
+      "player_stat_rows": 12,
+      "team_record_minutes": 200.0,
+      "player_sum_minutes": 175.63333333333333,
+      "team_record_points": 60,
+      "player_sum_points": 45,
+      "normalized_points": 60,
+      "differences": [
+        {
+          "field": "points",
+          "raw_team_record": 60,
+          "player_stat_sum": 45,
+          "normalized_db": 60
+        },
+        {
+          "field": "fgm",
+          "raw_team_record": 21,
+          "player_stat_sum": 17,
+          "normalized_db": 21
+        },
+        {
+          "field": "fga",
+          "raw_team_record": 67,
+          "player_stat_sum": 53,
+          "normalized_db": 67
+        },
+        {
+          "field": "fg3m",
+          "raw_team_record": 6,
+          "player_stat_sum": 2,
+          "normalized_db": 6
+        },
+        {
+          "field": "fg3a",
+          "raw_team_record": 26,
+          "player_stat_sum": 18,
+          "normalized_db": 26
+        },
+        {
+          "field": "ftm",
+          "raw_team_record": 12,
+          "player_stat_sum": 9,
+          "normalized_db": 12
+        },
+        {
+          "field": "fta",
+          "raw_team_record": 13,
+          "player_stat_sum": 10,
+          "normalized_db": 13
+        },
+        {
+          "field": "orb",
+          "raw_team_record": 10,
+          "player_stat_sum": 9,
+          "normalized_db": 10
+        },
+        {
+          "field": "drb",
+          "raw_team_record": 20,
+          "player_stat_sum": 17,
+          "normalized_db": 20
+        },
+        {
+          "field": "trb",
+          "raw_team_record": 30,
+          "player_stat_sum": 26,
+          "normalized_db": 30
+        },
+        {
+          "field": "ast",
+          "raw_team_record": 6,
+          "player_stat_sum": 5,
+          "normalized_db": 6
+        },
+        {
+          "field": "tov",
+          "raw_team_record": 9,
+          "player_stat_sum": 8,
+          "normalized_db": 9
+        },
+        {
+          "field": "pf",
+          "raw_team_record": 16,
+          "player_stat_sum": 12,
+          "normalized_db": 16
+        },
+        {
+          "field": "total_minutes",
+          "raw_team_record": 200.0,
+          "player_stat_sum": 175.63333333333333,
+          "normalized_db": 200.0
+        }
+      ],
+      "raw_evidence": {
+        "team_record": {
+          "request_index": "data\\raw\\requests\\54aa576d8fc8ef80f420b2abffd47f4c37799b2e95e65c6fbff6f782887eadbe.json",
+          "raw_object": "data\\raw\\objects\\1ca3cacf5f2eeec5764842236bff32279ce7640e1309cfefdea426db5eda8aaf.json",
+          "request_sha256": "0b41ba43dc1afc1987190304d6cc44de12d1cbf01e4c2956c87fcf0c05bbf606",
+          "raw_object_sha256": "1ca3cacf5f2eeec5764842236bff32279ce7640e1309cfefdea426db5eda8aaf"
+        },
+        "player_stat": {
+          "request_index": "data\\raw\\requests\\7fc02105469ae3e8b676676b67195a64f0381bf01f55a6e1bb3b1eeaf3a9b906.json",
+          "raw_object": "data\\raw\\objects\\14048d942324204b09d7511f356c0c888ef53eb6073738f24271c21d71dbde27.json",
+          "request_sha256": "189395a495421d3266bf449167243e17dbcd268f190b96c4ca20274e09fd05c3",
+          "raw_object_sha256": "14048d942324204b09d7511f356c0c888ef53eb6073738f24271c21d71dbde27"
+        }
+      },
+      "classification": "MISSING_PLAYER_STAT_RECORD",
+      "finding": "team-record points 60 vs player-stat sum 45; 15 points and 24.37 player minutes are absent from the player-stat response."
+    },
+    {
+      "game_id": "S47G01N6",
+      "team_id": "66",
+      "player_stat_rows": 12,
+      "team_record_minutes": 200.0,
+      "player_sum_minutes": 200.0,
+      "team_record_points": 50,
+      "player_sum_points": 50,
+      "normalized_points": 50,
+      "differences": [
+        {
+          "field": "fgm",
+          "raw_team_record": 15,
+          "player_stat_sum": 16,
+          "normalized_db": 16
+        }
+      ],
+      "raw_evidence": {
+        "team_record": {
+          "request_index": "data\\raw\\requests\\3bb6e3e405f0090a03d73827eca2b0e60c13292de6056773e65055f4b2c91469.json",
+          "raw_object": "data\\raw\\objects\\807ac30ceab133b320926f35bfb2315a456b517827a3bfb9b03199032939929f.json",
+          "request_sha256": "1877059eef1378e0a46bf541e38aa6142e1c2426bddf6eb3c740b6ec7531a3da",
+          "raw_object_sha256": "807ac30ceab133b320926f35bfb2315a456b517827a3bfb9b03199032939929f"
+        },
+        "player_stat": {
+          "request_index": "data\\raw\\requests\\016d2bcaa6791847e669a630dfc990ed0bfbd0dad1d22786537ce7aa82e00f2e.json",
+          "raw_object": "data\\raw\\objects\\253a46f2cf8691433f9b6b08ea409d02278db49cdc097b49abbaeaf44ad187e7.json",
+          "request_sha256": "a8f85e15f6f3daa4c040185a0f7ece507fdb6b773d383cafe02ecaed80f9d76a",
+          "raw_object_sha256": "253a46f2cf8691433f9b6b08ea409d02278db49cdc097b49abbaeaf44ad187e7"
+        }
+      },
+      "classification": "TEAM_SHOOTING_FIELD_ERROR",
+      "finding": "team-record FG total differs by one attempt or make; player-detail sums match normalized DB and points identity."
+    },
+    {
+      "game_id": "S47G01N7",
+      "team_id": "55",
+      "player_stat_rows": 12,
+      "team_record_minutes": 200.0,
+      "player_sum_minutes": 200.0,
+      "team_record_points": 104,
+      "player_sum_points": 104,
+      "normalized_points": 104,
+      "differences": [
+        {
+          "field": "fgm",
+          "raw_team_record": 44,
+          "player_stat_sum": 45,
+          "normalized_db": 45
+        },
+        {
+          "field": "fga",
+          "raw_team_record": 80,
+          "player_stat_sum": 81,
+          "normalized_db": 81
+        }
+      ],
+      "raw_evidence": {
+        "team_record": {
+          "request_index": "data\\raw\\requests\\c5b1b9f23d7598258c0e365b186ca3493fd64b4792f3d52931db356f42e690e0.json",
+          "raw_object": "data\\raw\\objects\\50849d320b41e3444b93bbcb016ba59fd4e1f5c9e40a0c8309370c6b6178f810.json",
+          "request_sha256": "a2392461a9faf7361cf379a12843ae2ac519d79c26f86d83b587d03edea7ff95",
+          "raw_object_sha256": "50849d320b41e3444b93bbcb016ba59fd4e1f5c9e40a0c8309370c6b6178f810"
+        },
+        "player_stat": {
+          "request_index": "data\\raw\\requests\\cd38539bb8dd5feefba0aa8fdfa8e5a8046c998a78980342456e4d16fec19f64.json",
+          "raw_object": "data\\raw\\objects\\576645599898735a055fa896e0853a0dc5bd83185bc31cd6685b5e1577e2874d.json",
+          "request_sha256": "030a2ef9aab6f52e7ec40b3f9da099b54fdcbae2a2618670e2616c94589165dc",
+          "raw_object_sha256": "576645599898735a055fa896e0853a0dc5bd83185bc31cd6685b5e1577e2874d"
+        }
+      },
+      "classification": "TEAM_SHOOTING_FIELD_ERROR",
+      "finding": "team-record FG total differs by one attempt or make; player-detail sums match normalized DB and points identity."
+    }
+  ],
+  "decision": "Keep raw endpoint values immutable; use player-detail consensus only in derived calculations, retain a quality flag, and do not overwrite the archived team response.",
+  "limitations": [
+    "The archived payloads contain mojibake player display names; IDs and endpoint values are used for traceability.",
+    "Classification describes evidence consistency, not the original provider correction process."
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "marcel": {
+    "weight_t1": 5.0,
+    "weight_t2": 4.0,
+    "weight_t3": 3.0,
+    "c_counting": 600.0,
+    "c_rate": 1000.0
+  },
+  "aging": {
+    "peak_age": 28,
+    "dev_rate_u24": 0.018,
+    "decline_rate_31p": 0.045,
+    "mpg_decline_31p": 0.06
+  },
+  "adjustments": {
+    "military_return_rate_factor": 0.94,
+    "military_return_mpg_factor": 0.85,
+    "rookie_foreign_prior_discount": 0.92,
+    "coach_change_pace_reversion": 0.5
+  },
+  "benchmarks": {
+    "kbl_standard_pace": 74.5,
+    "league_gp_limit": 54,
+    "min_sample_minutes": 100.0
+  },
+  "model": {
+    "gp_regression_seasons": 0.25,
+    "min_group_minutes": 600,
+    "low_sample_minutes": 200,
+    "low_sample_prior_weight": 0.8,
+    "injury_gp_factor": 0.85,
+    "transfer_mpg_reversion": 0.1,
+    "rookie_mpg_factor": 0.6,
+    "age_date": "10-01"
+  },
+  "opportunity": {
+    "foreign_uncontracted_prob": 0.05,
+    "domestic_fa_prob": 0.95,
+    "injury_dnp_prob": 0.40
+  },
+  "coldstart": {
+    "rookie_lottery_mpg": 18.5,
+    "rookie_round1_mpg": 12.0,
+    "rookie_round2_mpg": 5.0,
+    "foreign_center_mpg": 26.0,
+    "foreign_guard_mpg": 24.0
+  },
+  "roles": {
+    "usage_crowding_discount": 0.08,
+    "solo_option_boost": 0.10
+  },
+  "intervals": {
+    "enabled": true,
+    "method": "conformal_empirical_quantile",
+    "alpha_80": 0.20,
+    "alpha_90": 0.10,
+    "starter_mpg_threshold": 20.0,
+    "min_tier_samples": 30
+  }
+}

@@ -1,0 +1,452 @@
+[
+  {
+    "source": "evaluation_pdf_page1_table2",
+    "metric": "ppg",
+    "loss": "mae",
+    "model": "carryover",
+    "printed": 2.162,
+    "recomputed": 2.1621580716225335,
+    "matches_3_decimal_rounding": true
+  },
+  {
+    "source": "evaluation_pdf_page1_table2",
+    "metric": "ppg",
+    "loss": "mae",
+    "model": "mean_3yr",
+    "printed": 2.155,
+    "recomputed": 2.1548557178718544,
+    "matches_3_decimal_rounding": true
+  },
+  {
+    "source": "evaluation_pdf_page1_table2",
+    "metric": "ppg",
+    "loss": "mae",
+    "model": "naive_marcel",
+    "printed": 2.118,
+    "recomputed": 2.118177549158368,
+    "matches_3_decimal_rounding": true
+  },
+  {
+    "source": "evaluation_pdf_page1_table2",
+    "metric": "ppg",
+    "loss": "mae",
+    "model": "marcel",
+    "printed": 2.035,
+    "recomputed": 2.035324892486305,
+    "matches_3_decimal_rounding": true
+  },
+  {
+    "source": "evaluation_pdf_page1_table2",
+    "metric": "ppg",
+    "loss": "rmse",
+    "model": "carryover",
+    "printed": 3.123,
+    "recomputed": 3.1232024915433567,
+    "matches_3_decimal_rounding": true
+  },
+  {
+    "source": "evaluation_pdf_page1_table2",
+    "metric": "ppg",
+    "loss": "rmse",
+    "model": "mean_3yr",
+    "printed": 2.956,
+    "recomputed": 2.9563738106593593,
+    "matches_3_decimal_rounding": true
+  },
+  {
+    "source": "evaluation_pdf_page1_table2",
+    "metric": "ppg",
+    "loss": "rmse",
+    "model": "naive_marcel",
+    "printed": 2.897,
+    "recomputed": 2.897304830831082,
+    "matches_3_decimal_rounding": true
+  },
+  {
+    "source": "evaluation_pdf_page1_table2",
+    "metric": "ppg",
+    "loss": "rmse",
+    "model": "marcel",
+    "printed": 2.545,
+    "recomputed": 2.544998989038266,
+    "matches_3_decimal_rounding": true
+  },
+  {
+    "source": "evaluation_pdf_page1_table2",
+    "metric": "mpg",
+    "loss": "mae",
+    "model": "carryover",
+    "printed": 5.767,
+    "recomputed": 5.7665638577752985,
+    "matches_3_decimal_rounding": true
+  },
+  {
+    "source": "evaluation_pdf_page1_table2",
+    "metric": "mpg",
+    "loss": "mae",
+    "model": "mean_3yr",
+    "printed": 5.487,
+    "recomputed": 5.486661747355177,
+    "matches_3_decimal_rounding": true
+  },
+  {
+    "source": "evaluation_pdf_page1_table2",
+    "metric": "mpg",
+    "loss": "mae",
+    "model": "naive_marcel",
+    "printed": 5.393,
+    "recomputed": 5.392558959689381,
+    "matches_3_decimal_rounding": true
+  },
+  {
+    "source": "evaluation_pdf_page1_table2",
+    "metric": "mpg",
+    "loss": "mae",
+    "model": "marcel",
+    "printed": 5.153,
+    "recomputed": 5.153271810614538,
+    "matches_3_decimal_rounding": true
+  },
+  {
+    "source": "evaluation_pdf_page1_table2",
+    "metric": "rpg",
+    "loss": "mae",
+    "model": "carryover",
+    "printed": 1.047,
+    "recomputed": 1.0470597549286098,
+    "matches_3_decimal_rounding": true
+  },
+  {
+    "source": "evaluation_pdf_page1_table2",
+    "metric": "rpg",
+    "loss": "mae",
+    "model": "mean_3yr",
+    "printed": 0.9,
+    "recomputed": 0.8997698811960922,
+    "matches_3_decimal_rounding": true
+  },
+  {
+    "source": "evaluation_pdf_page1_table2",
+    "metric": "rpg",
+    "loss": "mae",
+    "model": "naive_marcel",
+    "printed": 0.886,
+    "recomputed": 0.885909647452016,
+    "matches_3_decimal_rounding": true
+  },
+  {
+    "source": "evaluation_pdf_page1_table2",
+    "metric": "rpg",
+    "loss": "mae",
+    "model": "marcel",
+    "printed": 0.861,
+    "recomputed": 0.8605626050399573,
+    "matches_3_decimal_rounding": true
+  },
+  {
+    "source": "evaluation_pdf_page1_table2",
+    "metric": "apg",
+    "loss": "mae",
+    "model": "carryover",
+    "printed": 0.59,
+    "recomputed": 0.5899889189490957,
+    "matches_3_decimal_rounding": true
+  },
+  {
+    "source": "evaluation_pdf_page1_table2",
+    "metric": "apg",
+    "loss": "mae",
+    "model": "mean_3yr",
+    "printed": 0.605,
+    "recomputed": 0.6051498412789328,
+    "matches_3_decimal_rounding": true
+  },
+  {
+    "source": "evaluation_pdf_page1_table2",
+    "metric": "apg",
+    "loss": "mae",
+    "model": "naive_marcel",
+    "printed": 0.588,
+    "recomputed": 0.587598518963869,
+    "matches_3_decimal_rounding": true
+  },
+  {
+    "source": "evaluation_pdf_page1_table2",
+    "metric": "apg",
+    "loss": "mae",
+    "model": "marcel",
+    "printed": 0.59,
+    "recomputed": 0.5899364328319492,
+    "matches_3_decimal_rounding": true
+  },
+  {
+    "source": "evaluation_pdf_page1_table2",
+    "metric": "3pm",
+    "loss": "mae",
+    "model": "carryover",
+    "printed": 0.32,
+    "recomputed": 0.32002446260986117,
+    "matches_3_decimal_rounding": true
+  },
+  {
+    "source": "evaluation_pdf_page1_table2",
+    "metric": "3pm",
+    "loss": "mae",
+    "model": "mean_3yr",
+    "printed": 0.317,
+    "recomputed": 0.3172094693502733,
+    "matches_3_decimal_rounding": true
+  },
+  {
+    "source": "evaluation_pdf_page1_table2",
+    "metric": "3pm",
+    "loss": "mae",
+    "model": "naive_marcel",
+    "printed": 0.315,
+    "recomputed": 0.31500140682420424,
+    "matches_3_decimal_rounding": true
+  },
+  {
+    "source": "evaluation_pdf_page1_table2",
+    "metric": "3pm",
+    "loss": "mae",
+    "model": "marcel",
+    "printed": 0.309,
+    "recomputed": 0.30889525384955246,
+    "matches_3_decimal_rounding": true
+  },
+  {
+    "source": "evaluation_pdf_page1_table2",
+    "metric": "spg",
+    "loss": "mae",
+    "model": "carryover",
+    "printed": 0.24,
+    "recomputed": 0.24003921397927402,
+    "matches_3_decimal_rounding": true
+  },
+  {
+    "source": "evaluation_pdf_page1_table2",
+    "metric": "spg",
+    "loss": "mae",
+    "model": "mean_3yr",
+    "printed": 0.208,
+    "recomputed": 0.20842683886551258,
+    "matches_3_decimal_rounding": true
+  },
+  {
+    "source": "evaluation_pdf_page1_table2",
+    "metric": "spg",
+    "loss": "mae",
+    "model": "naive_marcel",
+    "printed": 0.206,
+    "recomputed": 0.2057180240776815,
+    "matches_3_decimal_rounding": true
+  },
+  {
+    "source": "evaluation_pdf_page1_table2",
+    "metric": "spg",
+    "loss": "mae",
+    "model": "marcel",
+    "printed": 0.199,
+    "recomputed": 0.19904561286280598,
+    "matches_3_decimal_rounding": true
+  },
+  {
+    "source": "evaluation_pdf_page1_table2",
+    "metric": "bpg",
+    "loss": "mae",
+    "model": "carryover",
+    "printed": 0.098,
+    "recomputed": 0.09801368301368062,
+    "matches_3_decimal_rounding": true
+  },
+  {
+    "source": "evaluation_pdf_page1_table2",
+    "metric": "bpg",
+    "loss": "mae",
+    "model": "mean_3yr",
+    "printed": 0.08,
+    "recomputed": 0.0801918992368185,
+    "matches_3_decimal_rounding": true
+  },
+  {
+    "source": "evaluation_pdf_page1_table2",
+    "metric": "bpg",
+    "loss": "mae",
+    "model": "naive_marcel",
+    "printed": 0.08,
+    "recomputed": 0.08006048181595,
+    "matches_3_decimal_rounding": true
+  },
+  {
+    "source": "evaluation_pdf_page1_table2",
+    "metric": "bpg",
+    "loss": "mae",
+    "model": "marcel",
+    "printed": 0.081,
+    "recomputed": 0.08102340015722195,
+    "matches_3_decimal_rounding": true
+  },
+  {
+    "source": "evaluation_pdf_page1_table2",
+    "metric": "gp",
+    "loss": "mae",
+    "model": "carryover",
+    "printed": 13.103,
+    "recomputed": 13.102739726027398,
+    "matches_3_decimal_rounding": true
+  },
+  {
+    "source": "evaluation_pdf_page1_table2",
+    "metric": "gp",
+    "loss": "mae",
+    "model": "mean_3yr",
+    "printed": 11.116,
+    "recomputed": 11.116438356164384,
+    "matches_3_decimal_rounding": true
+  },
+  {
+    "source": "evaluation_pdf_page1_table2",
+    "metric": "gp",
+    "loss": "mae",
+    "model": "naive_marcel",
+    "printed": 11.21,
+    "recomputed": 11.209855403348552,
+    "matches_3_decimal_rounding": true
+  },
+  {
+    "source": "evaluation_pdf_page1_table2",
+    "metric": "gp",
+    "loss": "mae",
+    "model": "marcel",
+    "printed": 11.206,
+    "recomputed": 11.20644620393287,
+    "matches_3_decimal_rounding": true
+  },
+  {
+    "source": "evaluation_pdf_page1_table2",
+    "metric": "total_pts",
+    "loss": "mae",
+    "model": "carryover",
+    "printed": 114.336,
+    "recomputed": 114.33561643835617,
+    "matches_3_decimal_rounding": true
+  },
+  {
+    "source": "evaluation_pdf_page1_table2",
+    "metric": "total_pts",
+    "loss": "mae",
+    "model": "mean_3yr",
+    "printed": 114.336,
+    "recomputed": 114.33585593552948,
+    "matches_3_decimal_rounding": true
+  },
+  {
+    "source": "evaluation_pdf_page1_table2",
+    "metric": "total_pts",
+    "loss": "mae",
+    "model": "naive_marcel",
+    "printed": 112.379,
+    "recomputed": 112.37916765986246,
+    "matches_3_decimal_rounding": true
+  },
+  {
+    "source": "evaluation_pdf_page1_table2",
+    "metric": "total_pts",
+    "loss": "mae",
+    "model": "marcel",
+    "printed": 107.927,
+    "recomputed": 107.92744141343375,
+    "matches_3_decimal_rounding": true
+  },
+  {
+    "source": "secondary_v2.1_pdf_page3_table5",
+    "metric": "ppg",
+    "loss": "mae",
+    "model": "naive_marcel",
+    "printed": 2.118,
+    "recomputed": 2.118177549158368,
+    "matches_3_decimal_rounding": true
+  },
+  {
+    "source": "secondary_v2.1_pdf_page3_table5",
+    "metric": "ppg",
+    "loss": "mae",
+    "model": "marcel",
+    "printed": 2.035,
+    "recomputed": 2.035324892486305,
+    "matches_3_decimal_rounding": true
+  },
+  {
+    "source": "secondary_v2.1_pdf_page3_table5",
+    "metric": "rpg",
+    "loss": "mae",
+    "model": "naive_marcel",
+    "printed": 1.042,
+    "recomputed": 0.885909647452016,
+    "matches_3_decimal_rounding": false
+  },
+  {
+    "source": "secondary_v2.1_pdf_page3_table5",
+    "metric": "rpg",
+    "loss": "mae",
+    "model": "marcel",
+    "printed": 1.002,
+    "recomputed": 0.8605626050399573,
+    "matches_3_decimal_rounding": false
+  },
+  {
+    "source": "secondary_v2.1_pdf_page3_table5",
+    "metric": "apg",
+    "loss": "mae",
+    "model": "naive_marcel",
+    "printed": 0.698,
+    "recomputed": 0.587598518963869,
+    "matches_3_decimal_rounding": false
+  },
+  {
+    "source": "secondary_v2.1_pdf_page3_table5",
+    "metric": "apg",
+    "loss": "mae",
+    "model": "marcel",
+    "printed": 0.668,
+    "recomputed": 0.5899364328319492,
+    "matches_3_decimal_rounding": false
+  },
+  {
+    "source": "secondary_v2.1_pdf_page3_table5",
+    "metric": "spg",
+    "loss": "mae",
+    "model": "naive_marcel",
+    "printed": 0.298,
+    "recomputed": 0.2057180240776815,
+    "matches_3_decimal_rounding": false
+  },
+  {
+    "source": "secondary_v2.1_pdf_page3_table5",
+    "metric": "spg",
+    "loss": "mae",
+    "model": "marcel",
+    "printed": 0.282,
+    "recomputed": 0.19904561286280598,
+    "matches_3_decimal_rounding": false
+  },
+  {
+    "source": "secondary_v2.1_pdf_page3_table5",
+    "metric": "mpg",
+    "loss": "mae",
+    "model": "naive_marcel",
+    "printed": 5.682,
+    "recomputed": 5.392558959689381,
+    "matches_3_decimal_rounding": false
+  },
+  {
+    "source": "secondary_v2.1_pdf_page3_table5",
+    "metric": "mpg",
+    "loss": "mae",
+    "model": "marcel",
+    "printed": 5.394,
+    "recomputed": 5.153271810614538,
+    "matches_3_decimal_rounding": false
+  }
+]

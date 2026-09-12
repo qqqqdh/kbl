@@ -1,0 +1,29 @@
+{
+  "tmp/backtest_2025": {
+    "sha256": "942f0e1e502a45381c18bc65620eaf9f0de3f8897c1047ba5c037ab962a77633",
+    "bytes": 574152
+  },
+  "configs/projection_params.json": {
+    "sha256": "d11e4fc3f56877f85578340c2408370bddf24e15701bdbc3e1eddd3d77e3efce",
+    "bytes": 863
+  },
+  "KBL_맞춤형_2차지표_기술보고서.pdf": {
+    "sha256": "3736b452400a7b2170409fc51f741e91ed56931c5418dcde3c2b56b9b7fda363",
+    "bytes": 178797
+  },
+  "KBL_Statistical_Projection_System_Evaluation_Report.pdf": {
+    "sha256": "16613f2ce013567126f536d2a2038a16e57b2cea12f836da7a5f17541af681ff",
+    "bytes": 125158
+  },
+  "KBL_Final_System_Specification_v3_0.pdf": {
+    "sha256": "f90e7ddc2161c2fba273db9407b9f1d5af59f72b8edec3939a2f138c880a6c95",
+    "bytes": 124221
+  },
+  "kbl.exe": {
+    "sha256": "02eec3de94ac851e80c62b50dd010d09703f40d623a40a813873cd0375b669e3",
+    "bytes": 16246272
+  },
+  "snapshot_database": {
+    "sha256": "38ee28622cc0a729c82483cc0b1c5e185ce9a417017fdefaf6ebb82b7e1c0821"
+  }
+}

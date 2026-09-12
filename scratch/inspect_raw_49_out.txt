@@ -1,0 +1,21 @@
+Total seasonCode 49 records found: 185
+Team 70: 291482 - 주현우 | country= | pos=FD
+Team 16: 291511 - 이선 알바노 | country=필리핀 | pos=GD
+Team 50: 291489 - 문시윤 | country= | pos=FD
+Team 66: 291778 - 케빈 켐바오 | country=필리핀 | pos=FD
+Team 70: 291583 - 렌즈 아반도 | country=필리핀 | pos=GD
+Team 35: 291787 - 케렘 칸터 | country=터키 | pos=C
+Team 64: 291556 - 샘조세프 벨란겔 | country=필리핀 | pos=GD
+Team 50: 291432 - 아셈 마레이 | country=이집트 | pos=C
+Team 55: 291248 - 자밀 워니 | country=미국 | pos=C
+Team 55: 291869 - 프레디 | country=콩고 | pos=C
+Team 66: 291391 - 조석호 | country= | pos=GD
+Team 60: 291342 - 숀 롱 | country=미국 | pos=C
+Team 70: 291281 - 김세창 | country= | pos=GD
+Team 50: 291699 - 칼 타마요 | country=필리핀 | pos=FD
+Team 16: 291483 - 정호영 | country= | pos=GD
+Team 35: 291512 - 저스틴 구탕 | country=필리핀 | pos=FD
+Team 35: 291370 - 박진철 | country= | pos=C
+Team 16: 291785 - 헨리 엘런슨 | country=미국 | pos=FD
+Team 55: 291383 - 임현택 | country= | pos=FD
+Team 55: 291784 - 알빈 톨렌티노 | country=필리핀 | pos=FD

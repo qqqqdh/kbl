@@ -1,0 +1,40 @@
+{
+  "generated_at": "2026-09-12",
+  "files": [
+    {
+      "source_md": "output\\research_restart\\KBL_2차지표_연구_프로토콜_v1.md",
+      "source_sha256": "c79e1fbf6ab02f68a623c2d9b83c021bfffe4125435adf4f6ccb8fa46056c925",
+      "pdf": "output\\pdf\\KBL_2차지표_연구_프로토콜_v1.pdf",
+      "pdf_sha256": "ba75d18565b5141be5a41056d87bb3483d276da275c95c19a1bd65984ab2ebd4",
+      "pdf_bytes": 71873
+    },
+    {
+      "source_md": "output\\research_restart\\point_in_time_gap_audit.md",
+      "source_sha256": "1c9482d19630721e25dcb9c26f37ca1e5636a71f43a657c4bda82b11e75a6bf9",
+      "pdf": "output\\pdf\\point_in_time_gap_audit.pdf",
+      "pdf_sha256": "a4579c1f6a10ea45aa084d6ea8da6bbe40fb4da99c1af8dbbc4d2ebd2ff7ed20",
+      "pdf_bytes": 69691
+    },
+    {
+      "source_md": "output\\research_restart\\rcr_baseline_benchmark.md",
+      "source_sha256": "8778567007fdccb33f6a6e624eca121bf525a286ffbc31a4a90796bd16bee5fb",
+      "pdf": "output\\pdf\\rcr_baseline_benchmark.pdf",
+      "pdf_sha256": "8bebe2829b025c64e1b136d232d315ae69e1a5757f7c8db797674ab54fa9b086",
+      "pdf_bytes": 72759
+    },
+    {
+      "source_md": "output\\research_restart\\rcr_multiseason_validation.md",
+      "source_sha256": "3dc98be4de7e840cf31b95c4a053ea07b621465c1b66d3303d3036de68e3618d",
+      "pdf": "output\\pdf\\rcr_multiseason_validation.pdf",
+      "pdf_sha256": "dc1fb191a1fb5703e28ae005c536d9d5332b207755bf054b4735bd8ca28fb60f",
+      "pdf_bytes": 70022
+    },
+    {
+      "source_md": "output\\research_restart\\team_reconciliation_investigation.md",
+      "source_sha256": "5f9667e441fc6093906d79bb6600ac27473d99bec442191dd506f8a2419ee6ac",
+      "pdf": "output\\pdf\\team_reconciliation_investigation.pdf",
+      "pdf_sha256": "15282c60a4dcf3dee1a1f2af45d21ccc63d76756e0b33e3dc69086350fb4330a",
+      "pdf_bytes": 72214
+    }
+  ]
+}

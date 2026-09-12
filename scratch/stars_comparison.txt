@@ -1,0 +1,112 @@
+허훈 (KT) [291085]:
+  GP: 실제 40경기 | Marcel 34.0경기 | Carry 41경기
+  MPG: 실제 29.3분 | Marcel 28.5분 | Carry 31.0분
+  PPG: 실제 13.07점 | Marcel 12.93점 (오차 0.15점) | Carry 13.76점 (오차 0.68점)
+  RPG: 실제 2.85개 | Marcel 2.44개 | Carry 2.54개
+  APG: 실제 6.90개 | Marcel 4.75개 | Carry 6.17개
+  3PM: 실제 1.57개 | Marcel 2.08개 | Carry 2.17개
+  총득점: 실제 523점 | Marcel 439.2점 | Carry 564점
+허웅 (KCC) [290776]:
+  GP: 실제 45경기 | Marcel 42.4경기 | Carry 39경기
+  MPG: 실제 30.9분 | Marcel 26.9분 | Carry 28.5분
+  PPG: 실제 16.42점 | Marcel 12.35점 (오차 4.07점) | Carry 14.28점 (오차 2.14점)
+  RPG: 실제 2.58개 | Marcel 1.82개 | Carry 1.85개
+  APG: 실제 3.18개 | Marcel 3.27개 | Carry 3.95개
+  3PM: 실제 2.80개 | Marcel 1.95개 | Carry 2.31개
+  총득점: 실제 739점 | Marcel 523.2점 | Carry 557점
+이선 알바노 (DB) [291511]:
+  GP: 실제 54경기 | Marcel 52.4경기 | Carry 54경기
+  MPG: 실제 34.6분 | Marcel 32.2분 | Carry 33.5분
+  PPG: 실제 17.63점 | Marcel 15.41점 (오차 2.22점) | Carry 16.72점 (오차 0.91점)
+  RPG: 실제 4.24개 | Marcel 3.51개 | Carry 3.96개
+  APG: 실제 6.72개 | Marcel 5.76개 | Carry 5.83개
+  3PM: 실제 2.28개 | Marcel 1.69개 | Carry 1.85개
+  총득점: 실제 952점 | Marcel 807.4점 | Carry 903점
+이정현 (소노) [291488]:
+  GP: 실제 49경기 | Marcel 40.0경기 | Carry 32경기
+  MPG: 실제 33.9분 | Marcel 33.8분 | Carry 31.2분
+  PPG: 실제 18.55점 | Marcel 17.54점 (오차 1.01점) | Carry 16.78점 (오차 1.77점)
+  RPG: 실제 2.57개 | Marcel 2.90개 | Carry 2.44개
+  APG: 실제 5.22개 | Marcel 4.94개 | Carry 4.28개
+  3PM: 실제 2.41개 | Marcel 2.41개 | Carry 2.44개
+  총득점: 실제 909점 | Marcel 700.9점 | Carry 537점
+자밀 워니 (SK) [291248]:
+  GP: 실제 50경기 | Marcel 52.0경기 | Carry 54경기
+  MPG: 실제 33.7분 | Marcel 31.3분 | Carry 33.2분
+  PPG: 실제 23.16점 | Marcel 20.87점 (오차 2.29점) | Carry 22.65점 (오차 0.51점)
+  RPG: 실제 10.86개 | Marcel 10.57개 | Carry 11.94개
+  APG: 실제 4.76개 | Marcel 3.61개 | Carry 4.41개
+  3PM: 실제 1.72개 | Marcel 0.87개 | Carry 1.41개
+  총득점: 실제 1158점 | Marcel 1084.5점 | Carry 1223점
+아셈 마레이 (LG) [291432]:
+  GP: 실제 52경기 | Marcel 42.5경기 | Carry 39경기
+  MPG: 실제 29.4분 | Marcel 24.2분 | Carry 27.0분
+  PPG: 실제 16.37점 | Marcel 13.07점 (오차 3.29점) | Carry 16.05점 (오차 0.31점)
+  RPG: 실제 14.21개 | Marcel 10.53개 | Carry 13.08개
+  APG: 실제 5.37개 | Marcel 2.68개 | Carry 4.49개
+  3PM: 실제 0.08개 | Marcel 0.08개 | Carry 0.03개
+  총득점: 실제 851점 | Marcel 555.8점 | Carry 626점
+하윤기 (KT) [291492]:
+  GP: 실제 27경기 | Marcel 43.4경기 | Carry 42경기
+  MPG: 실제 29.7분 | Marcel 27.9분 | Carry 24.1분
+  PPG: 실제 8.85점 | Marcel 13.27점 (오차 4.42점) | Carry 10.24점 (오차 1.39점)
+  RPG: 실제 4.70개 | Marcel 5.95개 | Carry 4.98개
+  APG: 실제 1.56개 | Marcel 1.40개 | Carry 1.02개
+  3PM: 실제 0.00개 | Marcel 0.04개 | Carry 0.00개
+  총득점: 실제 239점 | Marcel 575.6점 | Carry 430점
+김선형 (SK) [290407]:
+  GP: 실제 30경기 | Marcel 45.0경기 | Carry 51경기
+  MPG: 실제 25.6분 | Marcel 25.5분 | Carry 30.3분
+  PPG: 실제 9.77점 | Marcel 10.46점 (오차 0.70점) | Carry 12.90점 (오차 3.14점)
+  RPG: 실제 2.37개 | Marcel 2.25개 | Carry 3.20개
+  APG: 실제 3.40개 | Marcel 3.92개 | Carry 4.25개
+  3PM: 실제 0.93개 | Marcel 1.04개 | Carry 1.39개
+  총득점: 실제 293점 | Marcel 470.6점 | Carry 658점
+유기상 (LG) [291640]:
+  GP: 실제 50경기 | Marcel 44.4경기 | Carry 42경기
+  MPG: 실제 30.2분 | Marcel 27.3분 | Carry 30.3분
+  PPG: 실제 12.36점 | Marcel 9.80점 (오차 2.56점) | Carry 11.05점 (오차 1.31점)
+  RPG: 실제 2.06개 | Marcel 2.52개 | Carry 2.57개
+  APG: 실제 1.10개 | Marcel 1.42개 | Carry 1.52개
+  3PM: 실제 2.64개 | Marcel 2.07개 | Carry 2.40개
+  총득점: 실제 618점 | Marcel 434.7점 | Carry 464점
+최준용 (KCC) [290993]:
+  GP: 실제 22경기 | Marcel 25.7경기 | Carry 17경기
+  MPG: 실제 24.6분 | Marcel 27.7분 | Carry 27.4분
+  PPG: 실제 11.55점 | Marcel 11.32점 (오차 0.22점) | Carry 14.35점 (오차 2.81점)
+  RPG: 실제 5.36개 | Marcel 5.32개 | Carry 6.82개
+  APG: 실제 2.86개 | Marcel 3.11개 | Carry 3.82개
+  3PM: 실제 1.32개 | Marcel 1.20개 | Carry 1.47개
+  총득점: 실제 254점 | Marcel 291.2점 | Carry 244점
+박지훈 (정관장) [291008]:
+  GP: 실제 47경기 | Marcel 51.7경기 | Carry 54경기
+  MPG: 실제 27.1분 | Marcel 27.4분 | Carry 31.5분
+  PPG: 실제 11.40점 | Marcel 11.03점 (오차 0.37점) | Carry 12.98점 (오차 1.58점)
+  RPG: 실제 3.77개 | Marcel 3.52개 | Carry 4.24개
+  APG: 실제 4.55개 | Marcel 4.11개 | Carry 5.15개
+  3PM: 실제 1.04개 | Marcel 1.09개 | Carry 1.39개
+  총득점: 실제 536점 | Marcel 570.0점 | Carry 701점
+칼 타마요 (LG) [291699]:
+  GP: 실제 44경기 | Marcel 47.6경기 | Carry 50경기
+  MPG: 실제 29.2분 | Marcel 26.3분 | Carry 26.3분
+  PPG: 실제 14.80점 | Marcel 14.54점 (오차 0.26점) | Carry 15.10점 (오차 0.30점)
+  RPG: 실제 5.75개 | Marcel 5.61개 | Carry 5.82개
+  APG: 실제 2.55개 | Marcel 2.39개 | Carry 2.24개
+  3PM: 실제 1.11개 | Marcel 1.12개 | Carry 1.06개
+  총득점: 실제 651점 | Marcel 691.7점 | Carry 755점
+문성곤 (KT) [290661]:
+  GP: 실제 44경기 | Marcel 47.0경기 | Carry 49경기
+  MPG: 실제 10.5분 | Marcel 20.3분 | Carry 16.9분
+  PPG: 실제 1.50점 | Marcel 4.38점 (오차 2.88점) | Carry 3.35점 (오차 1.85점)
+  RPG: 실제 1.84개 | Marcel 3.08개 | Carry 3.12개
+  APG: 실제 0.43개 | Marcel 1.32개 | Carry 1.02개
+  3PM: 실제 0.32개 | Marcel 0.84개 | Carry 0.78개
+  총득점: 실제 66점 | Marcel 205.9점 | Carry 164점
+문정현 (KT) [291667]:
+  GP: 실제 46경기 | Marcel 46.7경기 | Carry 46경기
+  MPG: 실제 27.9분 | Marcel 22.1분 | Carry 26.7분
+  PPG: 실제 7.89점 | Marcel 6.55점 (오차 1.34점) | Carry 7.72점 (오차 0.17점)
+  RPG: 실제 5.48개 | Marcel 4.20개 | Carry 5.24개
+  APG: 실제 1.61개 | Marcel 1.55개 | Carry 1.96개
+  3PM: 실제 0.72개 | Marcel 0.83개 | Carry 0.93개
+  총득점: 실제 363점 | Marcel 305.9점 | Carry 355점

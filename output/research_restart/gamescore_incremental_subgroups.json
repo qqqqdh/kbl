@@ -1,0 +1,273 @@
+{
+  "version": "gamescore-subgroup-incremental-v0.1",
+  "generated_at": "2026-09-12T11:06:32.870516+00:00",
+  "database": "C:\\Users\\user\\Desktop\\kbl\\kbl_analytics.db",
+  "database_sha256": "bd75b9f9329637ad152129c23f6f53897e77ed090a74454cbe3c1bcbdc57b6bd",
+  "scope": "Expanding-window next-season Game Score/40 prediction; research only; no production changes.",
+  "design": {
+    "base_features": [
+      "prior PTS/40",
+      "prior MPG",
+      "prior USG"
+    ],
+    "added_feature": "prior Game Score/40",
+    "subgroups": [
+      "prior minutes bands",
+      "stable/role-change proxy from prior-season halves"
+    ],
+    "target": "next-season Game Score/40",
+    "time_order": "train only on earlier target seasons",
+    "retrospective_caveat": "Corrected snapshot, not historical-vintage PIT; 2025 is design-exposed."
+  },
+  "minimum_thresholds": {
+    "250": {
+      "pair_count": 457,
+      "evaluated_pair_count": 360,
+      "folds": [
+        {
+          "target_season": 2022,
+          "training_pairs": 97,
+          "test_pairs": 88,
+          "models": {
+            "simple_pts40_mpg_usg": {
+              "n": 88,
+              "mae": 2.7044934734588266
+            },
+            "plus_gmsc40": {
+              "n": 88,
+              "mae": 2.371094842584304
+            }
+          }
+        },
+        {
+          "target_season": 2023,
+          "training_pairs": 185,
+          "test_pairs": 89,
+          "models": {
+            "simple_pts40_mpg_usg": {
+              "n": 89,
+              "mae": 3.1647454373182935
+            },
+            "plus_gmsc40": {
+              "n": 89,
+              "mae": 2.662133970151996
+            }
+          }
+        },
+        {
+          "target_season": 2024,
+          "training_pairs": 274,
+          "test_pairs": 92,
+          "models": {
+            "simple_pts40_mpg_usg": {
+              "n": 92,
+              "mae": 2.8797778618186847
+            },
+            "plus_gmsc40": {
+              "n": 92,
+              "mae": 2.4886865738600035
+            }
+          }
+        },
+        {
+          "target_season": 2025,
+          "training_pairs": 366,
+          "test_pairs": 91,
+          "models": {
+            "simple_pts40_mpg_usg": {
+              "n": 91,
+              "mae": 2.4135696335475116
+            },
+            "plus_gmsc40": {
+              "n": 91,
+              "mae": 2.293022659041565
+            }
+          }
+        }
+      ],
+      "pooled_models": {
+        "simple_pts40_mpg_usg": {
+          "n": 360,
+          "mae": 2.789533804238465,
+          "rmse": 3.8118605326997566
+        },
+        "plus_gmsc40": {
+          "n": 360,
+          "mae": 2.453362489607914,
+          "rmse": 3.3772700877395367
+        }
+      },
+      "subgroups": [
+        {
+          "subgroup": "all",
+          "n": 360,
+          "simple_mae": 2.789533804238465,
+          "plus_mae": 2.453362489607914,
+          "mae_difference_plus_minus_simple": -0.33617131463055117
+        },
+        {
+          "subgroup": "minutes_250_500",
+          "n": 77,
+          "simple_mae": 3.3288674963888023,
+          "plus_mae": 3.004508400005255,
+          "mae_difference_plus_minus_simple": -0.3243590963835472
+        },
+        {
+          "subgroup": "minutes_500_750",
+          "n": 57,
+          "simple_mae": 3.5218370719027314,
+          "plus_mae": 3.1009021793118534,
+          "mae_difference_plus_minus_simple": -0.420934892590878
+        },
+        {
+          "subgroup": "minutes_750_plus",
+          "n": 226,
+          "simple_mae": 2.421082562855991,
+          "plus_mae": 2.1022651559188885,
+          "mae_difference_plus_minus_simple": -0.31881740693710237
+        },
+        {
+          "subgroup": "stable_proxy",
+          "n": 157,
+          "simple_mae": 2.702386371408485,
+          "plus_mae": 2.4278633849234508,
+          "mae_difference_plus_minus_simple": -0.27452298648503426
+        },
+        {
+          "subgroup": "role_change_proxy",
+          "n": 203,
+          "simple_mae": 2.856933542929632,
+          "plus_mae": 2.4730834720486077,
+          "mae_difference_plus_minus_simple": -0.3838500708810244
+        }
+      ]
+    },
+    "500": {
+      "pair_count": 352,
+      "evaluated_pair_count": 283,
+      "folds": [
+        {
+          "target_season": 2022,
+          "training_pairs": 69,
+          "test_pairs": 67,
+          "models": {
+            "simple_pts40_mpg_usg": {
+              "n": 67,
+              "mae": 2.5255336351900213
+            },
+            "plus_gmsc40": {
+              "n": 67,
+              "mae": 1.9899947706497394
+            }
+          }
+        },
+        {
+          "target_season": 2023,
+          "training_pairs": 136,
+          "test_pairs": 71,
+          "models": {
+            "simple_pts40_mpg_usg": {
+              "n": 71,
+              "mae": 3.0870505759758915
+            },
+            "plus_gmsc40": {
+              "n": 71,
+              "mae": 2.461837849115401
+            }
+          }
+        },
+        {
+          "target_season": 2024,
+          "training_pairs": 207,
+          "test_pairs": 74,
+          "models": {
+            "simple_pts40_mpg_usg": {
+              "n": 74,
+              "mae": 2.7578783651836494
+            },
+            "plus_gmsc40": {
+              "n": 74,
+              "mae": 2.4934267639542393
+            }
+          }
+        },
+        {
+          "target_season": 2025,
+          "training_pairs": 281,
+          "test_pairs": 71,
+          "models": {
+            "simple_pts40_mpg_usg": {
+              "n": 71,
+              "mae": 2.0964230495004528
+            },
+            "plus_gmsc40": {
+              "n": 71,
+              "mae": 2.027509307043501
+            }
+          }
+        }
+      ],
+      "pooled_models": {
+        "simple_pts40_mpg_usg": {
+          "n": 283,
+          "mae": 2.6195066430747067,
+          "rmse": 3.511487726726769
+        },
+        "plus_gmsc40": {
+          "n": 283,
+          "mae": 2.249423598068651,
+          "rmse": 3.0149821203685367
+        }
+      },
+      "subgroups": [
+        {
+          "subgroup": "all",
+          "n": 283,
+          "simple_mae": 2.6195066430747067,
+          "plus_mae": 2.249423598068651,
+          "mae_difference_plus_minus_simple": -0.3700830450060555
+        },
+        {
+          "subgroup": "minutes_250_500",
+          "n": 0,
+          "simple_mae": null,
+          "plus_mae": null,
+          "mae_difference_plus_minus_simple": null
+        },
+        {
+          "subgroup": "minutes_500_750",
+          "n": 57,
+          "simple_mae": 3.5553153220563116,
+          "plus_mae": 3.030951470130914,
+          "mae_difference_plus_minus_simple": -0.5243638519253975
+        },
+        {
+          "subgroup": "minutes_750_plus",
+          "n": 226,
+          "simple_mae": 2.3834841001457177,
+          "plus_mae": 2.052312586088346,
+          "mae_difference_plus_minus_simple": -0.33117151405737166
+        },
+        {
+          "subgroup": "stable_proxy",
+          "n": 131,
+          "simple_mae": 2.4159030482320865,
+          "plus_mae": 2.069624817295546,
+          "mae_difference_plus_minus_simple": -0.3462782309365404
+        },
+        {
+          "subgroup": "role_change_proxy",
+          "n": 152,
+          "simple_mae": 2.794980793893017,
+          "plus_mae": 2.404381757813893,
+          "mae_difference_plus_minus_simple": -0.39059903607912405
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "USG is event-based, not a causal possession measure.",
+    "Role subgroup is an exploratory prior-season stability proxy.",
+    "Subgroup results are descriptive and not multiplicity-adjusted."
+  ]
+}

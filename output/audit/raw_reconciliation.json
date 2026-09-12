@@ -1,0 +1,63 @@
+{
+  "object_files_checked": 2561,
+  "object_hash_errors": [],
+  "request_indices_checked": 2561,
+  "request_index_errors": [],
+  "database_raw_sources_checked": 2211,
+  "database_source_hash_errors": [],
+  "player_rows_checked": 26472,
+  "player_field_mismatches": [],
+  "match_mismatches": [],
+  "raw_team_vs_normalized_db_differences": [
+    {
+      "game_id": "S47G01N4",
+      "team_id": "60",
+      "path": "/fga",
+      "left": 67,
+      "right": 68
+    },
+    {
+      "game_id": "S47G01N4",
+      "team_id": "60",
+      "path": "/fgm",
+      "left": 24,
+      "right": 25
+    },
+    {
+      "game_id": "S47G01N6",
+      "team_id": "66",
+      "path": "/fgm",
+      "left": 15,
+      "right": 16
+    },
+    {
+      "game_id": "S47G01N7",
+      "team_id": "55",
+      "path": "/fga",
+      "left": 80,
+      "right": 81
+    },
+    {
+      "game_id": "S47G01N7",
+      "team_id": "55",
+      "path": "/fgm",
+      "left": 44,
+      "right": 45
+    },
+    {
+      "game_id": "S47G01N101",
+      "team_id": "35",
+      "path": "/fga",
+      "left": 60,
+      "right": 59
+    },
+    {
+      "game_id": "S47G01N153",
+      "team_id": "64",
+      "path": "/total_minutes",
+      "left": 172.76666666666668,
+      "right": 200.0
+    }
+  ],
+  "normalized_bundle_errors": []
+}

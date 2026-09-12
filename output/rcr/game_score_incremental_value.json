@@ -1,0 +1,34 @@
+{
+  "n_samples": 320,
+  "ppg_prediction_model": {
+    "base_model": {
+      "formula": "ActualPPG ~ const + MarcelPPG",
+      "r2": 0.7173,
+      "adj_r2": 0.7165,
+      "rmse": 2.6898,
+      "marcel_ppg_coef": 0.9639,
+      "marcel_ppg_pval": 2.9678894116353097e-89
+    },
+    "incremental_model": {
+      "formula": "ActualPPG ~ const + MarcelPPG + PrevGS40M",
+      "r2": 0.7269,
+      "adj_r2": 0.7252,
+      "delta_r2": 0.0095,
+      "rmse": 2.6482,
+      "gs40_coef": 0.154,
+      "gs40_tstat": 3.3273,
+      "gs40_pval": 0.001,
+      "partial_correlation": 0.1837,
+      "nested_f_stat": 11.0707,
+      "nested_f_pval": 0.001
+    }
+  },
+  "next_season_gs40_model": {
+    "base_r2": 0.5087,
+    "full_r2": 0.6464,
+    "delta_r2": 0.1377,
+    "f_stat": 123.4479,
+    "f_pval": 1.9250828928024656e-24,
+    "gs40_persistence_coef": 0.5854
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "audit_version": "point-in-time-gap-audit-v1",
+  "audited_at": "2026-09-12",
+  "conclusion": "A true historical-vintage Point-in-Time backtest cannot yet be claimed from the available evidence.",
+  "evidence": {
+    "rcr_data_mode": "retrospective_corrected_snapshot",
+    "forecast_cutoff_in_reference": "2025-10-01",
+    "source_snapshot_hash_present": true,
+    "code_and_execution_hash_present": true,
+    "hyperparameter_config_hash_present": true,
+    "historical_vintage_versions_available": false,
+    "official_posthoc_correction_history_available": false,
+    "evaluation_rules_fully_frozen_before_2025": false
+  },
+  "raw_reconciliation": {
+    "object_files_checked": 2561,
+    "player_rows_checked": 26472,
+    "player_field_mismatches": 0,
+    "match_mismatches": 0,
+    "normalized_bundle_errors": 0,
+    "raw_team_vs_normalized_differences": 7,
+    "differences": [
+      {
+        "game_id": "S47G01N4",
+        "team_id": "60",
+        "path": "/fga",
+        "left": 67,
+        "right": 68
+      },
+      {
+        "game_id": "S47G01N4",
+        "team_id": "60",
+        "path": "/fgm",
+        "left": 24,
+        "right": 25
+      },
+      {
+        "game_id": "S47G01N6",
+        "team_id": "66",
+        "path": "/fgm",
+        "left": 15,
+        "right": 16
+      },
+      {
+        "game_id": "S47G01N7",
+        "team_id": "55",
+        "path": "/fga",
+        "left": 80,
+        "right": 81
+      },
+      {
+        "game_id": "S47G01N7",
+        "team_id": "55",
+        "path": "/fgm",
+        "left": 44,
+        "right": 45
+      },
+      {
+        "game_id": "S47G01N101",
+        "team_id": "35",
+        "path": "/fga",
+        "left": 60,
+        "right": 59
+      },
+      {
+        "game_id": "S47G01N153",
+        "team_id": "64",
+        "path": "/total_minutes",
+        "left": 172.76666666666668,
+        "right": 200.0
+      }
+    ],
+    "status": "player/match/invariant checks pass; seven team-level source-vs-normalized differences remain unresolved"
+  },
+  "required_before_pit_claim": [
+    "Archive the exact raw response or database vintage available at every cutoff",
+    "Record cutoff timestamp, source version, parser/preprocessing hash, model hash, and parameter-selection window",
+    "Re-run each target season using only data available before its cutoff",
+    "Keep the final untouched season for independent evaluation",
+    "Resolve or explicitly quarantine the seven team-level reconciliation differences"
+  ],
+  "source_hashes": {
+    "execution_manifest": "27c0824e8d20515890652be6add019ca3d42203c7dd37428b395af63693e281b",
+    "input_manifest": "3df74d6551aa0ac02d5d44e80fb4a2fb8c42f46666de2c96a8e02bcf156ab7b3",
+    "raw_reconciliation": "6143c96e9df73f6a01d46691a8eaba1092ada921f7103cf050c397a7344c0594"
+  }
+}

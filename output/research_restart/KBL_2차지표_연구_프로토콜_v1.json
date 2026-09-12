@@ -1,0 +1,75 @@
+{
+  "protocol_version": "kbl-secondary-metrics-research-v1.0",
+  "frozen_at": "2026-09-12",
+  "scope": "Research-only; no production parameter or prediction change",
+  "primary_question": "Do secondary metrics add reproducible, point-in-time information beyond simple volume and the v2 baseline?",
+  "evaluation_order": [
+    "Freeze v2 baseline, data provenance, cohort, targets, and losses",
+    "Audit Point-in-Time evidence and label retrospective analyses explicitly",
+    "Evaluate Game Score/40 measurement and next-season incremental information",
+    "Evaluate RCR as a risk-diagnostic variable against simple baselines",
+    "Only if incremental value is replicated, test k=0 -> common k -> partial pooling",
+    "Evaluate dUSG% and 40M-Load after their denominators and target outcomes are fixed"
+  ],
+  "targets": {
+    "primary": [
+      "next_season_ppg",
+      "next_season_mpg"
+    ],
+    "secondary": [
+      "next_season_game_score_40",
+      "same_season_second_half_game_score_40"
+    ],
+    "rcr_risk_target": "large absolute next-season error, threshold fixed at top 20% within each evaluation fold"
+  },
+  "cohort_rules": [
+    "Use only players with positive target-season GP for per-game error outcomes",
+    "Never impute zero performance for a player absent from the target season",
+    "Report scoreable-but-absent players separately",
+    "Apply the same inclusion rules to every candidate model in a fold"
+  ],
+  "candidate_models": [
+    "carryover/recent-season baseline",
+    "naive Marcel baseline",
+    "current Marcel v2/v3 research baseline",
+    "Game Score/40 candidate",
+    "current RCR research score",
+    "simple sample-size and recent-variance baselines"
+  ],
+  "metrics": {
+    "forecast_primary": [
+      "MAE"
+    ],
+    "forecast_secondary": [
+      "RMSE",
+      "median_absolute_error",
+      "calibration_by_decile"
+    ],
+    "rcr_diagnostic": [
+      "Spearman rho",
+      "AUROC",
+      "precision@top20",
+      "recall@top20",
+      "top20 MAE lift"
+    ]
+  },
+  "split_rule": "Time-ordered rolling evaluation; hyperparameters selected only from seasons earlier than the evaluation season",
+  "current_data_status": {
+    "data_mode": "retrospective_corrected_snapshot",
+    "true_point_in_time_verified": false,
+    "design_exposed_2025": true,
+    "independent_final_holdout_available": false
+  },
+  "frozen_provenance": {
+    "execution_manifest_sha256": "27c0824e8d20515890652be6add019ca3d42203c7dd37428b395af63693e281b",
+    "input_manifest_sha256": "3df74d6551aa0ac02d5d44e80fb4a2fb8c42f46666de2c96a8e02bcf156ab7b3",
+    "execution_manifest": "output\\audit\\execution_manifest.json",
+    "input_manifest": "output\\audit\\input_manifest.json"
+  },
+  "decision_gates": [
+    "Do not call a retrospective corrected snapshot a true Point-in-Time backtest",
+    "Do not tune RCR k on the same fold used to report its benefit",
+    "Do not promote a candidate on a single season or selected player cases",
+    "Do not interpret a risk score as a probability without calibration"
+  ]
+}
