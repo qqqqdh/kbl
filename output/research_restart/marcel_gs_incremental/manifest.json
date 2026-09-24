@@ -1,0 +1,22 @@
+{
+  "completed_at": "2026-09-17T02:11:00.178030+00:00",
+  "original_inputs_unchanged": true,
+  "snapshot_after_cli_sha256": "51161e18ba90fde7e96b3f6faa168e9b17cd504ad3e3adbc37562cd2447c4cc9",
+  "executable_sha256": "1cbae65455ea480bac28a0533a09008492109538c0c1ff2ca7d168683d17dd2c",
+  "script_sha256": "1ee5795c9fd6230a83ca16dec5aa35dca2069b3446fbc94177ca3af8d663973b",
+  "artifacts": {
+    "backtest_2021.json": "bfc7bb3027def7ad2a531a0cc431e7f68b30e1e7d08fa112431e514a15dd0075",
+    "backtest_2022.json": "b3f24a5ec67ed835b42c9d4dba0b44468764e10eafda3871cb3c1f05183ea60e",
+    "backtest_2023.json": "7d92686530a2667f5efb81baacecb2da20dedaf87894572c50a4da8bebbb5692",
+    "backtest_2024.json": "5c2e7b3edf14355ff2ea314cbeaa7b60bce6f3f4b3cf8a1f162000a6550dc042",
+    "backtest_2025.json": "19759f61ae72cb0eac12942770f260981378434e1dcdfbcb6beeb54e63e88f1c",
+    "input_manifest.json": "e58a9a054522a2e361a568628092b9a71dffbda8fc797fb24c00b91566d8f7d3",
+    "Marcel_GS_증분연구_결과.md": "aac1d5df6733a5c48a194e6c7bf3e1c03a6ad52d3b56c4b62c216dfec8cc8d29",
+    "protocol.md": "183c51d93032d558efaac747aabe409f8f07755a062bebb3ddf600aff9b3bf21",
+    "README.md": "5dc085aefb72dbf704d7bb1c5e4ae3068a866239051069f5551383a4de7913c1",
+    "results.json": "5081e89d32b5bbac8a6e1e865733b85a8f8f3407349fcad243215767711983d2",
+    "verification.json": "de9b5bf505bef33438c134446ac9947d1738e7bb34f63e5af717c7d012e8a8b1"
+  },
+  "post_result_diagnostic": "Opportunity oracle diagnostic added after primary result; main protocol, predictions and bootstrap unchanged.",
+  "verification_script_sha256": "644794f724f5a320276acfd2afb6c676b2f9306565c788618d0f8e1625b3aef8"
+}

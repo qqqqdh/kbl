@@ -1,0 +1,47 @@
+{
+  "protocol": {
+    "time": "2026-09-14T06:30:33.129130+00:00",
+    "source_snapshot_sha256": "7169a336d4f8e5267b688a33dd9eabc48959e98cd4e32ca3ca3e80b75a6237d9",
+    "code_sha256": "9ce92b1adcd0056f4d6fa3123b856d05f9b59d926164dc4e7371ef63a14cd3d7",
+    "helper_hashes": {
+      "tools\\analyze_gs40_persistence.py": "52adf238d2a82b76341fae4c54ba8868fa1c0610428224954d71ed0f70243e02",
+      "tools\\analyze_gs40_components.py": "5227ee5191967eb0ee1fd9605f43f003c13c07ffe691c445204ceedce6fdc99b"
+    },
+    "windows": {
+      "A": "days1-40",
+      "B": "days41-80",
+      "C": "days81-120"
+    },
+    "min_games_A": 4,
+    "min_games_B": 4,
+    "models": {
+      "early": [
+        "A"
+      ],
+      "recent": [
+        "B"
+      ],
+      "pooled": [
+        "H"
+      ],
+      "update": [
+        "A",
+        "D"
+      ]
+    },
+    "bootstrap": {
+      "draws": 1000,
+      "seed": 20260920,
+      "unit": "player",
+      "refit": true
+    },
+    "primary": "update-minus-early GS/40 MAE"
+  },
+  "artifacts": {
+    "protocol.json": "64f891897da529b5c9f0255572be1874a12ba2f704a913e45fd9f066993d0c54",
+    "results.json": "257c8a3d04dab73aee6abc851d670a93a6e88d9a42c27418563cdfc2bc43e21d",
+    "GS40_동일40일_지속성검증.md": "2c94a20635f789130823f7a54276a1167afdfbc1d1ae5d40ee99aff178294492",
+    "pdf": "fc4ffe6342b19f123ebd26ff47c3976bb6c4bb30eddeaee5790277ea1ddd55cc"
+  },
+  "pdf_path": "output\\pdf\\GS40_동일40일_지속성검증.pdf"
+}

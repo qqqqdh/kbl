@@ -1,0 +1,32 @@
+{
+  "created_at": "2026-09-13T14:11:39.510300+00:00",
+  "artifacts": {
+    "results.json": "d14da261e47e5106a8b0c4b7a53e4a1d007980d75641def854a86afbcc5bfddd",
+    "GS40M_최소출전시간_기준민감도.md": "007c23897495419a9d41d365cdf6b2d19b765764374d02f8e2b5b7579ff58dc2"
+  },
+  "protocol": {
+    "created_at": "2026-09-13T14:11:22.458416+00:00",
+    "thresholds": [
+      100,
+      250,
+      500,
+      750
+    ],
+    "bootstrap_draws": 1000,
+    "bootstrap_seed": 20260917,
+    "source_snapshot_sha256": "7169a336d4f8e5267b688a33dd9eabc48959e98cd4e32ca3ca3e80b75a6237d9",
+    "source_code_sha256": "93fb38f6bda140910a2e05e3643c3d7c3d177030208528de304338dd1a7f9bc3",
+    "prior_model_code_sha256": "9834789e7df1cbdacedffbc304c8b3ede50ea7ed6c68ca4bdec9ee85e2ca6c67",
+    "raw_audit_zero_time_events": 1
+  },
+  "report_correction": {
+    "date": "2026-09-14",
+    "numerical_results_unchanged": true,
+    "corrected": [
+      "100-minute CI excludes zero",
+      "coefficients refitted",
+      "cohort MAE decreases but different populations"
+    ],
+    "corrected_generator_sha256": "bc96e2a6692c4f315ed2d5680173cdf0d93bcd3b023e36358ea99473d8e730e6"
+  }
+}

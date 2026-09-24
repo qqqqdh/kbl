@@ -1,0 +1,31 @@
+{
+  "completed_at": "2026-09-15T03:34:36.773527+00:00",
+  "artifacts": {
+    "GS40_맥락연구_학습범위_사후진단.md": "a776ed83b0132f1a675b739d838978fe16ccda4af849e8443fbac455599a9080",
+    "GS40_선수구분_역할_경기환경_연구.md": "fe947007c298fcc6c34bbb75d01614a1f82998fba1b64353fb4e0d99d967c9e4",
+    "independent_verification.json": "da3e533833617b14204c7326e0bdac4d13e177bbb3d64bb19984be5d2520c326",
+    "protocol.json": "837fba3157e4c05872cf82e9efddfb95694cfbbec6bc9457c75d98cba34655d2",
+    "protocol.md": "cbbaeaccea04ca587ec3b66d955edb3dc0c8810fb844591769c588dee32ed731",
+    "README.md": "7ec47c66a25e93273561d83e0848e231a05ba330fad85f0d563d532db8fc867d",
+    "results.json": "83b1050f9a5ba391972f3a55edef3eea7ca773bbac3fb353394050aeec784282",
+    "support_diagnostic.json": "ff8fb04b932393e2ad08aef91040ab0f33fd03773c638eab4c3e0c71ca94cd09"
+  },
+  "checks": {
+    "baseline_prediction_max_error": 7.105427357601002e-15,
+    "baseline_n": 712,
+    "input_hashes_unchanged": true,
+    "metadata_raw_match": true,
+    "future_features_excluded": true,
+    "weighted_fit_replication": true,
+    "test_batch_invariance": true
+  },
+  "code_hashes": {
+    "tools\\analyze_gs40_context.py": "3f90f2378fbfb3fb4d159b4a5f369a45df3fdbf783393fb1ebe1d31308fc9a21",
+    "tools\\verify_gs40_context.py": "03da6d8bf70972621fa8ff0704b166d7a5e26721f7a718ac90022f783b9231d4",
+    "tools\\diagnose_gs40_context_support.py": "6f64cead603dd6ce17783999025095cfc659dba0d31635873d08be7c70a033fb",
+    "tools\\analyze_gs40_model_comparison.py": "9834789e7df1cbdacedffbc304c8b3ede50ea7ed6c68ca4bdec9ee85e2ca6c67",
+    "tools\\analyze_gs40_components.py": "5227ee5191967eb0ee1fd9605f43f003c13c07ffe691c445204ceedce6fdc99b",
+    "tools\\analyze_gs40_measurement.py": "e19418e660e793db830c84d2e61e6df31e210203b46ddb9b23e2644f0cfdc968",
+    "tools\\analyze_gs40_extended.py": "b975d1d8a464bc16274b5f037b6239a9056e2126b2c80248c6f177fa298c4d3b"
+  }
+}

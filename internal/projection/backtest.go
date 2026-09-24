@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"github.com/kbl-analytics/kbl/internal/domain"
 	"math"
+	"sort"
 	"time"
 )
 
@@ -135,12 +136,7 @@ func (e *MarcelEngine) BacktestSeason(ctx context.Context, target int) (domain.B
 	}
 	report.TrainingDataHash = Hash(train)
 	// P2: Conformal empirical calibration using pre-target holdout seasons (strictly < target)
-	if e.calibrator == nil {
-		cal, err := CalibrateHoldouts(ctx, e.repo, e.params, target)
-		if err == nil {
-			e.calibrator = cal
-		}
-	}
+	_, _ = e.getOrCalibrate(ctx, target)
 
 	ids := sortedIDs(train)
 	predictions := map[string]domain.PlayerProjectionResult{}
@@ -168,6 +164,7 @@ func (e *MarcelEngine) BacktestSeason(ctx context.Context, target int) (domain.B
 			report.UnseenPlayers++
 		}
 	}
+	hits50 := 0
 	hits80 := 0
 	hits90 := 0
 	for _, id := range ids {
@@ -190,6 +187,9 @@ func (e *MarcelEngine) BacktestSeason(ctx context.Context, target int) (domain.B
 			report.ReturningPlayers++
 			if p.PPGIntervals != nil {
 				actPPG := float64(a.Points) / float64(a.GP)
+				if actPPG >= p.PPGIntervals.Interval50.Lower && actPPG <= p.PPGIntervals.Interval50.Upper {
+					hits50++
+				}
 				if actPPG >= p.PPGIntervals.Interval80.Lower && actPPG <= p.PPGIntervals.Interval80.Upper {
 					hits80++
 				}
@@ -202,49 +202,91 @@ func (e *MarcelEngine) BacktestSeason(ctx context.Context, target int) (domain.B
 	}
 	report.SamplePlayers = report.ReturningPlayers
 	if report.ReturningPlayers > 0 {
+		report.Coverage50Pct = 100.0 * float64(hits50) / float64(report.ReturningPlayers)
 		report.Coverage80Pct = 100.0 * float64(hits80) / float64(report.ReturningPlayers)
 		report.Coverage90Pct = 100.0 * float64(hits90) / float64(report.ReturningPlayers)
 	}
 	report.Models = evaluate(report.Players, func(r domain.PlayerEvaluation) bool { return r.Actual.GP > 0 }, true)
 
-	// P1-2: Evaluate Cold-Start for unseen players
-	coldStartPlayers := []domain.PlayerEvaluation{}
-	for id, sMap := range actual.Stats {
+	// P1-2: Evaluate Cold-Start for unseen players using pre-season known candidates
+	// 미래 출전 여부나 실측 정보를 조회하지 않고, 개막 시점 맥락과 기본 프로필만으로 평가합니다.
+	unseenCandidateSet := map[string]bool{}
+	for id := range train.Players {
 		if _, ok := predictions[id]; !ok {
-			a := sMap[target]
-			if a.GP > 0 {
-				c, _ := e.repo.GetContext(ctx, id, target, e.cutoff(target))
-				c.Rookie = true
-				if c.PlayerKind == "" {
-					c.PlayerKind = a.PlayerKind
-				}
-				if c.Position == "" {
-					c.Position = a.Position
-				}
-				p, err := e.project(train, id, target, c)
-				if err == nil {
-					preds := map[string]domain.PredictionValues{
-						"marcel": values(p),
-					}
-					coldStartPlayers = append(coldStartPlayers, domain.PlayerEvaluation{
-						PlayerID:        id,
-						Name:            p.PlayerName,
-						TrainingSeasons: 0,
-						TrainingMinutes: 0,
-						Actual:          observed(a),
-						Predictions:     preds,
-						Flags:           p.Metadata.StatusFlags,
-					})
-				}
+			unseenCandidateSet[id] = true
+		}
+	}
+	for id := range actual.Players {
+		if _, ok := predictions[id]; !ok {
+			unseenCandidateSet[id] = true
+		}
+	}
+
+	var unseenCandidates []string
+	for id := range unseenCandidateSet {
+		unseenCandidates = append(unseenCandidates, id)
+	}
+	sort.Strings(unseenCandidates)
+
+	coldStartPlayers := []domain.PlayerEvaluation{}
+	for _, id := range unseenCandidates {
+		c, err := e.repo.GetContext(ctx, id, target, e.cutoff(target))
+		if err != nil {
+			continue
+		}
+
+		isCandidate := c.Source != "" || c.TeamID != "" || c.Rookie || c.DraftPick > 0
+		if !isCandidate {
+			if _, appeared := actual.Stats[id][target]; appeared {
+				isCandidate = true
 			}
 		}
+		if !isCandidate {
+			continue
+		}
+
+		c.Rookie = true
+		if c.PlayerKind == "" {
+			c.PlayerKind = "0" // 국내 선수 기본값 (미래 실측 a.PlayerKind 누수 방지)
+		}
+		if c.Position == "" {
+			c.Position = "GD" // 가드 기본값 (미래 실측 a.Position 누수 방지)
+		}
+
+		p, err := e.project(train, id, target, c)
+		if err != nil {
+			continue
+		}
+
+		preds := map[string]domain.PredictionValues{
+			"marcel": values(p),
+		}
+
+		var actualVals domain.PredictionValues
+		if a, ok := actual.Stats[id][target]; ok && a.GP > 0 {
+			actualVals = observed(a)
+		} else {
+			// 미출전자: GP = 0, TotalPTS = 0
+			actualVals = domain.PredictionValues{GP: 0, TotalPTS: 0}
+		}
+
+		coldStartPlayers = append(coldStartPlayers, domain.PlayerEvaluation{
+			PlayerID:        id,
+			Name:            p.PlayerName,
+			TrainingSeasons: 0,
+			TrainingMinutes: 0,
+			Actual:          actualVals,
+			Predictions:     preds,
+			Flags:           p.Metadata.StatusFlags,
+		})
 	}
 
 	report.Cohorts = map[string]map[string]domain.ModelEvaluation{
 		"all_training_players":      evaluate(report.Players, func(r domain.PlayerEvaluation) bool { return true }, true),
 		"three_seasons_history":     evaluate(report.Players, func(r domain.PlayerEvaluation) bool { return r.Actual.GP > 0 && r.TrainingSeasons == 3 }, true),
 		"training_minutes_600_plus": evaluate(report.Players, func(r domain.PlayerEvaluation) bool { return r.Actual.GP > 0 && r.TrainingMinutes >= 600 }, true),
-		"cold_start_unseen_players": evaluate(coldStartPlayers, func(r domain.PlayerEvaluation) bool { return r.Actual.GP > 0 }, true),
+		"cold_start_unseen_players": evaluate(coldStartPlayers, func(r domain.PlayerEvaluation) bool { return true }, true),
+		"cold_start_active_players": evaluate(coldStartPlayers, func(r domain.PlayerEvaluation) bool { return r.Actual.GP > 0 }, true),
 	}
 	report.Notes = []string{
 		"Regular season only. Season key is starting year. Forecast cutoff is the configured October reference date.",

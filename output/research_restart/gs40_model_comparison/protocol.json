@@ -1,0 +1,126 @@
+{
+  "frozen_at": "2026-09-13T13:29:48.667545+00:00",
+  "season_range": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "min_prior_minutes_primary": 500,
+  "min_prior_minutes_sensitivity": 250,
+  "target_minutes_selection": "none except active appearance",
+  "models": {
+    "gs": {
+      "carry": null,
+      "gs_single": [
+        "prior_gs"
+      ],
+      "history_single": [
+        "history_gs"
+      ],
+      "history_recent": [
+        "history_gs",
+        "prior_gs"
+      ],
+      "simple": [
+        "prior_pts40",
+        "prior_mpg",
+        "prior_usg"
+      ],
+      "simple_plus": [
+        "prior_pts40",
+        "prior_mpg",
+        "prior_usg",
+        "prior_gs"
+      ]
+    },
+    "ppg": {
+      "carry": null,
+      "simple": [
+        "prior_ppg",
+        "prior_pts40",
+        "prior_mpg",
+        "prior_usg",
+        "log_prior_gp"
+      ],
+      "simple_plus": [
+        "prior_ppg",
+        "prior_pts40",
+        "prior_mpg",
+        "prior_usg",
+        "log_prior_gp",
+        "prior_gs"
+      ]
+    },
+    "mpg": {
+      "carry": null,
+      "simple": [
+        "prior_ppg",
+        "prior_pts40",
+        "prior_mpg",
+        "prior_usg",
+        "log_prior_gp"
+      ],
+      "simple_plus": [
+        "prior_ppg",
+        "prior_pts40",
+        "prior_mpg",
+        "prior_usg",
+        "log_prior_gp",
+        "prior_gs"
+      ]
+    }
+  },
+  "primary_contrast": "GS simple_plus minus gs_single MAE",
+  "contrasts": {
+    "gs": [
+      [
+        "simple_plus",
+        "simple"
+      ],
+      [
+        "simple_plus",
+        "gs_single"
+      ],
+      [
+        "history_single",
+        "gs_single"
+      ],
+      [
+        "history_recent",
+        "gs_single"
+      ]
+    ],
+    "ppg": [
+      [
+        "simple_plus",
+        "simple"
+      ]
+    ],
+    "mpg": [
+      [
+        "simple_plus",
+        "simple"
+      ]
+    ]
+  },
+  "history": "Up to 3 available prior seasons, recency factors 3/4/5 multiplied by minute exposure; no target info",
+  "fitting": "train-only standardization, fixed alpha=1e-6 numerical stabilization; unbounded GS, nonnegative PPG/MPG predictions",
+  "bootstrap": {
+    "draws": 2000,
+    "seed": 20260915,
+    "unit": "player shared across all train/test seasons",
+    "refit": true
+  },
+  "exploratory": true,
+  "design_exposed_2025": true,
+  "scope": "research-only; no changes to production or RCR",
+  "hashes": {
+    "tmp\\gs40_comparison_snapshot.db": "e1e11cf12fa0019178d696c01233d3dae243356ddefcf2344b008fed6f7c08ed",
+    "output\\research_restart\\gamescore_incremental_subgroups.json": "8a9e712f6951b62415fa21cacdd57c3439bba4396d9d83a33ad731254fbf2ee0",
+    "output\\game_score_research\\season_scores.json": "86f486e85ce57c399aeb7cbd54b9665534e76872da702e3e26146257e072e932",
+    "tools\\analyze_gs40_model_comparison.py": "9834789e7df1cbdacedffbc304c8b3ede50ea7ed6c68ca4bdec9ee85e2ca6c67"
+  }
+}

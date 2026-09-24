@@ -33,6 +33,7 @@ const KBLPythagoreanGamma = 11.30
 const KBLSeasonGames = 54.0
 
 // BalanceRosterMinutes는 로스터 전체의 예상 출전시간을 200.0분(40분 x 5명) 제약으로 균형화(Normalization)합니다.
+// 개별 선수의 상한(36.0분)과 하한(1.0분)을 엄격히 준수하며, 상·하한에 도달한 선수를 고정하고 비고정 선수들 간에 반복 재분배합니다.
 func BalanceRosterMinutes(rawPlayers []domain.PlayerProjectionResult, targetTotal float64) []domain.PlayerRosterProjection {
 	if len(rawPlayers) == 0 {
 		return nil
@@ -42,13 +43,16 @@ func BalanceRosterMinutes(rawPlayers []domain.PlayerProjectionResult, targetTota
 	}
 
 	out := make([]domain.PlayerRosterProjection, len(rawPlayers))
+	const maxMPG = 36.0
+	const minMPG = 1.0
+	const power = 1.35
 
 	if len(rawPlayers) == 1 {
-		out[0] = scalePlayerRoster(rawPlayers[0], targetTotal)
+		// 1인 로스터인 경우 선수 상한(maxMPG)을 초과할 수 없음
+		out[0] = scalePlayerRoster(rawPlayers[0], math.Min(maxMPG, targetTotal))
 		return out
 	}
 
-	const power = 1.35
 	weights := make([]float64, len(rawPlayers))
 	var sumWeights float64
 	for i, p := range rawPlayers {
@@ -59,75 +63,113 @@ func BalanceRosterMinutes(rawPlayers []domain.PlayerProjectionResult, targetTota
 	}
 
 	if sumWeights <= 0 {
-		equalMin := targetTotal / float64(len(rawPlayers))
+		equalMin := math.Min(maxMPG, targetTotal/float64(len(rawPlayers)))
 		for i, p := range rawPlayers {
 			out[i] = scalePlayerRoster(p, equalMin)
 		}
 		return out
 	}
 
-	// 1단계: 파워 가중 기반 1차 스케일링
 	mins := make([]float64, len(rawPlayers))
 	clamped := make([]bool, len(rawPlayers))
-	const maxMPG = 36.0
-	const minMPG = 1.0
 
-	var fixedSum float64
-	var freeWeightSum float64
-
-	for i := range rawPlayers {
-		scaled := targetTotal * (weights[i] / sumWeights)
-		if scaled > maxMPG {
-			mins[i] = maxMPG
-			clamped[i] = true
-			fixedSum += maxMPG
-		} else if scaled < minMPG && weights[i] > 0 {
-			mins[i] = minMPG
-			clamped[i] = true
-			fixedSum += minMPG
-		} else {
-			mins[i] = scaled
-			freeWeightSum += weights[i]
-		}
-	}
-
-	// 2단계: 잔여 비고정 선수들 간 재분배
-	remTotal := targetTotal - fixedSum
-	if remTotal > 0 && freeWeightSum > 0 {
+	// 반복 유계 재분배 알고리즘: 상/하한에 도달한 선수를 고정하고 비고정 선수에게 잔여 시간 반복 배분
+	for iter := 0; iter < len(rawPlayers)+2; iter++ {
+		var fixedSum float64
+		var freeWeightSum float64
 		for i := range rawPlayers {
-			if !clamped[i] {
-				mins[i] = math.Min(maxMPG, math.Max(minMPG, remTotal*(weights[i]/freeWeightSum)))
+			if clamped[i] {
+				fixedSum += mins[i]
+			} else {
+				freeWeightSum += weights[i]
 			}
 		}
+
+		remTotal := targetTotal - fixedSum
+		if freeWeightSum <= 0 || remTotal <= 0 {
+			break
+		}
+
+		newlyClamped := false
+		for i := range rawPlayers {
+			if clamped[i] {
+				continue
+			}
+			scaled := remTotal * (weights[i] / freeWeightSum)
+			if scaled >= maxMPG {
+				mins[i] = maxMPG
+				clamped[i] = true
+				newlyClamped = true
+			} else if scaled <= minMPG && weights[i] > 0 {
+				mins[i] = minMPG
+				clamped[i] = true
+				newlyClamped = true
+			} else {
+				mins[i] = scaled
+			}
+		}
+
+		if !newlyClamped {
+			break
+		}
 	}
 
-	// 3단계: 미세 오차 보정 (합계가 정확히 targetTotal이 되도록)
+	// 미세 오차 보정 (합계가 정확히 targetTotal이 되도록 상/하한 여유분이 있는 선수에게 분배)
 	var currentSum float64
 	for _, m := range mins {
 		currentSum += m
 	}
 	diff := targetTotal - currentSum
+
+	// 여유분이 있는 선수 위주로 diff 분배
 	if math.Abs(diff) > 0.001 {
-		bestIdx := 0
-		maxVal := -1.0
-		foundUnclamped := false
-		for i := range mins {
-			if !clamped[i] && mins[i] > maxVal {
-				maxVal = mins[i]
-				bestIdx = i
-				foundUnclamped = true
-			}
-		}
-		if !foundUnclamped {
-			for i := range mins {
-				if mins[i] > maxVal {
-					maxVal = mins[i]
-					bestIdx = i
+		if diff > 0 {
+			// 시간이 부족하므로 상한에 도달하지 않은 선수에게 추가
+			for iter := 0; iter < 10 && diff > 0.001; iter++ {
+				var availHeadroom float64
+				for i := range mins {
+					if mins[i] < maxMPG {
+						availHeadroom += maxMPG - mins[i]
+					}
+				}
+				if availHeadroom <= 0 {
+					break // 모든 선수가 maxMPG에 도달함
+				}
+				addFraction := math.Min(1.0, diff/availHeadroom)
+				for i := range mins {
+					if mins[i] < maxMPG {
+						room := maxMPG - mins[i]
+						toAdd := math.Min(room, room*addFraction)
+						toAdd = math.Min(toAdd, diff)
+						mins[i] += toAdd
+						diff -= toAdd
+					}
 				}
 			}
-			mins[bestIdx] += diff
-		} else {
-			mins[bestIdx] = math.Max(minMPG, math.Min(maxMPG, mins[bestIdx]+diff))
+		} else if diff < 0 {
+			// 시간이 초과되었으므로 하한보다 큰 선수에서 삭감
+			absDiff := -diff
+			for iter := 0; iter < 10 && absDiff > 0.001; iter++ {
+				var availFloorRoom float64
+				for i := range mins {
+					if mins[i] > minMPG {
+						availFloorRoom += mins[i] - minMPG
+					}
+				}
+				if availFloorRoom <= 0 {
+					break
+				}
+				subFraction := math.Min(1.0, absDiff/availFloorRoom)
+				for i := range mins {
+					if mins[i] > minMPG {
+						room := mins[i] - minMPG
+						toSub := math.Min(room, room*subFraction)
+						toSub = math.Min(toSub, absDiff)
+						mins[i] -= toSub
+						absDiff -= toSub
+					}
+				}
+			}
 		}
 	}
 
@@ -163,6 +205,8 @@ func scalePlayerRoster(p domain.PlayerProjectionResult, normMPG float64) domain.
 		PlayerName:          p.PlayerName,
 		Position:            "UNKNOWN",
 		PlayerKind:          "DOMESTIC",
+		ProbActive:          round2(p.ProbActive),
+		ConditionalGP:       round1(p.ConditionalGP),
 		RawMPG:              round2(p.ProjectedMPG),
 		NormalizedMPG:       round2(normMPG),
 		NormalizedPPG:       round2(normPPG),
@@ -233,71 +277,127 @@ func (e *MarcelEngine) projectTeamWithDataset(ctx context.Context, d domain.Data
 		antecedentID = "65"
 	}
 
-	// 팀 공식 확정 로스터(context) 등록 여부 사전 확인
-	hasOfficialRoster := false
+	// 1. 확정 맥락(Context) 확인 및 로스터 완전성 판단
+	var confirmedContextIDs []string
 	for pid := range d.Stats {
 		c, err := e.repo.GetContext(ctx, pid, target, e.cutoff(target))
 		if err == nil && c.TeamID == teamID {
-			hasOfficialRoster = true
-			break
+			confirmedContextIDs = append(confirmedContextIDs, pid)
+		}
+	}
+	for pid := range d.Players {
+		c, err := e.repo.GetContext(ctx, pid, target, e.cutoff(target))
+		if err == nil && c.TeamID == teamID {
+			confirmedContextIDs = append(confirmedContextIDs, pid)
 		}
 	}
 
-	for pid, seasons := range d.Stats {
-		sPrev, hasPrev := seasons[prevYear]
-		c, _ := e.repo.GetContext(ctx, pid, target, e.cutoff(target))
+	confirmedMap := map[string]bool{}
+	for _, id := range confirmedContextIDs {
+		confirmedMap[id] = true
+	}
 
-		// 다른 팀으로 공식 이적한 선수는 제외
-		if c.TeamID != "" && c.TeamID != teamID {
-			continue
-		}
+	const minOfficialRosterSize = 10
+	isOfficialConfirmed := len(confirmedMap) >= minOfficialRosterSize
+	rosterStatus := "PARTIAL_INFERRED"
+	if isOfficialConfirmed {
+		rosterStatus = "OFFICIAL_CONFIRMED"
+	}
+	var rosterWarnings []string
+	var excludedPlayers []domain.RosterExclusion
 
-		// 공식 개막 로스터 context가 등록된 경우, 해당 팀 소속 context(c.TeamID == teamID)인 선수만 등록
-		if hasOfficialRoster {
-			if c.TeamID == teamID {
-				if !seen[pid] {
-					seen[pid] = true
-					candidateIDs = append(candidateIDs, pid)
-				}
-			}
-			continue
-		}
-
-		// 외국인 선수는 KBL 규정상 매 시즌 재계약 대상이므로, 새 시즌 로스터(c.TeamID)에 없으면 미계약/방출로 간주하여 이월 제외
-		if sPrev.PlayerKind == "1" && c.TeamID == "" {
-			continue
-		}
-
-		// 해당 팀으로 이적했거나, 직전 시즌 해당 팀(또는 선행 구단) 소속이었던 경우
-		if (c.TeamID == teamID) || (hasPrev && checkTeamIDs[sPrev.TeamID] && c.TeamID == "") {
+	// 1-1. 공식 확정 로스터인 경우: 확정된 선수만 후보로 등록하고 미포함된 기존 선수는 제외 기록
+	if isOfficialConfirmed {
+		for pid := range confirmedMap {
 			if !seen[pid] {
 				seen[pid] = true
 				candidateIDs = append(candidateIDs, pid)
 			}
 		}
-	}
+		for pid, seasons := range d.Stats {
+			sPrev, hasPrev := seasons[prevYear]
+			if hasPrev && checkTeamIDs[sPrev.TeamID] && !confirmedMap[pid] {
+				name := sPrev.Name
+				if name == "" {
+					name = d.Players[pid].Name
+				}
+				excludedPlayers = append(excludedPlayers, domain.RosterExclusion{
+					PlayerID:   pid,
+					PlayerName: name,
+					Reason:     "NOT_IN_OFFICIAL_CONFIRMED_ROSTER",
+				})
+			}
+		}
+	} else {
+		// 1-2. 부분 입력(PARTIAL_INFERRED)인 경우: 확정된 선수 + 기존 직전 시즌 잔류 선수 유지
+		for pid := range confirmedMap {
+			if !seen[pid] {
+				seen[pid] = true
+				candidateIDs = append(candidateIDs, pid)
+			}
+		}
+		for pid, seasons := range d.Stats {
+			sPrev, hasPrev := seasons[prevYear]
+			c, _ := e.repo.GetContext(ctx, pid, target, e.cutoff(target))
 
-	// 1-1. 확정 등록 로스터 context에 등록된 모든 해당 구단 선수(신규 외인, 아시아쿼터, 신인 등)를 후보군에 확실히 포함
-	for pid := range d.Players {
-		c, err := e.repo.GetContext(ctx, pid, target, e.cutoff(target))
-		if err == nil && c.TeamID == teamID && !seen[pid] {
-			seen[pid] = true
-			candidateIDs = append(candidateIDs, pid)
+			name := sPrev.Name
+			if name == "" {
+				name = d.Players[pid].Name
+			}
+
+			// 타 구단으로 이적한 선수는 제외
+			if c.TeamID != "" && c.TeamID != teamID {
+				if hasPrev && checkTeamIDs[sPrev.TeamID] {
+					excludedPlayers = append(excludedPlayers, domain.RosterExclusion{
+						PlayerID:   pid,
+						PlayerName: name,
+						Reason:     "TRANSFERRED_TO_" + c.TeamID,
+					})
+				}
+				continue
+			}
+
+			// 외국인 선수는 재계약(c.TeamID == teamID)이 없으면 미계약 방출로 간주
+			if sPrev.PlayerKind == "1" && c.TeamID == "" {
+				if hasPrev && checkTeamIDs[sPrev.TeamID] {
+					excludedPlayers = append(excludedPlayers, domain.RosterExclusion{
+						PlayerID:   pid,
+						PlayerName: name,
+						Reason:     "UNCONTRACTED_FOREIGN",
+					})
+				}
+				continue
+			}
+
+			// 잔류 국내 선수 또는 해당 팀 이적 선수
+			if (c.TeamID == teamID) || (hasPrev && checkTeamIDs[sPrev.TeamID] && c.TeamID == "") {
+				if !seen[pid] {
+					seen[pid] = true
+					candidateIDs = append(candidateIDs, pid)
+				}
+			}
 		}
 	}
 
 	sort.Strings(candidateIDs)
 
 	if len(candidateIDs) == 0 {
-		return domain.TeamProjectionResult{}, fmt.Errorf("no roster candidates found for team %s in season %d", teamID, target)
+		return domain.TeamProjectionResult{
+			TeamID:          teamID,
+			TeamName:        teamName,
+			TargetSeason:    target,
+			RosterStatus:    "INSUFFICIENT",
+			RosterWarnings:  []string{fmt.Sprintf("no roster candidates found for team %s in season %d", teamID, target)},
+			ExcludedPlayers: excludedPlayers,
+		}, fmt.Errorf("no roster candidates found for team %s in season %d", teamID, target)
 	}
 
-	if e.calibrator == nil {
-		cal, err := CalibrateHoldouts(ctx, e.repo, e.params, target)
-		if err == nil {
-			e.calibrator = cal
-		}
+	if len(candidateIDs) < 5 {
+		rosterStatus = "INSUFFICIENT"
+		rosterWarnings = append(rosterWarnings, fmt.Sprintf("insufficient roster candidates: %d players (minimum 5 required for a team)", len(candidateIDs)))
 	}
+
+	_, _ = e.getOrCalibrate(ctx, target)
 
 	// 2. 선수별 프로젝션 실행 (외국인/국내 구분 집계)
 	var rawProjections []domain.PlayerProjectionResult
@@ -307,11 +407,22 @@ func (e *MarcelEngine) projectTeamWithDataset(ctx context.Context, d domain.Data
 	for _, pid := range candidateIDs {
 		c, err := e.repo.GetContext(ctx, pid, target, e.cutoff(target))
 		if err != nil {
+			excludedPlayers = append(excludedPlayers, domain.RosterExclusion{
+				PlayerID: pid,
+				Reason:   fmt.Sprintf("GET_CONTEXT_FAILED: %v", err),
+			})
+			rosterWarnings = append(rosterWarnings, fmt.Sprintf("failed to get context for player %s: %v", pid, err))
 			continue
 		}
 		c.TeamID = teamID
 		pRes, err := e.project(d, pid, target, c)
 		if err != nil {
+			excludedPlayers = append(excludedPlayers, domain.RosterExclusion{
+				PlayerID:   pid,
+				PlayerName: d.Players[pid].Name,
+				Reason:     fmt.Sprintf("PROJECTION_FAILED: %v", err),
+			})
+			rosterWarnings = append(rosterWarnings, fmt.Sprintf("failed to project player %s: %v", pid, err))
 			continue
 		}
 		pRes.Metadata.Limitations = append(pRes.Metadata.Limitations, "TARGET_TEAM_IS_USER_SCENARIO")
@@ -331,10 +442,17 @@ func (e *MarcelEngine) projectTeamWithDataset(ctx context.Context, d domain.Data
 	}
 
 	if len(rawProjections) == 0 {
-		return domain.TeamProjectionResult{}, fmt.Errorf("failed to project any players for team %s", teamID)
+		return domain.TeamProjectionResult{
+			TeamID:          teamID,
+			TeamName:        teamName,
+			TargetSeason:    target,
+			RosterStatus:    "INSUFFICIENT",
+			RosterWarnings:  rosterWarnings,
+			ExcludedPlayers: excludedPlayers,
+		}, fmt.Errorf("failed to project any players for team %s", teamID)
 	}
 
-	// 3. 로스터 200분 정규화 균형화 (KBL 공식 외인 상한 40.0분 제약 적용)
+	// 3. 로스터 200분 정규화 균형화 (KBL 공식 외인 상한 40.0분 유연 배분)
 	var roster []domain.PlayerRosterProjection
 	if len(foreignProjections) > 0 {
 		// KBL 규정상 로스터 등록 외국인은 최대 2명, 코트 위 동시 출전 불가(쿼터별 1명 출전 = 40.0분 상한)
@@ -343,10 +461,28 @@ func (e *MarcelEngine) projectTeamWithDataset(ctx context.Context, d domain.Data
 			return foreignProjections[i].ProjectedMPG > foreignProjections[j].ProjectedMPG
 		})
 		if len(foreignProjections) > 2 {
+			for _, fp := range foreignProjections[2:] {
+				excludedPlayers = append(excludedPlayers, domain.RosterExclusion{
+					PlayerID:   fp.PlayerID,
+					PlayerName: fp.PlayerName,
+					Reason:     "EXCEEDED_FOREIGN_PLAYER_ROSTER_LIMIT_2",
+				})
+			}
 			foreignProjections = foreignProjections[:2]
 		}
-		foreignRoster := BalanceRosterMinutes(foreignProjections, 40.0)
-		domesticRoster := BalanceRosterMinutes(domesticProjections, 160.0)
+		// 외인 1명당 최대 36.0분이므로, 외인이 1명이면 상한은 36.0분
+		maxForeignCapacity := float64(len(foreignProjections)) * 36.0
+		foreignTarget := math.Min(40.0, maxForeignCapacity)
+
+		foreignRoster := BalanceRosterMinutes(foreignProjections, foreignTarget)
+		var actualForeignMin float64
+		for _, fp := range foreignRoster {
+			actualForeignMin += fp.NormalizedMPG
+		}
+
+		// 외인의 미사용 잔여 시간(40.0 - actualForeignMin)은 국내 선수에게 이관하여 총 200분 충족
+		domesticTarget := 200.0 - actualForeignMin
+		domesticRoster := BalanceRosterMinutes(domesticProjections, domesticTarget)
 		roster = append(foreignRoster, domesticRoster...)
 		sort.Slice(roster, func(i, j int) bool {
 			return roster[i].NormalizedMPG > roster[j].NormalizedMPG
@@ -433,6 +569,9 @@ func (e *MarcelEngine) projectTeamWithDataset(ctx context.Context, d domain.Data
 		TeamID:             teamID,
 		TeamName:           teamName,
 		TargetSeason:       target,
+		RosterStatus:       rosterStatus,
+		RosterWarnings:     rosterWarnings,
+		ExcludedPlayers:    excludedPlayers,
 		ProjectedPace:      round1(teamPace),
 		ProjectedPPG:       round1(teamPPG),
 		ProjectedOppPPG:    round1(oppPPG),

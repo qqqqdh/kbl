@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "historical_features_and_outcomes_recomputed": 1504,
+  "probabilities_verified": 4530,
+  "evaluation_n": 906,
+  "max_logistic_gradient": 8.359107184219283e-09,
+  "snapshot_hash_verified": true,
+  "scope": "Historical features, convex logistic stationarity, group formulas, pooled/fold metrics and decisions; bootstrap not independently rerun; no historical-vintage certification."
+}

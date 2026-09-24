@@ -1,0 +1,10 @@
+{
+  "created_at": "2026-09-18T07:07:02.633889+00:00",
+  "hashes": {
+    "output\\research_restart\\opportunity_history\\results.json": "272ed5e725985714ccd92bea7bc71eaa23b450b7cb943143fcc116fd9f1c6226",
+    "output\\research_restart\\opportunity_parsimony\\protocol.md": "287f11f5911a4c8220b696146546b23556d3c08e2de6c8cf2575a696d23892a9",
+    "tools\\analyze_opportunity_parsimony.py": "3772483b68d2a930be102722a7d94fc58501680adf49064888a9bd8568a5f9fd",
+    "tools\\analyze_opportunity_history.py": "5156b4fd56e564e4e2fb71344fd32f8731f89d558bcdfa7b393b2f7a2f377dda",
+    "output\\research_restart\\opportunity_history\\input_manifest.json": "73f2c8771af71fd27188b7a873f085c5f620f73d89dd446344a73b326fbabd59"
+  }
+}

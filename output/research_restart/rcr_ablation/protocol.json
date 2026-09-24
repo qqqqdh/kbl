@@ -1,0 +1,36 @@
+{
+  "frozen_at": "2026-09-13T13:10:21.026693+00:00",
+  "candidate_names": [
+    "full",
+    "rate",
+    "mpg",
+    "shift",
+    "rate_mpg",
+    "rate_shift",
+    "mpg_shift",
+    "raw_mpg",
+    "raw_rate",
+    "effective_seasons"
+  ],
+  "outcomes": [
+    "Marcel absolute PPG error",
+    "Marcel absolute MPG error"
+  ],
+  "years": [
+    2023,
+    2024,
+    2025
+  ],
+  "primary": "Equal-weight average of within-season AUROC, full vs raw_mpg paired difference",
+  "secondary": "Fixed ablations and full-vs-drop-one contrasts; no weight learning",
+  "labels": "Within each original season sample: top 20% absolute error, cutoff ties included. Labels fixed in bootstrap; evaluation only, not operational thresholds.",
+  "bootstrap": {
+    "unit": "player ID, retain all observed seasons",
+    "draws": 5000,
+    "seed": 20260913,
+    "limitation": "Conditional on frozen forecasts, labels, seasons and data snapshot; no model/prior refitting, no guarantee for new season shocks"
+  },
+  "prior_inspection": "Existing benchmarks were inspected; frozen before this ablation run, not independent preregistration.",
+  "sensitivity": "2023-2024 only; not claimed pristine since current design and data have been inspected",
+  "database_sha256": "ad75baf73704971689b7868c498660e8e87bbb43acbdadac2a74ab70e892d0d1"
+}

@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-09-13T13:53:31.798902+00:00",
+  "artifacts": {
+    "results.json": "dfc2f6a2a66d7b7430cf6b3f7b81d249c2acff879acf6411d5527f356bd3643e",
+    "Game_Score_측정_일관성_결과.md": "c925be19826dfff43eea6011276998a01b27a996fd75d52579b442f153d18c9e"
+  },
+  "source_database_sha256": "4dafcff66b54480151cb24f76c7a40b5b87489ddc52cf4a621e4b57edc204499",
+  "source_code_sha256": "83d654e7635ab641c0817888d06df5879495446502628bb93ede1920f3322de5"
+}

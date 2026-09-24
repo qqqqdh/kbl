@@ -1,0 +1,20 @@
+{
+  "created_at": "2026-09-17T02:30:11.119038+00:00",
+  "inputs_unchanged": true,
+  "script_sha256": "5156b4fd56e564e4e2fb71344fd32f8731f89d558bcdfa7b393b2f7a2f377dda",
+  "executable_sha256": "935667198f2559a45fe4f9cdd237504ad8dc7975a058b78d49d9a3a9eef55c9a",
+  "artifacts": {
+    "history_only_2021.json": "3f89496b01eb19f9b6a05f2e1653e842c07529c171ed7d19d8f145ea31dda04b",
+    "history_only_2022.json": "40589c7a1bb888bf595773a08809bd80136daa85722f2b335cb4ffc0bf0a043c",
+    "history_only_2023.json": "1f5333db69947acfa9f8866ece91cb1dc0167e8b201db1850053f245ffe6d49a",
+    "history_only_2024.json": "15551d45db1c5131643ebeb364ac6e102dc6bc51b5dc9b51b490c34c4697d655",
+    "history_only_2025.json": "ba3c13c0af4511a4c7dfca9a85d48f61a762a41defaf9f3a4f39223e5a64b411",
+    "input_manifest.json": "73f2c8771af71fd27188b7a873f085c5f620f73d89dd446344a73b326fbabd59",
+    "protocol.md": "cde9703190ce2b0f47f048b01f1e27da935f58d47823ab591d9bc5bb80082052",
+    "README.md": "3cffebe9c32058e967dc57515d7d1ee5bde05bd2361fe7838448323c7598f677",
+    "results.json": "272ed5e725985714ccd92bea7bc71eaa23b450b7cb943143fcc116fd9f1c6226",
+    "출전기회_분해연구_결과.md": "4156eee6174879d04f2dbcb2a6fbed97b616de7cd65f8b9b7b5e296ba5a6245f",
+    "verification.json": "a4540a864fa1d95720bacfad4f858071e5154a5b4e2f766ea9c3425afd2654c2"
+  },
+  "verification_script_sha256": "76a1a0ec1447d91f47e6275f1dc1095ba8e9ec10ed1f6d2ab22ad0d2c80b532d"
+}

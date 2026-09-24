@@ -15,6 +15,8 @@ type ResidualTier struct {
 	N   int     `json:"n"`
 	Q05 float64 `json:"q05"`
 	Q10 float64 `json:"q10"`
+	Q25 float64 `json:"q25"`
+	Q75 float64 `json:"q75"`
 	Q90 float64 `json:"q90"`
 	Q95 float64 `json:"q95"`
 }
@@ -105,6 +107,8 @@ func NewConformalCalibratorFromResiduals(params *config.Params, residuals []Play
 				N:   len(values),
 				Q05: quantile(values, 0.05),
 				Q10: quantile(values, 0.10),
+				Q25: quantile(values, 0.25),
+				Q75: quantile(values, 0.75),
 				Q90: quantile(values, 0.90),
 				Q95: quantile(values, 0.95),
 			}
@@ -123,8 +127,8 @@ func NewConformalCalibratorFromResiduals(params *config.Params, residuals []Play
 func CalibrateHoldouts(ctx context.Context, repo DataRepository, params *config.Params, targetSeason int) (*ConformalCalibrator, error) {
 	var residuals []PlayerResidual
 
-	// 2020년부터 데이터가 존재하므로, 3년 학습이 가능한 2023년 이후의 과거 시즌들을 검증 표본으로 사용
-	for pastSeason := 2023; pastSeason < targetSeason; pastSeason++ {
+	// 2018년부터 데이터가 존재하므로, 3년 학습이 가능한 2021년 이후의 과거 시즌들을 검증 표본으로 사용
+	for pastSeason := 2021; pastSeason < targetSeason; pastSeason++ {
 		trainYears := TrainingYears(pastSeason)
 		train, err := repo.LoadDataset(ctx, trainYears)
 		if err != nil {
@@ -221,6 +225,10 @@ func (c *ConformalCalibrator) Intervals(stat string, predVal float64, predMPG fl
 	}
 
 	return &domain.PredictionIntervals{
+		Interval50: domain.IntervalRange{
+			Lower: math.Max(0, predVal+tier.Q25),
+			Upper: math.Max(0, predVal+tier.Q75),
+		},
 		Interval80: domain.IntervalRange{
 			Lower: math.Max(0, predVal+tier.Q10),
 			Upper: math.Max(0, predVal+tier.Q90),

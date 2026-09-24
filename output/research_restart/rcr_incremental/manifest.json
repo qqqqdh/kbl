@@ -1,0 +1,49 @@
+{
+  "files": [
+    {
+      "path": "output\\research_restart\\rcr_incremental\\protocol.json",
+      "sha256": "4fa14264de4b8aa45737e2fe84aeb161cf0ed2c0a0fb3056e9968e050166c0d9",
+      "bytes": 2910
+    },
+    {
+      "path": "output\\research_restart\\rcr_incremental\\results.json",
+      "sha256": "3097f171d7e3869c2e5dbdbd19c048552ccdd430d57651e98cdc608b83539b26",
+      "bytes": 936429
+    },
+    {
+      "path": "output\\research_restart\\rcr_incremental\\RCR_시간순_증분검증.md",
+      "sha256": "7dc2e7e796132c2a52d2f0c5af1236690fd96f77884fde3005bdc818b8367e1e",
+      "bytes": 6512
+    },
+    {
+      "path": "output\\pdf\\RCR_시간순_증분검증.pdf",
+      "sha256": "984599c2b4b9047eda8fe4f790d6f5c892cd53dc6ed479c2e844eb3485bc63a7",
+      "bytes": 105852
+    }
+  ],
+  "checks": {
+    "unit_invariance": true,
+    "bootstrap_weight_duplication": true,
+    "no_test_population_scaling": true,
+    "db_unchanged": true,
+    "feature_rows": 337,
+    "rcr_components_and_actual_errors_reconciled": true,
+    "prior_season_ends_before_cutoff": true
+  },
+  "pdf_qa": {
+    "pages": 3,
+    "all_pages_visually_checked": true,
+    "text_passed": true
+  },
+  "decision": {
+    "gates": {
+      "delta_at_least_002": false,
+      "improved_both_folds": true,
+      "ci_lower_positive": false,
+      "no_fold_risk_mae_worsening_over_5pct": true
+    },
+    "passed": false,
+    "label": "현재 RCR 설계의 보정 연구 보류",
+    "explanation": "정한 조건을 충족하지 못했다. 현재 자료에서 가중치·k·군집을 더 조정하는 연구를 보류하고 생산성 지수의 유용성 검증에 집중한다."
+  }
+}

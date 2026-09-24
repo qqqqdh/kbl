@@ -206,11 +206,20 @@ type scheduledMatch struct {
 
 // SimulateSeasonMonteCarlo는 10개 구단의 270경기 정규시즌을 N회(기본 10,000회) 몬테카를로 시뮬레이션합니다.
 func (e *MarcelEngine) SimulateSeasonMonteCarlo(ctx context.Context, targetSeason int, nSims int) (domain.SeasonSimulationResult, error) {
+	return e.SimulateSeasonMonteCarloWithSeed(ctx, targetSeason, nSims, 0)
+}
+
+// SimulateSeasonMonteCarloWithSeed는 난수 시드를 지정하여 재현 가능한 몬테카를로 시뮬레이션을 수행합니다.
+// seed가 0인 경우 현재 시각 기반의 임의 시드를 사용합니다.
+func (e *MarcelEngine) SimulateSeasonMonteCarloWithSeed(ctx context.Context, targetSeason int, nSims int, seed int64) (domain.SeasonSimulationResult, error) {
 	if nSims <= 0 {
 		nSims = 10000
 	}
 	if nSims > 100000 {
 		nSims = 100000
+	}
+	if seed == 0 {
+		seed = time.Now().UnixNano()
 	}
 
 	d, err := e.repo.LoadDataset(ctx, TrainingYears(targetSeason))
@@ -281,7 +290,8 @@ func (e *MarcelEngine) SimulateSeasonMonteCarlo(ctx context.Context, targetSeaso
 		wg.Add(1)
 		go func(workerID, simCount int) {
 			defer wg.Done()
-			rng := rand.New(rand.NewSource(time.Now().UnixNano() + int64(workerID*100003)))
+			workerSeed := seed + int64(workerID*100003)
+			rng := rand.New(rand.NewSource(workerSeed))
 			var wRes workerResult
 
 			for s := 0; s < simCount; s++ {
@@ -298,20 +308,8 @@ func (e *MarcelEngine) SimulateSeasonMonteCarlo(ctx context.Context, targetSeaso
 					}
 				}
 
-				order := [10]int{0, 1, 2, 3, 4, 5, 6, 7, 8, 9}
-				sort.Slice(order[:], func(a, b int) bool {
-					idxA, idxB := order[a], order[b]
-					if wins[idxA] != wins[idxB] {
-						return wins[idxA] > wins[idxB]
-					}
-					if h2h[idxA][idxB] != h2h[idxB][idxA] {
-						return h2h[idxA][idxB] > h2h[idxB][idxA]
-					}
-					if teamProjs[idxA].ProjectedNetRating != teamProjs[idxB].ProjectedNetRating {
-						return teamProjs[idxA].ProjectedNetRating > teamProjs[idxB].ProjectedNetRating
-					}
-					return teamProjs[idxA].ProjectedPPG > teamProjs[idxB].ProjectedPPG
-				})
+				// 동률 집단 단위의 일관된 순위 결정 (3팀 이상 순환 모순 방지)
+				order := rankTeamsInSimulation(wins, h2h, teamProjs)
 
 				for rank := 0; rank < numTeams; rank++ {
 					tIdx := order[rank]
@@ -354,9 +352,9 @@ func (e *MarcelEngine) SimulateSeasonMonteCarlo(ctx context.Context, targetSeaso
 		meanWins := float64(aggTotalWins[t]) / fSims
 		meanLosses := 54.0 - meanWins
 
-		// 90% 신뢰구간 (5th, 95th 백분위수)
-		p05Target := int(fSims * 0.05)
-		p95Target := int(fSims * 0.95)
+		// 90% 신뢰구간 (5th, 95th 백분위수) - 소표본에서도 최소 1 이상을 보장하여 0승 왜곡 방지
+		p05Target := int(math.Max(1, math.Ceil(fSims*0.05)))
+		p95Target := int(math.Min(fSims, math.Ceil(fSims*0.95)))
 		p05Val := -1
 		p95Val := -1
 		cum := 0
@@ -376,7 +374,8 @@ func (e *MarcelEngine) SimulateSeasonMonteCarlo(ctx context.Context, targetSeaso
 			p95Val = 54
 		}
 
-		champProb := round2(float64(aggRankCounts[t][0]) / fSims * 100.0)
+		// ChampionshipProb 및 RegularSeasonWinnerProb는 KBL 정규시즌 1위(우승) 확률을 의미합니다.
+		regSeasonWinnerProb := round2(float64(aggRankCounts[t][0]) / fSims * 100.0)
 		semisByeProb := round2(float64(aggRankCounts[t][0]+aggRankCounts[t][1]) / fSims * 100.0)
 		var playoffCount int
 		for rank := 0; rank < 6; rank++ {
@@ -390,25 +389,26 @@ func (e *MarcelEngine) SimulateSeasonMonteCarlo(ctx context.Context, targetSeaso
 		}
 
 		summaries[t] = domain.TeamSimSummary{
-			TeamID:            KBLTeamIDs[t],
-			TeamName:          KBLTeamNames[KBLTeamIDs[t]],
-			ExpectedWins:      round1(meanWins),
-			ExpectedLosses:    round1(meanLosses),
-			WinInterval90:     [2]float64{float64(p05Val), float64(p95Val)},
-			ChampionshipProb:  champProb,
-			SemifinalsByeProb: semisByeProb,
-			PlayoffProb:       playoffProb,
-			RankDistribution:  rankDist,
+			TeamID:                  KBLTeamIDs[t],
+			TeamName:                KBLTeamNames[KBLTeamIDs[t]],
+			ExpectedWins:            round1(meanWins),
+			ExpectedLosses:          round1(meanLosses),
+			WinInterval90:           [2]float64{float64(p05Val), float64(p95Val)},
+			ChampionshipProb:        regSeasonWinnerProb,
+			RegularSeasonWinnerProb: regSeasonWinnerProb,
+			SemifinalsByeProb:       semisByeProb,
+			PlayoffProb:             playoffProb,
+			RankDistribution:        rankDist,
 		}
 	}
 
-	// 예상 승수 내림차순 정렬 (동률 시 우승 확률, 플레이오프 확률 순)
+	// 예상 승수 내림차순 정렬 (동률 시 정규시즌 1위 확률, 플레이오프 확률 순)
 	sort.Slice(summaries, func(i, j int) bool {
 		if summaries[i].ExpectedWins != summaries[j].ExpectedWins {
 			return summaries[i].ExpectedWins > summaries[j].ExpectedWins
 		}
-		if summaries[i].ChampionshipProb != summaries[j].ChampionshipProb {
-			return summaries[i].ChampionshipProb > summaries[j].ChampionshipProb
+		if summaries[i].RegularSeasonWinnerProb != summaries[j].RegularSeasonWinnerProb {
+			return summaries[i].RegularSeasonWinnerProb > summaries[j].RegularSeasonWinnerProb
 		}
 		return summaries[i].PlayoffProb > summaries[j].PlayoffProb
 	})
@@ -416,6 +416,111 @@ func (e *MarcelEngine) SimulateSeasonMonteCarlo(ctx context.Context, targetSeaso
 	return domain.SeasonSimulationResult{
 		TargetSeason:     targetSeason,
 		TotalSimulations: nSims,
+		Seed:             seed,
 		Teams:            summaries,
 	}, nil
+}
+
+// rankTeamsInSimulation은 단일 시뮬레이션 결과에 대해 승수별 동률 집단을 묶고 결정론적 순위를 도출합니다.
+func rankTeamsInSimulation(wins [10]int, h2h [10][10]int, teamProjs []domain.TeamProjectionResult) [10]int {
+	winGroups := make(map[int][]int)
+	var distinctWins []int
+	for t := 0; t < 10; t++ {
+		w := wins[t]
+		if len(winGroups[w]) == 0 {
+			distinctWins = append(distinctWins, w)
+		}
+		winGroups[w] = append(winGroups[w], t)
+	}
+	sort.Sort(sort.Reverse(sort.IntSlice(distinctWins)))
+
+	var finalOrder [10]int
+	idx := 0
+	for _, w := range distinctWins {
+		tied := winGroups[w]
+		ranked := breakTies(tied, h2h, teamProjs)
+		for _, t := range ranked {
+			finalOrder[idx] = t
+			idx++
+		}
+	}
+	return finalOrder
+}
+
+// breakTies는 승수가 같은 팀 집단(2팀 또는 3팀 이상)에 대해 순환 모순 없이 일관된 순위를 결정합니다.
+func breakTies(tied []int, h2h [10][10]int, teamProjs []domain.TeamProjectionResult) []int {
+	if len(tied) <= 1 {
+		return tied
+	}
+	if len(tied) == 2 {
+		t1, t2 := tied[0], tied[1]
+		if h2h[t1][t2] != h2h[t2][t1] {
+			if h2h[t1][t2] > h2h[t2][t1] {
+				return []int{t1, t2}
+			}
+			return []int{t2, t1}
+		}
+		if teamProjs[t1].ProjectedNetRating != teamProjs[t2].ProjectedNetRating {
+			if teamProjs[t1].ProjectedNetRating > teamProjs[t2].ProjectedNetRating {
+				return []int{t1, t2}
+			}
+			return []int{t2, t1}
+		}
+		if teamProjs[t1].ProjectedPPG != teamProjs[t2].ProjectedPPG {
+			if teamProjs[t1].ProjectedPPG > teamProjs[t2].ProjectedPPG {
+				return []int{t1, t2}
+			}
+			return []int{t2, t1}
+		}
+		if t1 < t2 {
+			return []int{t1, t2}
+		}
+		return []int{t2, t1}
+	}
+
+	// 3팀 이상 동률: 동률 집단 내 상호간 맞대결 승수(mini-table) 계산
+	miniWins := make(map[int]int, len(tied))
+	for _, t := range tied {
+		for _, other := range tied {
+			if t != other {
+				miniWins[t] += h2h[t][other]
+			}
+		}
+	}
+
+	groups := make(map[int][]int)
+	var distinctMiniWins []int
+	for _, t := range tied {
+		mw := miniWins[t]
+		if len(groups[mw]) == 0 {
+			distinctMiniWins = append(distinctMiniWins, mw)
+		}
+		groups[mw] = append(groups[mw], t)
+	}
+	sort.Sort(sort.Reverse(sort.IntSlice(distinctMiniWins)))
+
+	// 모든 팀의 미니테이블 승수가 동일한 경우 (예: 3팀이 1승 1패씩 순환)
+	if len(distinctMiniWins) == 1 {
+		res := make([]int, len(tied))
+		copy(res, tied)
+		sort.Slice(res, func(i, j int) bool {
+			a, b := res[i], res[j]
+			if teamProjs[a].ProjectedNetRating != teamProjs[b].ProjectedNetRating {
+				return teamProjs[a].ProjectedNetRating > teamProjs[b].ProjectedNetRating
+			}
+			if teamProjs[a].ProjectedPPG != teamProjs[b].ProjectedPPG {
+				return teamProjs[a].ProjectedPPG > teamProjs[b].ProjectedPPG
+			}
+			return a < b
+		})
+		return res
+	}
+
+	var res []int
+	for _, mw := range distinctMiniWins {
+		subTied := groups[mw]
+		resolved := breakTies(subTied, h2h, teamProjs)
+		res = append(res, resolved...)
+	}
+	return res
 }

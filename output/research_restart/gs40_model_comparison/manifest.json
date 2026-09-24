@@ -1,0 +1,37 @@
+{
+  "files": [
+    {
+      "path": "output\\research_restart\\gs40_model_comparison\\protocol.json",
+      "sha256": "1c45d1fccc5015ed5608ce8afc0e2c6faed14008d17790eec84d6c777712a34d",
+      "bytes": 3020
+    },
+    {
+      "path": "output\\research_restart\\gs40_model_comparison\\results.json",
+      "sha256": "33e356112e65cf8676465531ed663298d6eb46d906e7592a8adc2da734a07e49",
+      "bytes": 1615447
+    },
+    {
+      "path": "output\\research_restart\\gs40_model_comparison\\GS40M_단독_다년_복합모델_검증.md",
+      "sha256": "6a4ee870f5e5933c46bb88d1267f6cd1462cde1c061f61fd5c005d32dace0a9b",
+      "bytes": 7470
+    },
+    {
+      "path": "output\\pdf\\GS40M_단독_다년_복합모델_검증.pdf",
+      "sha256": "97e9663eac66ad23ed5dc01e831e2c82cf8c3a66b139455fd4a54e9991b82ad0",
+      "bytes": 116674
+    }
+  ],
+  "checks": {
+    "reconciled_seasons": 1173,
+    "reproduced_simple_mae": 2.619506643074704,
+    "reproduced_plus_mae": 2.2494235980686494,
+    "weighted_refit_identity": true,
+    "no_test_scaling": true,
+    "snapshot_unchanged": true
+  },
+  "pdf_qa": {
+    "all_pages_visually_reviewed": true,
+    "pages": 3,
+    "text_passed": true
+  }
+}

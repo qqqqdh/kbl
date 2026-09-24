@@ -1,0 +1,76 @@
+{
+  "frozen_at": "2026-09-13T13:21:05.558990+00:00",
+  "primary_target": "MPG absolute Marcel error",
+  "primary_candidate": "plus_components",
+  "models": {
+    "baseline": [
+      "prior_mpg",
+      "log_prior_gp",
+      "raw_mpg_sd",
+      "predicted_mpg",
+      "effective_seasons"
+    ],
+    "plus_H": [
+      "prior_mpg",
+      "log_prior_gp",
+      "raw_mpg_sd",
+      "predicted_mpg",
+      "effective_seasons",
+      "H"
+    ],
+    "plus_components": [
+      "prior_mpg",
+      "log_prior_gp",
+      "raw_mpg_sd",
+      "predicted_mpg",
+      "effective_seasons",
+      "rate_sd",
+      "mpg_sd",
+      "shift_abs"
+    ]
+  },
+  "training_target": "untransformed absolute forecast error",
+  "fitting": "train-only standardized ridge, alpha=1 sum-squared-error penalty; intercept unpenalized; negative predictions clipped to zero",
+  "folds": [
+    {
+      "train": [
+        2023
+      ],
+      "test": 2024
+    },
+    {
+      "train": [
+        2023,
+        2024
+      ],
+      "test": 2025
+    }
+  ],
+  "practical_gates": {
+    "delta_macro_auc_at_least": 0.02,
+    "delta_auc_each_fold_positive": true,
+    "delta_auc_bootstrap_ci_lower_positive": true,
+    "max_fold_relative_risk_mae_worsening": 0.05
+  },
+  "no_tuning": true,
+  "sensitivity": "alpha=10 fixed, 2024 alone; never choose best after results",
+  "bootstrap": {
+    "draws": 2000,
+    "seed": 20260914,
+    "unit": "player, shared multiplicity across train/test",
+    "refit": "diagnostic regression and standardization only"
+  },
+  "preexisting_exposure": "Previous aggregate results inspected; this is a frozen exploratory protocol, not an independent preregistered confirmation.",
+  "input_hashes": {
+    "tmp\\rcr_incremental_snapshot.db": "3e2cd8a8cd0ac05b807825eb2aedf03d4d419df0288c280a7b775dd490cf01cf",
+    "output\\research_restart\\rcr_ablation\\results.json": "8ed18c7466c96c41d3aa20ff87fd3060f5c3817c67e3e652eef67ed38f4fc0c3",
+    "tools\\analyze_rcr_incremental.py": "e7a2460eadea7f31d0f14283402a5a51bcd72feaae6418be8e842e55a573169b",
+    "tools\\analyze_rcr_ablation.py": "12add6129db7d469469e8cff120b9d1dda7896b683be91a869f87d2de59e544d",
+    "tools\\rcr_reference.py": "d7123e855d88419c75342cfd01a7e441b7b4a41f57fefa343f4ee0c69fab200f",
+    "tools\\validate_rcr_multiseason.py": "6c4e306269887f2b4d555e1d7607938c69d302f852f4b62ef3d62e72862ca2c5",
+    "tmp\\multiseason_rcr\\backtest_2023.json": "20091575c34f6c36fc73e625a74c1dd53b63f8707ce3b08bddfcf5674e7f542a",
+    "tmp\\multiseason_rcr\\backtest_2024.json": "c8b05c6b1a0b2d3d3962d15b45e729ca00cc34d54fd21c8d87bd4b6560930193",
+    "tmp\\multiseason_rcr\\backtest_2025_current.json": "a5d67f090dea049732bed4533dc6a98b080ea3ea56302236d7e4a0280d98f277"
+  },
+  "snapshot_method": "SQLite read-only live connection backup; relevant RCR components and actual errors reconciled for all 337 rows"
+}

@@ -23,8 +23,8 @@ func NewSQLiteRepository(dsn string) (*SQLiteRepository, error) {
 	}
 
 	// SQLite 외래키 활성화 및 커넥션 풀 설정
-	if _, err := db.Exec("PRAGMA foreign_keys = ON;"); err != nil {
-		return nil, fmt.Errorf("failed to enable foreign keys: %w", err)
+	if _, err := db.Exec("PRAGMA foreign_keys = ON; PRAGMA busy_timeout = 10000; PRAGMA journal_mode = WAL;"); err != nil {
+		return nil, fmt.Errorf("failed to configure sqlite pragma: %w", err)
 	}
 	db.SetMaxOpenConns(1) // SQLite 파일 락 방지
 

@@ -44,14 +44,28 @@ func TestP2_ConformalQuantilesAndClamping(t *testing.T) {
 	}
 
 	// Since predVal is 2.0 and lower quantile error is negative (around -4.1), lower bound must clamp to 0.0
+	if iv80.Interval50.Lower < 0.0 {
+		t.Fatalf("expected lower 50 clamped >= 0, got %f", iv80.Interval50.Lower)
+	}
 	if iv80.Interval80.Lower < 0.0 {
 		t.Fatalf("expected lower bound clamped >= 0, got %f", iv80.Interval80.Lower)
 	}
 	if iv80.Interval90.Lower < 0.0 {
 		t.Fatalf("expected lower 90 clamped >= 0, got %f", iv80.Interval90.Lower)
 	}
+	if iv80.Interval50.Upper <= iv80.Interval50.Lower {
+		t.Fatalf("upper 50 bound (%f) must exceed lower bound (%f)", iv80.Interval50.Upper, iv80.Interval50.Lower)
+	}
 	if iv80.Interval80.Upper <= iv80.Interval80.Lower {
 		t.Fatalf("upper bound (%f) must exceed lower bound (%f)", iv80.Interval80.Upper, iv80.Interval80.Lower)
+	}
+
+	// Nested hierarchy: Interval50 width <= Interval80 width <= Interval90 width
+	w50 := iv80.Interval50.Upper - iv80.Interval50.Lower
+	w80 := iv80.Interval80.Upper - iv80.Interval80.Lower
+	w90 := iv80.Interval90.Upper - iv80.Interval90.Lower
+	if w50 > w80 || w80 > w90 {
+		t.Fatalf("expected nested widths w50 (%f) <= w80 (%f) <= w90 (%f)", w50, w80, w90)
 	}
 }
 

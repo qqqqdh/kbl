@@ -1,5 +1,6 @@
 """Convert the project's authored Markdown reports to readable Korean PDFs."""
 from pathlib import Path
+from datetime import date
 import re, hashlib, json
 from xml.sax.saxutils import escape
 from reportlab.lib import colors
@@ -30,9 +31,9 @@ def sha256(path):
 styles={
  'body':ParagraphStyle('body',fontName='KR',fontSize=9.6,leading=14.8,textColor=NAVY,wordWrap='CJK',spaceAfter=8),
  'small':ParagraphStyle('small',fontName='KR',fontSize=8,leading=11.5,textColor=GRAY,wordWrap='CJK',spaceAfter=5),
- 'h1':ParagraphStyle('h1',fontName='KRB',fontSize=22,leading=30,textColor=NAVY,spaceBefore=9,spaceAfter=13,wordWrap='CJK'),
- 'h2':ParagraphStyle('h2',fontName='KRB',fontSize=14,leading=21,textColor=TEAL,spaceBefore=12,spaceAfter=7,wordWrap='CJK'),
- 'h3':ParagraphStyle('h3',fontName='KRB',fontSize=11,leading=16,textColor=NAVY,spaceBefore=9,spaceAfter=5,wordWrap='CJK'),
+ 'h1':ParagraphStyle('h1',fontName='KRB',fontSize=22,leading=30,textColor=NAVY,spaceBefore=9,spaceAfter=13,wordWrap='CJK',keepWithNext=1),
+ 'h2':ParagraphStyle('h2',fontName='KRB',fontSize=14,leading=21,textColor=TEAL,spaceBefore=12,spaceAfter=7,wordWrap='CJK',keepWithNext=1),
+ 'h3':ParagraphStyle('h3',fontName='KRB',fontSize=11,leading=16,textColor=NAVY,spaceBefore=9,spaceAfter=5,wordWrap='CJK',keepWithNext=1),
  'cell':ParagraphStyle('cell',fontName='KR',fontSize=8.1,leading=11.5,textColor=NAVY,wordWrap='CJK'),
  'head':ParagraphStyle('head',fontName='KRB',fontSize=8.1,leading=11.5,textColor=colors.white,wordWrap='CJK'),
 }
@@ -118,7 +119,7 @@ def convert(md):
             para_lines.append(lines[i]);i+=1
         text='<br/>'.join(x.strip() for x in para_lines)
         story.append(Paragraph(inline(text),styles['body']))
-    story.insert(0,Paragraph(f'<b>원본 Markdown:</b> {escape(str(md.relative_to(ROOT)))}<br/><font color="#526477">PDF 변환일 2026-09-12 | 원문 내용과 수치 보존</font>',styles['small']))
+    story.insert(0,Paragraph(f'<b>원본 Markdown:</b> {escape(str(md.relative_to(ROOT)))}<br/><font color="#526477">PDF 변환일 {date.today().isoformat()} | 원문 내용과 수치 보존</font>',styles['small']))
     doc=SimpleDocTemplate(str(out),pagesize=A4,rightMargin=48,leftMargin=48,topMargin=53,bottomMargin=53,title=md.stem,author='Codex')
     doc.build(story,canvasmaker=NumCanvas)
     return out

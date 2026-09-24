@@ -1,0 +1,53 @@
+{
+  "updated_at": "2026-09-14T05:57:52.441146+00:00",
+  "analysis_protocol": {
+    "time": "2026-09-14T05:55:32.881981+00:00",
+    "cuts": [
+      60,
+      100
+    ],
+    "horizon_days": 40,
+    "min_observed_games": 4,
+    "source_snapshot": "tmp\\gs40_extended_snapshot.db",
+    "snapshot_sha256": "7169a336d4f8e5267b688a33dd9eabc48959e98cd4e32ca3ca3e80b75a6237d9",
+    "code_sha256": "3ff9351535d370cbce342f776f0360a0c3a757992a6a599f93e3b78350adbb9f",
+    "helpers": {
+      "tools\\analyze_gs40_extended.py": "b975d1d8a464bc16274b5f037b6239a9056e2126b2c80248c6f177fa298c4d3b",
+      "tools\\analyze_gs40_model_comparison.py": "9834789e7df1cbdacedffbc304c8b3ede50ea7ed6c68ca4bdec9ee85e2ca6c67"
+    },
+    "bootstrap": {
+      "draws": 1000,
+      "seed": 20260918,
+      "block_sizes": [
+        1,
+        2,
+        3
+      ],
+      "primary_block": 2
+    },
+    "limitations": "Exploratory fixed-calendar retrospective analysis; no historical data vintage, no calibrated confidence guarantee."
+  },
+  "report_generator_sha256": "e19418e660e793db830c84d2e61e6df31e210203b46ddb9b23e2644f0cfdc968",
+  "validation_script_sha256": "2115ed3efb926626efee64a2ff58bc6ed011084f13624a3185d52775a7d3203c",
+  "artifacts": {
+    "protocol.json": "40813b96863e070fceb87cfb5253c03fb23661ddaf156d0670fe078ea3187b9f",
+    "results.json": "b603d3da13f491ffe3470df864d28bd6be4c3b29a478852f920f442281424288",
+    "GS40_관측시점고정_측정연구.md": "99a17920d6b4b33cec88d42b4ae74c670b5fa121e92a68e07f8807dfae07c776"
+  },
+  "pdf_verification": {
+    "GS40_관측시점고정_측정연구.pdf": {
+      "pages": 2,
+      "bytes": 110347,
+      "sha256": "c594404fd0381eaf541549b17cb330c772cfc6de32f92f66497ad4a8ab313cdb",
+      "text_glyph_check": true,
+      "visual_review": "All four rendered pages inspected; no clipping or missing Korean glyphs."
+    },
+    "GS40M_최소출전시간_기준민감도.pdf": {
+      "pages": 2,
+      "bytes": 94281,
+      "sha256": "02fb4327f324cba920279881621270d046194b35206f0eef7c7dded3003b52ef",
+      "text_glyph_check": true,
+      "visual_review": "All four rendered pages inspected; no clipping or missing Korean glyphs."
+    }
+  }
+}

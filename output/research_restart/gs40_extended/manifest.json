@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-09-13T13:47:47.870057+00:00",
+  "artifacts": {
+    "protocol.json": "bcd5f7b99a32125157d75cb4069f7a19e541d57009ea0436b70f2cf80fcb1c19",
+    "data_audit.json": "69d4aa1a2bc4f491268d58822564a3b19e670300ed1263b13e4389b985ddd4c7",
+    "results.json": "cd6d621b683040e5bf5776ff646220ebf47143889e3c705e6c09aec888d4dec9",
+    "GS40M_과거시즌_확장검증.md": "a81141188a0224c7d32e9c497a12a0046dcd8aa20e69a2052eccf2c4965776a7"
+  },
+  "source_hashes": {
+    "tmp\\gs40_extended_snapshot.db": "7169a336d4f8e5267b688a33dd9eabc48959e98cd4e32ca3ca3e80b75a6237d9",
+    "output\\research_restart\\gs40_model_comparison\\results.json": "33e356112e65cf8676465531ed663298d6eb46d906e7592a8adc2da734a07e49",
+    "tools\\analyze_gs40_extended.py": "b975d1d8a464bc16274b5f037b6239a9056e2126b2c80248c6f177fa298c4d3b",
+    "tools\\analyze_gs40_model_comparison.py": "9834789e7df1cbdacedffbc304c8b3ede50ea7ed6c68ca4bdec9ee85e2ca6c67"
+  }
+}

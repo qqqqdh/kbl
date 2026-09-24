@@ -74,7 +74,7 @@ func ValidateOfficialGame(m ingestion.Match, players []ingestion.PlayerRecord, t
 			return nil, fmt.Errorf("%s player %s: %w", m.ID, p.Player.ID, err)
 		}
 		if p.Stats.Min == 0 && p.Stats.Sec == 0 && (p.Stats.PTS+p.Stats.FGA+p.Stats.FTA+p.Stats.AST+p.Stats.TRB+p.Stats.TOV) > 0 {
-			return nil, fmt.Errorf("nonzero stats without playing time: %s", p.Player.ID)
+			issues = append(issues, fmt.Sprintf("NONZERO_STATS_ZERO_SECONDS:%s:%s", p.Player.Team, p.Player.ID))
 		}
 		a := sums[p.Player.Team]
 		a.PTS += p.Stats.PTS
@@ -239,7 +239,7 @@ func (r *SQLiteRepository) SaveOfficialGame(ctx context.Context, s ingestion.Sea
 	}
 	for _, issue := range issues {
 		category := "MINUTES_ROUNDING"
-		if strings.HasPrefix(issue, "TEAM_RECORD_DISCREPANCY") || strings.HasPrefix(issue, "TEAM_PLAYER_RECONCILED") || strings.HasPrefix(issue, "PLAYER_SUM_MISMATCH") || strings.HasPrefix(issue, "TEAM_MINUTES_RECONCILED") {
+		if strings.HasPrefix(issue, "TEAM_RECORD_DISCREPANCY") || strings.HasPrefix(issue, "TEAM_PLAYER_RECONCILED") || strings.HasPrefix(issue, "PLAYER_SUM_MISMATCH") || strings.HasPrefix(issue, "TEAM_MINUTES_RECONCILED") || strings.HasPrefix(issue, "NONZERO_STATS_ZERO_SECONDS") {
 			category = "RECORD_DISCREPANCY"
 		}
 		_, err = tx.ExecContext(ctx, `INSERT OR IGNORE INTO quality_issues VALUES(?,?,?,?)`, s.Year(), m.ID, category, issue)
@@ -260,7 +260,11 @@ func (r *SQLiteRepository) SaveOfficialGame(ctx context.Context, s ingestion.Sea
 		b := p.Stats
 		flags := []string{}
 		if b.Min == 0 && b.Sec == 0 {
-			flags = append(flags, "DNP")
+			if (b.PTS + b.FGA + b.FTA + b.AST + b.TRB + b.TOV) > 0 {
+				flags = append(flags, "ZERO_MINUTES_WITH_STATS")
+			} else {
+				flags = append(flags, "DNP")
+			}
 		}
 		pm := b.PlusMinus
 		if pm == 999 {

@@ -1,0 +1,1236 @@
+{
+  "version": "game-score-measurement-study-v0.2-extended",
+  "scope": "Current 2018-2025 retrospective database; research only.",
+  "source_database_sha256": "4dafcff66b54480151cb24f76c7a40b5b87489ddc52cf4a621e4b57edc204499",
+  "source_code_sha256": "83d654e7635ab641c0817888d06df5879495446502628bb93ede1920f3322de5",
+  "season_inventory": [
+    {
+      "season": 2018,
+      "games": 270
+    },
+    {
+      "season": 2019,
+      "games": 213
+    },
+    {
+      "season": 2020,
+      "games": 270
+    },
+    {
+      "season": 2021,
+      "games": 270
+    },
+    {
+      "season": 2022,
+      "games": 270
+    },
+    {
+      "season": 2023,
+      "games": 270
+    },
+    {
+      "season": 2024,
+      "games": 270
+    },
+    {
+      "season": 2025,
+      "games": 270
+    }
+  ],
+  "analysis_years": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "active_player_game_rows": 45113,
+  "player_seasons": 1551,
+  "prespecified_analysis_grid": {
+    "minimum_total_minutes": [
+      100,
+      250,
+      500,
+      750
+    ],
+    "random_balanced_splits": 250,
+    "seed": 20260912
+  },
+  "odd_even_by_player_appearance": [
+    {
+      "minimum_total_minutes": 100,
+      "metric": "gmsc40",
+      "n_player_seasons": 1193,
+      "pearson_r": 0.8166759583124664,
+      "spearman_rho": 0.7760137258127471,
+      "spearman_brown_from_pearson": 0.8990881996050493,
+      "median_absolute_half_difference": 2.1729939813252237
+    },
+    {
+      "minimum_total_minutes": 100,
+      "metric": "pts40",
+      "n_player_seasons": 1193,
+      "pearson_r": 0.8850700417460289,
+      "spearman_rho": 0.8392280223952903,
+      "spearman_brown_from_pearson": 0.9390314652990197,
+      "median_absolute_half_difference": 1.9820233475558489
+    },
+    {
+      "minimum_total_minutes": 100,
+      "metric": "ppg",
+      "n_player_seasons": 1193,
+      "pearson_r": 0.9460462869441375,
+      "spearman_rho": 0.9362297244963041,
+      "spearman_brown_from_pearson": 0.9722752159504975,
+      "median_absolute_half_difference": 0.9629629629629619
+    },
+    {
+      "minimum_total_minutes": 100,
+      "metric": "mpg",
+      "n_player_seasons": 1193,
+      "pearson_r": 0.95978894803074,
+      "spearman_rho": 0.956041510836923,
+      "spearman_brown_from_pearson": 0.9794819477833746,
+      "median_absolute_half_difference": 1.2794871794871785
+    },
+    {
+      "minimum_total_minutes": 100,
+      "metric": "usg",
+      "n_player_seasons": 1193,
+      "pearson_r": 0.9329228136850822,
+      "spearman_rho": 0.9032615611572717,
+      "spearman_brown_from_pearson": 0.965297534986906,
+      "median_absolute_half_difference": 1.4263958140487638
+    },
+    {
+      "minimum_total_minutes": 250,
+      "metric": "gmsc40",
+      "n_player_seasons": 954,
+      "pearson_r": 0.8534295366727215,
+      "spearman_rho": 0.8216658707550851,
+      "spearman_brown_from_pearson": 0.9209193225708477,
+      "median_absolute_half_difference": 1.992587879373657
+    },
+    {
+      "minimum_total_minutes": 250,
+      "metric": "pts40",
+      "n_player_seasons": 954,
+      "pearson_r": 0.9093512396898196,
+      "spearman_rho": 0.8780046383591813,
+      "spearman_brown_from_pearson": 0.9525237900571366,
+      "median_absolute_half_difference": 1.8296377912964585
+    },
+    {
+      "minimum_total_minutes": 250,
+      "metric": "ppg",
+      "n_player_seasons": 954,
+      "pearson_r": 0.9450555302620176,
+      "spearman_rho": 0.9452166880948529,
+      "spearman_brown_from_pearson": 0.9717517217975875,
+      "median_absolute_half_difference": 1.0
+    },
+    {
+      "minimum_total_minutes": 250,
+      "metric": "mpg",
+      "n_player_seasons": 954,
+      "pearson_r": 0.9616140859058984,
+      "spearman_rho": 0.9619629856430747,
+      "spearman_brown_from_pearson": 0.9804314648992875,
+      "median_absolute_half_difference": 1.1988249559082877
+    },
+    {
+      "minimum_total_minutes": 250,
+      "metric": "usg",
+      "n_player_seasons": 954,
+      "pearson_r": 0.9564328799409486,
+      "spearman_rho": 0.9383035878007956,
+      "spearman_brown_from_pearson": 0.9777313494852089,
+      "median_absolute_half_difference": 1.2516551212294749
+    },
+    {
+      "minimum_total_minutes": 500,
+      "metric": "gmsc40",
+      "n_player_seasons": 681,
+      "pearson_r": 0.8745064990110597,
+      "spearman_rho": 0.8378302539897973,
+      "spearman_brown_from_pearson": 0.9330525121917969,
+      "median_absolute_half_difference": 1.8722404187909234
+    },
+    {
+      "minimum_total_minutes": 500,
+      "metric": "pts40",
+      "n_player_seasons": 681,
+      "pearson_r": 0.9225863923484706,
+      "spearman_rho": 0.8966558731958425,
+      "spearman_brown_from_pearson": 0.9597346532984834,
+      "median_absolute_half_difference": 1.6527468092142463
+    },
+    {
+      "minimum_total_minutes": 500,
+      "metric": "ppg",
+      "n_player_seasons": 681,
+      "pearson_r": 0.9476476158878364,
+      "spearman_rho": 0.9418589895544829,
+      "spearman_brown_from_pearson": 0.9731201970597239,
+      "median_absolute_half_difference": 1.0384615384615383
+    },
+    {
+      "minimum_total_minutes": 500,
+      "metric": "mpg",
+      "n_player_seasons": 681,
+      "pearson_r": 0.9560040503515473,
+      "spearman_rho": 0.9585706635167262,
+      "spearman_brown_from_pearson": 0.9775072297828087,
+      "median_absolute_half_difference": 1.0910256410256416
+    },
+    {
+      "minimum_total_minutes": 500,
+      "metric": "usg",
+      "n_player_seasons": 681,
+      "pearson_r": 0.966192370349645,
+      "spearman_rho": 0.9534592934671511,
+      "spearman_brown_from_pearson": 0.9828055330901608,
+      "median_absolute_half_difference": 1.1348568572222177
+    },
+    {
+      "minimum_total_minutes": 750,
+      "metric": "gmsc40",
+      "n_player_seasons": 491,
+      "pearson_r": 0.8920057680194439,
+      "spearman_rho": 0.8567813474801276,
+      "spearman_brown_from_pearson": 0.9429207702185789,
+      "median_absolute_half_difference": 1.6902859341361136
+    },
+    {
+      "minimum_total_minutes": 750,
+      "metric": "pts40",
+      "n_player_seasons": 491,
+      "pearson_r": 0.9352660156035485,
+      "spearman_rho": 0.9183125020908965,
+      "spearman_brown_from_pearson": 0.966550343015111,
+      "median_absolute_half_difference": 1.5394617377939017
+    },
+    {
+      "minimum_total_minutes": 750,
+      "metric": "ppg",
+      "n_player_seasons": 491,
+      "pearson_r": 0.9472157532910894,
+      "spearman_rho": 0.9438346396415651,
+      "spearman_brown_from_pearson": 0.9728924508649351,
+      "median_absolute_half_difference": 1.0769230769230766
+    },
+    {
+      "minimum_total_minutes": 750,
+      "metric": "mpg",
+      "n_player_seasons": 491,
+      "pearson_r": 0.943293529227928,
+      "spearman_rho": 0.9434139788318653,
+      "spearman_brown_from_pearson": 0.9708194001991035,
+      "median_absolute_half_difference": 1.0545346628679937
+    },
+    {
+      "minimum_total_minutes": 750,
+      "metric": "usg",
+      "n_player_seasons": 491,
+      "pearson_r": 0.9723781579822665,
+      "spearman_rho": 0.9655466895913399,
+      "spearman_brown_from_pearson": 0.9859956662438453,
+      "median_absolute_half_difference": 1.0790841298419558
+    }
+  ],
+  "early_late_by_player_appearance": [
+    {
+      "minimum_total_minutes": 100,
+      "metric": "gmsc40",
+      "n_player_seasons": 1193,
+      "pearson_r": 0.7869526265614545,
+      "spearman_rho": 0.7513427935596003,
+      "spearman_brown_from_pearson": 0.8807761491425197,
+      "median_absolute_half_difference": 2.1235940067245065
+    },
+    {
+      "minimum_total_minutes": 100,
+      "metric": "pts40",
+      "n_player_seasons": 1193,
+      "pearson_r": 0.8483874177998253,
+      "spearman_rho": 0.7904226877000718,
+      "spearman_brown_from_pearson": 0.9179757551148869,
+      "median_absolute_half_difference": 2.0227015387188665
+    },
+    {
+      "minimum_total_minutes": 100,
+      "metric": "ppg",
+      "n_player_seasons": 1193,
+      "pearson_r": 0.8966612200219634,
+      "spearman_rho": 0.8549416469280405,
+      "spearman_brown_from_pearson": 0.945515425270919,
+      "median_absolute_half_difference": 1.3261904761904764
+    },
+    {
+      "minimum_total_minutes": 100,
+      "metric": "mpg",
+      "n_player_seasons": 1193,
+      "pearson_r": 0.8323826551983228,
+      "spearman_rho": 0.8222401184723909,
+      "spearman_brown_from_pearson": 0.9085249228232104,
+      "median_absolute_half_difference": 2.752350427350425
+    },
+    {
+      "minimum_total_minutes": 100,
+      "metric": "usg",
+      "n_player_seasons": 1193,
+      "pearson_r": 0.9078826668664476,
+      "spearman_rho": 0.8701182402954651,
+      "spearman_brown_from_pearson": 0.9517175061478763,
+      "median_absolute_half_difference": 1.7129808377006608
+    },
+    {
+      "minimum_total_minutes": 250,
+      "metric": "gmsc40",
+      "n_player_seasons": 954,
+      "pearson_r": 0.8521291182584679,
+      "spearman_rho": 0.8163278902793991,
+      "spearman_brown_from_pearson": 0.9201616775613499,
+      "median_absolute_half_difference": 1.8649832340190295
+    },
+    {
+      "minimum_total_minutes": 250,
+      "metric": "pts40",
+      "n_player_seasons": 954,
+      "pearson_r": 0.8956445691751668,
+      "spearman_rho": 0.8584843155317612,
+      "spearman_brown_from_pearson": 0.9449498959236644,
+      "median_absolute_half_difference": 1.8261939755874952
+    },
+    {
+      "minimum_total_minutes": 250,
+      "metric": "ppg",
+      "n_player_seasons": 954,
+      "pearson_r": 0.8947632956506102,
+      "spearman_rho": 0.8635492327947574,
+      "spearman_brown_from_pearson": 0.9444591814761462,
+      "median_absolute_half_difference": 1.3581372549019608
+    },
+    {
+      "minimum_total_minutes": 250,
+      "metric": "mpg",
+      "n_player_seasons": 954,
+      "pearson_r": 0.8004837289068473,
+      "spearman_rho": 0.8012975276657022,
+      "spearman_brown_from_pearson": 0.8891874067563567,
+      "median_absolute_half_difference": 2.698621489621491
+    },
+    {
+      "minimum_total_minutes": 250,
+      "metric": "usg",
+      "n_player_seasons": 954,
+      "pearson_r": 0.9326354723774284,
+      "spearman_rho": 0.9103602948511209,
+      "spearman_brown_from_pearson": 0.9651436969954281,
+      "median_absolute_half_difference": 1.5648522089009829
+    },
+    {
+      "minimum_total_minutes": 500,
+      "metric": "gmsc40",
+      "n_player_seasons": 681,
+      "pearson_r": 0.8828731787504971,
+      "spearman_rho": 0.8377642164905287,
+      "spearman_brown_from_pearson": 0.9377935685890273,
+      "median_absolute_half_difference": 1.730402823330774
+    },
+    {
+      "minimum_total_minutes": 500,
+      "metric": "pts40",
+      "n_player_seasons": 681,
+      "pearson_r": 0.9114120652600013,
+      "spearman_rho": 0.8772652040133169,
+      "spearman_brown_from_pearson": 0.9536531466186238,
+      "median_absolute_half_difference": 1.702112608095561
+    },
+    {
+      "minimum_total_minutes": 500,
+      "metric": "ppg",
+      "n_player_seasons": 681,
+      "pearson_r": 0.8996311952594491,
+      "spearman_rho": 0.8713871346422213,
+      "spearman_brown_from_pearson": 0.9471640574280827,
+      "median_absolute_half_difference": 1.4444444444444464
+    },
+    {
+      "minimum_total_minutes": 500,
+      "metric": "mpg",
+      "n_player_seasons": 681,
+      "pearson_r": 0.7652791818797329,
+      "spearman_rho": 0.7799168183976067,
+      "spearman_brown_from_pearson": 0.8670347327892193,
+      "median_absolute_half_difference": 2.442844202898552
+    },
+    {
+      "minimum_total_minutes": 500,
+      "metric": "usg",
+      "n_player_seasons": 681,
+      "pearson_r": 0.9366729778973256,
+      "spearman_rho": 0.9217205618278935,
+      "spearman_brown_from_pearson": 0.9673011278489415,
+      "median_absolute_half_difference": 1.3787357601238028
+    },
+    {
+      "minimum_total_minutes": 750,
+      "metric": "gmsc40",
+      "n_player_seasons": 491,
+      "pearson_r": 0.9002145425404565,
+      "spearman_rho": 0.8560791103983194,
+      "spearman_brown_from_pearson": 0.9474872677660191,
+      "median_absolute_half_difference": 1.6101455691892745
+    },
+    {
+      "minimum_total_minutes": 750,
+      "metric": "pts40",
+      "n_player_seasons": 491,
+      "pearson_r": 0.9200937826218347,
+      "spearman_rho": 0.8966502064538496,
+      "spearman_brown_from_pearson": 0.9583842111768855,
+      "median_absolute_half_difference": 1.7014047967085055
+    },
+    {
+      "minimum_total_minutes": 750,
+      "metric": "ppg",
+      "n_player_seasons": 491,
+      "pearson_r": 0.8991511425360594,
+      "spearman_rho": 0.8871755278823789,
+      "spearman_brown_from_pearson": 0.9468979297091276,
+      "median_absolute_half_difference": 1.4615384615384617
+    },
+    {
+      "minimum_total_minutes": 750,
+      "metric": "mpg",
+      "n_player_seasons": 491,
+      "pearson_r": 0.7265296914923329,
+      "spearman_rho": 0.7531947568222724,
+      "spearman_brown_from_pearson": 0.8416069472449721,
+      "median_absolute_half_difference": 2.259757834757835
+    },
+    {
+      "minimum_total_minutes": 750,
+      "metric": "usg",
+      "n_player_seasons": 491,
+      "pearson_r": 0.9478383127329468,
+      "spearman_rho": 0.942729813598481,
+      "spearman_brown_from_pearson": 0.9732207304240428,
+      "median_absolute_half_difference": 1.3612000916302591
+    }
+  ],
+  "without_short_2019": {
+    "season_inventory": [
+      {
+        "season": 2018,
+        "games": 270
+      },
+      {
+        "season": 2020,
+        "games": 270
+      },
+      {
+        "season": 2021,
+        "games": 270
+      },
+      {
+        "season": 2022,
+        "games": 270
+      },
+      {
+        "season": 2023,
+        "games": 270
+      },
+      {
+        "season": 2024,
+        "games": 270
+      },
+      {
+        "season": 2025,
+        "games": 270
+      }
+    ],
+    "early_late_by_player_appearance": [
+      {
+        "minimum_total_minutes": 100,
+        "metric": "gmsc40",
+        "n_player_seasons": 1051,
+        "pearson_r": 0.7860624812409441,
+        "spearman_rho": 0.7493349134395683,
+        "spearman_brown_from_pearson": 0.8802183456592103,
+        "median_absolute_half_difference": 2.0819418200195763
+      },
+      {
+        "minimum_total_minutes": 100,
+        "metric": "pts40",
+        "n_player_seasons": 1051,
+        "pearson_r": 0.8445176769346386,
+        "spearman_rho": 0.7892535692669693,
+        "spearman_brown_from_pearson": 0.9157057018159056,
+        "median_absolute_half_difference": 2.007575611406864
+      },
+      {
+        "minimum_total_minutes": 100,
+        "metric": "ppg",
+        "n_player_seasons": 1051,
+        "pearson_r": 0.9011843427931898,
+        "spearman_rho": 0.8610327748414222,
+        "spearman_brown_from_pearson": 0.9480241578985277,
+        "median_absolute_half_difference": 1.3062678062678081
+      },
+      {
+        "minimum_total_minutes": 100,
+        "metric": "mpg",
+        "n_player_seasons": 1051,
+        "pearson_r": 0.8415385140737741,
+        "spearman_rho": 0.8310860378866723,
+        "spearman_brown_from_pearson": 0.9139515765132253,
+        "median_absolute_half_difference": 2.6878787878787875
+      },
+      {
+        "minimum_total_minutes": 100,
+        "metric": "usg",
+        "n_player_seasons": 1051,
+        "pearson_r": 0.9074881073875914,
+        "spearman_rho": 0.874713831425129,
+        "spearman_brown_from_pearson": 0.9515006713519653,
+        "median_absolute_half_difference": 1.7129808377006608
+      },
+      {
+        "minimum_total_minutes": 250,
+        "metric": "gmsc40",
+        "n_player_seasons": 840,
+        "pearson_r": 0.8517461474049043,
+        "spearman_rho": 0.8201665332778046,
+        "spearman_brown_from_pearson": 0.9199383496475134,
+        "median_absolute_half_difference": 1.8387288468598548
+      },
+      {
+        "minimum_total_minutes": 250,
+        "metric": "pts40",
+        "n_player_seasons": 840,
+        "pearson_r": 0.8938628974834503,
+        "spearman_rho": 0.8601805396144673,
+        "spearman_brown_from_pearson": 0.943957346301264,
+        "median_absolute_half_difference": 1.8245337302000664
+      },
+      {
+        "minimum_total_minutes": 250,
+        "metric": "ppg",
+        "n_player_seasons": 840,
+        "pearson_r": 0.898486801607846,
+        "spearman_rho": 0.8702785743336267,
+        "spearman_brown_from_pearson": 0.946529415792524,
+        "median_absolute_half_difference": 1.3489130434782608
+      },
+      {
+        "minimum_total_minutes": 250,
+        "metric": "mpg",
+        "n_player_seasons": 840,
+        "pearson_r": 0.8097933635021697,
+        "spearman_rho": 0.8106300180610986,
+        "spearman_brown_from_pearson": 0.8949014620488179,
+        "median_absolute_half_difference": 2.6498050682261214
+      },
+      {
+        "minimum_total_minutes": 250,
+        "metric": "usg",
+        "n_player_seasons": 840,
+        "pearson_r": 0.9313024412501351,
+        "spearman_rho": 0.9142413953048604,
+        "spearman_brown_from_pearson": 0.9644294144290539,
+        "median_absolute_half_difference": 1.5682702529307289
+      },
+      {
+        "minimum_total_minutes": 500,
+        "metric": "gmsc40",
+        "n_player_seasons": 602,
+        "pearson_r": 0.8855552562981049,
+        "spearman_rho": 0.8465324248569922,
+        "spearman_brown_from_pearson": 0.9393044869305057,
+        "median_absolute_half_difference": 1.636081023726625
+      },
+      {
+        "minimum_total_minutes": 500,
+        "metric": "pts40",
+        "n_player_seasons": 602,
+        "pearson_r": 0.9131130448135989,
+        "spearman_rho": 0.8795296655071034,
+        "spearman_brown_from_pearson": 0.9545834704217038,
+        "median_absolute_half_difference": 1.7017587024020333
+      },
+      {
+        "minimum_total_minutes": 500,
+        "metric": "ppg",
+        "n_player_seasons": 602,
+        "pearson_r": 0.9031766934237782,
+        "spearman_rho": 0.8790608540441596,
+        "spearman_brown_from_pearson": 0.9491254243965974,
+        "median_absolute_half_difference": 1.4423076923076943
+      },
+      {
+        "minimum_total_minutes": 500,
+        "metric": "mpg",
+        "n_player_seasons": 602,
+        "pearson_r": 0.7768860809876442,
+        "spearman_rho": 0.790719428435349,
+        "spearman_brown_from_pearson": 0.874435439953279,
+        "median_absolute_half_difference": 2.393509615384617
+      },
+      {
+        "minimum_total_minutes": 500,
+        "metric": "usg",
+        "n_player_seasons": 602,
+        "pearson_r": 0.9387788420078955,
+        "spearman_rho": 0.9276939936444719,
+        "spearman_brown_from_pearson": 0.9684228254065839,
+        "median_absolute_half_difference": 1.3843748066919543
+      },
+      {
+        "minimum_total_minutes": 750,
+        "metric": "gmsc40",
+        "n_player_seasons": 446,
+        "pearson_r": 0.8992467932634429,
+        "spearman_rho": 0.8559206114696893,
+        "spearman_brown_from_pearson": 0.9469509665126592,
+        "median_absolute_half_difference": 1.5897730016794043
+      },
+      {
+        "minimum_total_minutes": 750,
+        "metric": "pts40",
+        "n_player_seasons": 446,
+        "pearson_r": 0.9191738794552081,
+        "spearman_rho": 0.8937742184084081,
+        "spearman_brown_from_pearson": 0.9578849413229115,
+        "median_absolute_half_difference": 1.7042276867456039
+      },
+      {
+        "minimum_total_minutes": 750,
+        "metric": "ppg",
+        "n_player_seasons": 446,
+        "pearson_r": 0.899428611740041,
+        "spearman_rho": 0.888178969809968,
+        "spearman_brown_from_pearson": 0.9470517672323431,
+        "median_absolute_half_difference": 1.4513888888888902
+      },
+      {
+        "minimum_total_minutes": 750,
+        "metric": "mpg",
+        "n_player_seasons": 446,
+        "pearson_r": 0.7299435505798441,
+        "spearman_rho": 0.7564439100055018,
+        "spearman_brown_from_pearson": 0.8438929123845469,
+        "median_absolute_half_difference": 2.2569622507122507
+      },
+      {
+        "minimum_total_minutes": 750,
+        "metric": "usg",
+        "n_player_seasons": 446,
+        "pearson_r": 0.9488712619850534,
+        "spearman_rho": 0.9446356574100594,
+        "spearman_brown_from_pearson": 0.9737649484538714,
+        "median_absolute_half_difference": 1.3611977951694563
+      }
+    ],
+    "odd_even_by_player_appearance": [
+      {
+        "minimum_total_minutes": 100,
+        "metric": "gmsc40",
+        "n_player_seasons": 1051,
+        "pearson_r": 0.8138163598812586,
+        "spearman_rho": 0.7744864594439685,
+        "spearman_brown_from_pearson": 0.8973525411740525,
+        "median_absolute_half_difference": 2.163309986418942
+      },
+      {
+        "minimum_total_minutes": 100,
+        "metric": "pts40",
+        "n_player_seasons": 1051,
+        "pearson_r": 0.8824297095509726,
+        "spearman_rho": 0.8410914190111114,
+        "spearman_brown_from_pearson": 0.9375433303817372,
+        "median_absolute_half_difference": 1.992853180851787
+      },
+      {
+        "minimum_total_minutes": 100,
+        "metric": "ppg",
+        "n_player_seasons": 1051,
+        "pearson_r": 0.9490471203883544,
+        "spearman_rho": 0.9381162984466161,
+        "spearman_brown_from_pearson": 0.9738575434741192,
+        "median_absolute_half_difference": 0.9629629629629619
+      },
+      {
+        "minimum_total_minutes": 100,
+        "metric": "mpg",
+        "n_player_seasons": 1051,
+        "pearson_r": 0.9633039571395502,
+        "spearman_rho": 0.9588367917185534,
+        "spearman_brown_from_pearson": 0.9813090363685131,
+        "median_absolute_half_difference": 1.2536111111111126
+      },
+      {
+        "minimum_total_minutes": 100,
+        "metric": "usg",
+        "n_player_seasons": 1051,
+        "pearson_r": 0.9314330082365323,
+        "spearman_rho": 0.9057958820419338,
+        "spearman_brown_from_pearson": 0.9644994201346534,
+        "median_absolute_half_difference": 1.437592509374804
+      },
+      {
+        "minimum_total_minutes": 250,
+        "metric": "gmsc40",
+        "n_player_seasons": 840,
+        "pearson_r": 0.8560832415406967,
+        "spearman_rho": 0.8286061710890826,
+        "spearman_brown_from_pearson": 0.9224621206429078,
+        "median_absolute_half_difference": 1.9864479872913172
+      },
+      {
+        "minimum_total_minutes": 250,
+        "metric": "pts40",
+        "n_player_seasons": 840,
+        "pearson_r": 0.9076042155882703,
+        "spearman_rho": 0.8805683786833617,
+        "spearman_brown_from_pearson": 0.9515644892914872,
+        "median_absolute_half_difference": 1.8296377912964585
+      },
+      {
+        "minimum_total_minutes": 250,
+        "metric": "ppg",
+        "n_player_seasons": 840,
+        "pearson_r": 0.9475227127907999,
+        "spearman_rho": 0.94817387336792,
+        "spearman_brown_from_pearson": 0.9730543387943342,
+        "median_absolute_half_difference": 1.0
+      },
+      {
+        "minimum_total_minutes": 250,
+        "metric": "mpg",
+        "n_player_seasons": 840,
+        "pearson_r": 0.9638966237780611,
+        "spearman_rho": 0.9638715973210926,
+        "spearman_brown_from_pearson": 0.9816164579210463,
+        "median_absolute_half_difference": 1.1867380952380948
+      },
+      {
+        "minimum_total_minutes": 250,
+        "metric": "usg",
+        "n_player_seasons": 840,
+        "pearson_r": 0.954539471447727,
+        "spearman_rho": 0.9390323277507073,
+        "spearman_brown_from_pearson": 0.9767410537283238,
+        "median_absolute_half_difference": 1.274620362922266
+      },
+      {
+        "minimum_total_minutes": 500,
+        "metric": "gmsc40",
+        "n_player_seasons": 602,
+        "pearson_r": 0.8782625855034041,
+        "spearman_rho": 0.8459071962644915,
+        "spearman_brown_from_pearson": 0.9351861579758997,
+        "median_absolute_half_difference": 1.8534559074290233
+      },
+      {
+        "minimum_total_minutes": 500,
+        "metric": "pts40",
+        "n_player_seasons": 602,
+        "pearson_r": 0.9218010697943794,
+        "spearman_rho": 0.8980530320025237,
+        "spearman_brown_from_pearson": 0.9593095604770437,
+        "median_absolute_half_difference": 1.645832031640726
+      },
+      {
+        "minimum_total_minutes": 500,
+        "metric": "ppg",
+        "n_player_seasons": 602,
+        "pearson_r": 0.9497938932436013,
+        "spearman_rho": 0.9446289377229674,
+        "spearman_brown_from_pearson": 0.9742505569791903,
+        "median_absolute_half_difference": 1.0500000000000003
+      },
+      {
+        "minimum_total_minutes": 500,
+        "metric": "mpg",
+        "n_player_seasons": 602,
+        "pearson_r": 0.9592008829232861,
+        "spearman_rho": 0.9618168735019449,
+        "spearman_brown_from_pearson": 0.9791756335798306,
+        "median_absolute_half_difference": 1.0620071487825093
+      },
+      {
+        "minimum_total_minutes": 500,
+        "metric": "usg",
+        "n_player_seasons": 602,
+        "pearson_r": 0.9650377702261927,
+        "spearman_rho": 0.9536905661905012,
+        "spearman_brown_from_pearson": 0.9822078586460031,
+        "median_absolute_half_difference": 1.1428565481497222
+      },
+      {
+        "minimum_total_minutes": 750,
+        "metric": "gmsc40",
+        "n_player_seasons": 446,
+        "pearson_r": 0.8891905718859042,
+        "spearman_rho": 0.852959299716658,
+        "spearman_brown_from_pearson": 0.9413455530833615,
+        "median_absolute_half_difference": 1.750042062202036
+      },
+      {
+        "minimum_total_minutes": 750,
+        "metric": "pts40",
+        "n_player_seasons": 446,
+        "pearson_r": 0.9326521095410456,
+        "spearman_rho": 0.915241124806109,
+        "spearman_brown_from_pearson": 0.9651526055173232,
+        "median_absolute_half_difference": 1.5550452004914588
+      },
+      {
+        "minimum_total_minutes": 750,
+        "metric": "ppg",
+        "n_player_seasons": 446,
+        "pearson_r": 0.9476585157197273,
+        "spearman_rho": 0.9435864610238973,
+        "spearman_brown_from_pearson": 0.9731259438665352,
+        "median_absolute_half_difference": 1.1153846153846154
+      },
+      {
+        "minimum_total_minutes": 750,
+        "metric": "mpg",
+        "n_player_seasons": 446,
+        "pearson_r": 0.947064496702401,
+        "spearman_rho": 0.9477896832848371,
+        "spearman_brown_from_pearson": 0.9728126606040776,
+        "median_absolute_half_difference": 1.0364197530864185
+      },
+      {
+        "minimum_total_minutes": 750,
+        "metric": "usg",
+        "n_player_seasons": 446,
+        "pearson_r": 0.971959457859602,
+        "spearman_rho": 0.9653176329119103,
+        "spearman_brown_from_pearson": 0.985780365803852,
+        "median_absolute_half_difference": 1.0924046587263758
+      }
+    ]
+  },
+  "random_balanced_split_distribution_at_500_minutes": {
+    "gmsc40": {
+      "n_player_seasons": 681,
+      "splits": 250,
+      "median_spearman_rho": 0.8497635682743389,
+      "p05_spearman_rho": 0.8368688859268693,
+      "p95_spearman_rho": 0.8646116819221826,
+      "note": "Split-to-split variability, not a confidence interval."
+    },
+    "pts40": {
+      "n_player_seasons": 681,
+      "splits": 250,
+      "median_spearman_rho": 0.8946298693853884,
+      "p05_spearman_rho": 0.8853225216115365,
+      "p95_spearman_rho": 0.9046368127292844,
+      "note": "Split-to-split variability, not a confidence interval."
+    },
+    "ppg": {
+      "n_player_seasons": 681,
+      "splits": 250,
+      "median_spearman_rho": 0.9342880771805937,
+      "p05_spearman_rho": 0.9276861870868638,
+      "p95_spearman_rho": 0.9399290881779944,
+      "note": "Split-to-split variability, not a confidence interval."
+    },
+    "mpg": {
+      "n_player_seasons": 681,
+      "splits": 250,
+      "median_spearman_rho": 0.9371082998152851,
+      "p05_spearman_rho": 0.9297893965559683,
+      "p95_spearman_rho": 0.9423857781207122,
+      "note": "Split-to-split variability, not a confidence interval."
+    },
+    "usg": {
+      "n_player_seasons": 681,
+      "splits": 250,
+      "median_spearman_rho": 0.9496533791213592,
+      "p05_spearman_rho": 0.9444741412655336,
+      "p95_spearman_rho": 0.9547607394528081,
+      "note": "Split-to-split variability, not a confidence interval."
+    }
+  },
+  "role_change_sensitivity_at_500_minutes": [
+    {
+      "group": "all",
+      "definition": null,
+      "metric": "gmsc40",
+      "n_player_seasons": 681,
+      "spearman_rho": 0.8377642164905287,
+      "median_absolute_change": 1.730402823330774
+    },
+    {
+      "group": "all",
+      "definition": null,
+      "metric": "pts40",
+      "n_player_seasons": 681,
+      "spearman_rho": 0.8772652040133169,
+      "median_absolute_change": 1.702112608095561
+    },
+    {
+      "group": "all",
+      "definition": null,
+      "metric": "ppg",
+      "n_player_seasons": 681,
+      "spearman_rho": 0.8713871346422213,
+      "median_absolute_change": 1.4444444444444464
+    },
+    {
+      "group": "all",
+      "definition": null,
+      "metric": "mpg",
+      "n_player_seasons": 681,
+      "spearman_rho": 0.7799168183976067,
+      "median_absolute_change": 2.442844202898552
+    },
+    {
+      "group": "all",
+      "definition": null,
+      "metric": "usg",
+      "n_player_seasons": 681,
+      "spearman_rho": 0.9217205618278935,
+      "median_absolute_change": 1.3787357601238028
+    },
+    {
+      "group": "stable_proxy",
+      "definition": "same team all active games, |MPG change| <= 3, |starter-share change| <= 0.25",
+      "metric": "gmsc40",
+      "n_player_seasons": 309,
+      "spearman_rho": 0.8408869239122917,
+      "median_absolute_change": 1.5892934464795054
+    },
+    {
+      "group": "stable_proxy",
+      "definition": "same team all active games, |MPG change| <= 3, |starter-share change| <= 0.25",
+      "metric": "pts40",
+      "n_player_seasons": 309,
+      "spearman_rho": 0.8913548712483883,
+      "median_absolute_change": 1.5940184242360438
+    },
+    {
+      "group": "stable_proxy",
+      "definition": "same team all active games, |MPG change| <= 3, |starter-share change| <= 0.25",
+      "metric": "ppg",
+      "n_player_seasons": 309,
+      "spearman_rho": 0.9494382222412081,
+      "median_absolute_change": 0.9629629629629637
+    },
+    {
+      "group": "stable_proxy",
+      "definition": "same team all active games, |MPG change| <= 3, |starter-share change| <= 0.25",
+      "metric": "mpg",
+      "n_player_seasons": 309,
+      "spearman_rho": 0.967188875745739,
+      "median_absolute_change": 1.2236111111111097
+    },
+    {
+      "group": "stable_proxy",
+      "definition": "same team all active games, |MPG change| <= 3, |starter-share change| <= 0.25",
+      "metric": "usg",
+      "n_player_seasons": 309,
+      "spearman_rho": 0.9378250312168255,
+      "median_absolute_change": 1.3787357601238028
+    },
+    {
+      "group": "role_change_proxy",
+      "definition": null,
+      "metric": "gmsc40",
+      "n_player_seasons": 372,
+      "spearman_rho": 0.8223203810462455,
+      "median_absolute_change": 1.7783648201691653
+    },
+    {
+      "group": "role_change_proxy",
+      "definition": null,
+      "metric": "pts40",
+      "n_player_seasons": 372,
+      "spearman_rho": 0.8600301221038478,
+      "median_absolute_change": 1.7661855252995942
+    },
+    {
+      "group": "role_change_proxy",
+      "definition": null,
+      "metric": "ppg",
+      "n_player_seasons": 372,
+      "spearman_rho": 0.7872448448854477,
+      "median_absolute_change": 1.8846153846153846
+    },
+    {
+      "group": "role_change_proxy",
+      "definition": null,
+      "metric": "mpg",
+      "n_player_seasons": 372,
+      "spearman_rho": 0.5659190843178806,
+      "median_absolute_change": 4.317004586932123
+    },
+    {
+      "group": "role_change_proxy",
+      "definition": null,
+      "metric": "usg",
+      "n_player_seasons": 372,
+      "spearman_rho": 0.9040251308138958,
+      "median_absolute_change": 1.3780058149963557
+    }
+  ],
+  "incremental_information": {
+    "design": "Expanding-window OLS using only earlier seasons; target is current-season second-half GmSc/40.",
+    "minimum_total_minutes": 500,
+    "available_seasons": [
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "evaluated_seasons": [
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "fold_sizes": [
+      {
+        "target_season": 2019,
+        "training_player_seasons": 86,
+        "test_player_seasons": 79,
+        "training_seasons": [
+          2018
+        ]
+      },
+      {
+        "target_season": 2020,
+        "training_player_seasons": 165,
+        "test_player_seasons": 81,
+        "training_seasons": [
+          2018,
+          2019
+        ]
+      },
+      {
+        "target_season": 2021,
+        "training_player_seasons": 246,
+        "test_player_seasons": 85,
+        "training_seasons": [
+          2018,
+          2019,
+          2020
+        ]
+      },
+      {
+        "target_season": 2022,
+        "training_player_seasons": 331,
+        "test_player_seasons": 87,
+        "training_seasons": [
+          2018,
+          2019,
+          2020,
+          2021
+        ]
+      },
+      {
+        "target_season": 2023,
+        "training_player_seasons": 418,
+        "test_player_seasons": 88,
+        "training_seasons": [
+          2018,
+          2019,
+          2020,
+          2021,
+          2022
+        ]
+      },
+      {
+        "target_season": 2024,
+        "training_player_seasons": 506,
+        "test_player_seasons": 85,
+        "training_seasons": [
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023
+        ]
+      },
+      {
+        "target_season": 2025,
+        "training_player_seasons": 591,
+        "test_player_seasons": 90,
+        "training_seasons": [
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024
+        ]
+      }
+    ],
+    "models": {
+      "mean_only": {
+        "features": [],
+        "n": 595,
+        "mae": 4.400759373806722,
+        "rmse": 5.562777750005921,
+        "bias": 0.11134973726589002
+      },
+      "simple_first_half": {
+        "features": [
+          "pts40",
+          "mpg",
+          "usg"
+        ],
+        "n": 595,
+        "mae": 2.357398380870224,
+        "rmse": 3.0755714404995538,
+        "bias": 0.13928334180713559
+      },
+      "simple_plus_gmsc40": {
+        "features": [
+          "pts40",
+          "mpg",
+          "usg",
+          "gmsc40"
+        ],
+        "n": 595,
+        "mae": 1.9885119020762707,
+        "rmse": 2.572408531367227,
+        "bias": 0.16698955311820646
+      }
+    },
+    "added_gmsc40_minus_simple_absolute_error": {
+      "mean_difference": -0.3688864787939537,
+      "player_cluster_bootstrap_ci95": [
+        -0.5154070903541235,
+        -0.23824951808725642
+      ],
+      "resamples": 10000,
+      "interpretation": "Descriptive design-exposed result, not prospective validation."
+    }
+  },
+  "flagged_game_sensitivity": {
+    "excluded_game": "S47G01N52",
+    "odd_even_at_500_minutes_including": [
+      {
+        "minimum_total_minutes": 500,
+        "metric": "gmsc40",
+        "n_player_seasons": 681,
+        "pearson_r": 0.8745064990110597,
+        "spearman_rho": 0.8378302539897973,
+        "spearman_brown_from_pearson": 0.9330525121917969,
+        "median_absolute_half_difference": 1.8722404187909234
+      },
+      {
+        "minimum_total_minutes": 500,
+        "metric": "pts40",
+        "n_player_seasons": 681,
+        "pearson_r": 0.9225863923484706,
+        "spearman_rho": 0.8966558731958425,
+        "spearman_brown_from_pearson": 0.9597346532984834,
+        "median_absolute_half_difference": 1.6527468092142463
+      },
+      {
+        "minimum_total_minutes": 500,
+        "metric": "ppg",
+        "n_player_seasons": 681,
+        "pearson_r": 0.9476476158878364,
+        "spearman_rho": 0.9418589895544829,
+        "spearman_brown_from_pearson": 0.9731201970597239,
+        "median_absolute_half_difference": 1.0384615384615383
+      },
+      {
+        "minimum_total_minutes": 500,
+        "metric": "mpg",
+        "n_player_seasons": 681,
+        "pearson_r": 0.9560040503515473,
+        "spearman_rho": 0.9585706635167262,
+        "spearman_brown_from_pearson": 0.9775072297828087,
+        "median_absolute_half_difference": 1.0910256410256416
+      },
+      {
+        "minimum_total_minutes": 500,
+        "metric": "usg",
+        "n_player_seasons": 681,
+        "pearson_r": 0.966192370349645,
+        "spearman_rho": 0.9534592934671511,
+        "spearman_brown_from_pearson": 0.9828055330901608,
+        "median_absolute_half_difference": 1.1348568572222177
+      }
+    ],
+    "odd_even_at_500_minutes_excluding": [
+      {
+        "minimum_total_minutes": 500,
+        "metric": "gmsc40",
+        "n_player_seasons": 680,
+        "pearson_r": 0.8736116405832608,
+        "spearman_rho": 0.8359762252691622,
+        "spearman_brown_from_pearson": 0.9325429258235212,
+        "median_absolute_half_difference": 1.8754831891712325
+      },
+      {
+        "minimum_total_minutes": 500,
+        "metric": "pts40",
+        "n_player_seasons": 680,
+        "pearson_r": 0.9230163946467226,
+        "spearman_rho": 0.8970913202921389,
+        "spearman_brown_from_pearson": 0.9599672651946267,
+        "median_absolute_half_difference": 1.6413211889045165
+      },
+      {
+        "minimum_total_minutes": 500,
+        "metric": "ppg",
+        "n_player_seasons": 680,
+        "pearson_r": 0.9474298893594433,
+        "spearman_rho": 0.9416068323128032,
+        "spearman_brown_from_pearson": 0.9730053898588111,
+        "median_absolute_half_difference": 1.0409698996655516
+      },
+      {
+        "minimum_total_minutes": 500,
+        "metric": "mpg",
+        "n_player_seasons": 680,
+        "pearson_r": 0.9555481712034192,
+        "spearman_rho": 0.9579740140003996,
+        "spearman_brown_from_pearson": 0.9772688653487754,
+        "median_absolute_half_difference": 1.1085385802469148
+      },
+      {
+        "minimum_total_minutes": 500,
+        "metric": "usg",
+        "n_player_seasons": 680,
+        "pearson_r": 0.9664909955427157,
+        "spearman_rho": 0.9534301353949092,
+        "spearman_brown_from_pearson": 0.9829600010713314,
+        "median_absolute_half_difference": 1.1415973370158774
+      }
+    ]
+  },
+  "limitations": [
+    "Retrospective corrected snapshot, not historical point-in-time data.",
+    "2019 is a shortened season with 213 recorded games; it is included in the primary analysis and removed in a sensitivity analysis.",
+    "Analysis choices were made after prior inspection of the project; results are exploratory.",
+    "Player-seasons repeat across years and are not independent observations.",
+    "Odd/even and random halves measure repeatability; early/late also contains real role drift.",
+    "The stable-role subset uses exploratory proxy thresholds, not verified transaction or injury data.",
+    "Reliability does not establish construct validity, causal contribution, or next-season utility.",
+    "Incremental OLS predicts same-season second-half GmSc/40, not future-season prediction error."
+  ]
+}

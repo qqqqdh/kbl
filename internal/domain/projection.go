@@ -26,8 +26,9 @@ type IntervalRange struct {
 	Upper float64 `json:"upper"`
 }
 
-// PredictionIntervals는 80% 및 90% 예측 구간 세트입니다.
+// PredictionIntervals는 50%(핵심 IQR), 80% 및 90% 예측 구간 세트입니다.
 type PredictionIntervals struct {
+	Interval50 IntervalRange `json:"interval_50"`
 	Interval80 IntervalRange `json:"interval_80"`
 	Interval90 IntervalRange `json:"interval_90"`
 }
@@ -94,6 +95,7 @@ type ValidationReport struct {
 	SamplePlayers  int     `json:"sample_players"`
 	PPGMAE         float64 `json:"ppg_mae"`
 	PPGRMSE        float64 `json:"ppg_rmse"`
+	Coverage50Pct  float64 `json:"coverage_50_pct"` // 50% 구간 적중률 (목표: 45%~55%)
 	Coverage80Pct  float64 `json:"coverage_80_pct"` // 80% 구간 적중률 (목표: 76%~84%)
 	Coverage90Pct  float64 `json:"coverage_90_pct"` // 90% 구간 적중률 (목표: 87%~93%)
 	Baseline1MAE   float64 `json:"baseline_1_mae"`  // 3개년 단순 평균 MAE
@@ -102,12 +104,21 @@ type ValidationReport struct {
 	ImprovementPct float64 `json:"improvement_pct"` // Baseline 대비 개선율
 }
 
+// RosterExclusion은 로스터 구성 시 제외된 선수와 사유를 기록합니다.
+type RosterExclusion struct {
+	PlayerID   string `json:"player_id"`
+	PlayerName string `json:"player_name,omitempty"`
+	Reason     string `json:"reason"`
+}
+
 // PlayerRosterProjection은 로스터 200분 균형화(Normalized)가 적용된 선수 예측치입니다.
 type PlayerRosterProjection struct {
 	PlayerID            string  `json:"player_id"`
 	PlayerName          string  `json:"player_name"`
 	Position            string  `json:"position"`
 	PlayerKind          string  `json:"player_kind"`
+	ProbActive          float64 `json:"prob_active"`
+	ConditionalGP       float64 `json:"conditional_gp"`
 	RawMPG              float64 `json:"raw_mpg"`
 	NormalizedMPG       float64 `json:"normalized_mpg"`
 	NormalizedPPG       float64 `json:"normalized_ppg"`
@@ -135,6 +146,9 @@ type TeamProjectionResult struct {
 	TeamID             string                   `json:"team_id"`
 	TeamName           string                   `json:"team_name"`
 	TargetSeason       int                      `json:"target_season"`
+	RosterStatus       string                   `json:"roster_status"` // OFFICIAL_CONFIRMED, PARTIAL_INFERRED, INSUFFICIENT
+	RosterWarnings     []string                 `json:"roster_warnings,omitempty"`
+	ExcludedPlayers    []RosterExclusion        `json:"excluded_players,omitempty"`
 	ProjectedPace      float64                  `json:"projected_pace"`
 	ProjectedPPG       float64                  `json:"projected_ppg"`
 	ProjectedOppPPG    float64                  `json:"projected_opp_ppg"`

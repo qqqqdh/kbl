@@ -1,0 +1,256 @@
+{
+  "target_season": 2025,
+  "total_simulations": 10000,
+  "teams": [
+    {
+      "team_id": "60",
+      "team_name": "부산 KCC 이지스",
+      "expected_wins": 31.7,
+      "expected_losses": 22.3,
+      "win_interval_90": [
+        26,
+        38
+      ],
+      "championship_prob": 33.35,
+      "semifinals_bye_prob": 55.67,
+      "playoff_prob": 94.67,
+      "rank_distribution": [
+        33.35,
+        22.32,
+        15.84,
+        11.64,
+        7.12,
+        4.4,
+        2.65,
+        1.58,
+        0.83,
+        0.27
+      ]
+    },
+    {
+      "team_id": "55",
+      "team_name": "서울 SK 나이츠",
+      "expected_wins": 30.7,
+      "expected_losses": 23.3,
+      "win_interval_90": [
+        25,
+        37
+      ],
+      "championship_prob": 21.58,
+      "semifinals_bye_prob": 42.79,
+      "playoff_prob": 91.26,
+      "rank_distribution": [
+        21.58,
+        21.21,
+        18.2,
+        13.78,
+        9.53,
+        6.96,
+        4.41,
+        2.45,
+        1.42,
+        0.46
+      ]
+    },
+    {
+      "team_id": "70",
+      "team_name": "안양 정관장 레드부스터스",
+      "expected_wins": 30.6,
+      "expected_losses": 23.4,
+      "win_interval_90": [
+        25,
+        37
+      ],
+      "championship_prob": 22.13,
+      "semifinals_bye_prob": 42.77,
+      "playoff_prob": 90.91,
+      "rank_distribution": [
+        22.13,
+        20.64,
+        17.98,
+        13.67,
+        9.85,
+        6.64,
+        4.55,
+        2.58,
+        1.51,
+        0.45
+      ]
+    },
+    {
+      "team_id": "50",
+      "team_name": "창원 LG 세이커스",
+      "expected_wins": 29.4,
+      "expected_losses": 24.6,
+      "win_interval_90": [
+        23,
+        35
+      ],
+      "championship_prob": 13.1,
+      "semifinals_bye_prob": 28.69,
+      "playoff_prob": 84.28,
+      "rank_distribution": [
+        13.1,
+        15.59,
+        17.32,
+        15.81,
+        12.22,
+        10.24,
+        7.71,
+        4.19,
+        2.6,
+        1.22
+      ]
+    },
+    {
+      "team_id": "35",
+      "team_name": "서울 삼성 썬더스",
+      "expected_wins": 26.6,
+      "expected_losses": 27.4,
+      "win_interval_90": [
+        21,
+        33
+      ],
+      "championship_prob": 3.36,
+      "semifinals_bye_prob": 9.65,
+      "playoff_prob": 61.17,
+      "rank_distribution": [
+        3.36,
+        6.29,
+        9.42,
+        11.91,
+        15.24,
+        14.95,
+        13.78,
+        11.81,
+        8.8,
+        4.44
+      ]
+    },
+    {
+      "team_id": "16",
+      "team_name": "원주 DB 프로미",
+      "expected_wins": 25.8,
+      "expected_losses": 28.2,
+      "win_interval_90": [
+        20,
+        32
+      ],
+      "championship_prob": 2.3,
+      "semifinals_bye_prob": 7,
+      "playoff_prob": 52.21,
+      "rank_distribution": [
+        2.3,
+        4.7,
+        6.95,
+        10.26,
+        13.11,
+        14.89,
+        14.82,
+        14.42,
+        11.49,
+        7.06
+      ]
+    },
+    {
+      "team_id": "66",
+      "team_name": "고양 소노 스카이거너스",
+      "expected_wins": 25.7,
+      "expected_losses": 28.3,
+      "win_interval_90": [
+        20,
+        32
+      ],
+      "championship_prob": 2.2,
+      "semifinals_bye_prob": 6.57,
+      "playoff_prob": 48.4,
+      "rank_distribution": [
+        2.2,
+        4.37,
+        6.14,
+        9.58,
+        12.49,
+        13.62,
+        15.55,
+        15.18,
+        12.78,
+        8.09
+      ]
+    },
+    {
+      "team_id": "06",
+      "team_name": "수원 KT 소닉붐",
+      "expected_wins": 25.1,
+      "expected_losses": 28.9,
+      "win_interval_90": [
+        19,
+        31
+      ],
+      "championship_prob": 1.5,
+      "semifinals_bye_prob": 4.92,
+      "playoff_prob": 42.86,
+      "rank_distribution": [
+        1.5,
+        3.42,
+        5.49,
+        7.73,
+        10.88,
+        13.84,
+        15.85,
+        16.69,
+        14.59,
+        10.01
+      ]
+    },
+    {
+      "team_id": "10",
+      "team_name": "울산 현대모비스 피버스",
+      "expected_wins": 23,
+      "expected_losses": 31,
+      "win_interval_90": [
+        17,
+        29
+      ],
+      "championship_prob": 0.38,
+      "semifinals_bye_prob": 1.51,
+      "playoff_prob": 22.91,
+      "rank_distribution": [
+        0.38,
+        1.13,
+        1.76,
+        3.97,
+        6.41,
+        9.26,
+        12.28,
+        17.62,
+        23.38,
+        23.81
+      ]
+    },
+    {
+      "team_id": "64",
+      "team_name": "대구 한국가스공사 페가수스",
+      "expected_wins": 21.4,
+      "expected_losses": 32.6,
+      "win_interval_90": [
+        16,
+        27
+      ],
+      "championship_prob": 0.1,
+      "semifinals_bye_prob": 0.43,
+      "playoff_prob": 11.33,
+      "rank_distribution": [
+        0.1,
+        0.33,
+        0.9,
+        1.65,
+        3.15,
+        5.2,
+        8.4,
+        13.48,
+        22.6,
+        44.19
+      ]
+    }
+  ]
+}

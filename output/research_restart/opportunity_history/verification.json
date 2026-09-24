@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "features_recomputed": 1504,
+  "prediction_checks": 2718,
+  "max_logistic_gradient": 8.359107184219283e-09,
+  "original_inputs_unchanged": true,
+  "evaluated_player_seasons": 906,
+  "conditional_evaluations": 465,
+  "scope": "Independent historical features, actual outcomes, convex logistic stationarity, augmented least-squares GP/MPG refit, pooled/fold errors and stage identities; bootstrap not independently rerun; not vintage/source certification."
+}

@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "features_recomputed_without_future": 865,
+  "predictions_recomputed_from_coefficients": 6357,
+  "primary_evaluated": 712,
+  "all_reported_MAE_RMSE_bias_verified": true,
+  "input_and_artifact_hashes_verified": true,
+  "scope": "Does not independently rerun bootstrap or certify historical vintage/source truth."
+}

@@ -5,7 +5,7 @@
 [![Tests](https://img.shields.io/badge/Tests-100%25%20PASS-brightgreen?style=flat)]()
 [![License](https://img.shields.io/badge/License-Proprietary-blue.svg)]()
 
-`kbl-analytics`는 KBL 통산 1,620경기 이상의 공식 경기 데이터 및 선수 박스스코어를 기반으로 시간축 누수(Look-ahead bias) 없는 엄밀한 롤링 백테스트와 선수 프로젝션(Marcel Projection), 로스터 200분 정규화, 단일 경기 맞대결 시뮬레이터, 그리고 10,000회 몬테카를로 정규시즌 시뮬레이션을 제공하는 엔터프라이즈급 농구 통계 엔진입니다.
+`kbl-analytics`는 KBL 통산 2,103경기 이상의 공식 경기 데이터(2018-2019 ~ 2025-2026 총 8개 정규시즌) 및 50,000건 이상의 선수 박스스코어를 기반으로 시간축 누수(Look-ahead bias) 없는 엄밀한 롤링 백테스트와 선수 프로젝션(Marcel Projection), 로스터 200분 정규화, 단일 경기 맞대결 시뮬레이터, 그리고 10,000회 몬테카를로 정규시즌 시뮬레이션을 제공하는 엔터프라이즈급 농구 통계 엔진입니다.
 
 ---
 
@@ -269,14 +269,17 @@ go test -v -count=1 ./internal/projection -run TestSimulate
 
 시스템 설계 사양 및 실측 백테스트 검증 결과는 엄격한 **2페이지 규격(Exactly 2 Pages)**의 출판용 PDF로 컴파일되어 보관됩니다.
 
+- **[KBL_통계예측시스템_입문가이드.pdf](file:///c:/Users/user/Desktop/kbl/KBL_통계예측시스템_입문가이드.pdf)** ([Markdown 가이드](file:///c:/Users/user/Desktop/kbl/KBL_통계예측시스템_입문가이드.md))
+  - KBL 통계 예측 엔진 입문 보고서 (오차 지표 MAE/RMSE/Coverage 해석법, 세이버메트릭스 용어 및 실전 독해 매뉴얼, 2페이지)
 - **[KBL_Final_System_Specification_v3_0.pdf](file:///c:/Users/user/Desktop/kbl/KBL_Final_System_Specification_v3_0.pdf)**
   - KBL 최종 통합 구현 규격서 (공식 아키텍처 및 API 명세, 2페이지)
 - **[KBL_Statistical_Projection_System_Evaluation_Report.pdf](file:///c:/Users/user/Desktop/kbl/KBL_Statistical_Projection_System_Evaluation_Report.pdf)**
-  - KBL 통계 예측 시스템 평가 보고서 (N=30 팀-시즌 백테스트 실측 검증 보고서, 2페이지)
+  - KBL 통계 예측 시스템 평가 보고서 (8개 정규시즌 2,103경기 백테스트 실측 검증 보고서, 2페이지)
 
 PDF 재빌드 명령어:
 ```powershell
 python generate_all_reports.py
+python build_beginners_guide_pdf.py
 ```
 
 ---

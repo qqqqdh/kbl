@@ -1,0 +1,52 @@
+{
+  "protocol": {
+    "time": "2026-09-14T06:16:36.210938+00:00",
+    "source": "output\\research_restart\\gs40_components\\results.json",
+    "source_sha256": "321bc985581e77b7494fd070f814cd000cfb8ab9c4ec909e7d32c8b6ffde1d54",
+    "code_sha256": "f2bb804ce5853099cb90955f11d0c7d54968048e542420152e0e0fc881ae9bad",
+    "model_helper_sha256": "9834789e7df1cbdacedffbc304c8b3ede50ea7ed6c68ca4bdec9ee85e2ca6c67",
+    "features": {
+      "early": [
+        "A"
+      ],
+      "recent": [
+        "B"
+      ],
+      "pooled": [
+        "H"
+      ],
+      "update": [
+        "A",
+        "D"
+      ]
+    },
+    "windows": {
+      "A": "start through day60",
+      "B": "day61 through day100",
+      "C": "day101 through day140"
+    },
+    "min_gp_A": 4,
+    "min_gp_B": 4,
+    "no_future_minutes_filter": true,
+    "primary_contrast": "GS update minus early MAE",
+    "secondary": "update minus pooled MAE; seven component targets exploratory",
+    "bootstrap": {
+      "draws": 1000,
+      "seed": 20260919,
+      "refit": true
+    }
+  },
+  "artifacts": {
+    "protocol.json": "98793e8b450b38d1603aa67b072a3e15a40d05969f28a3249aa0975c903bdf63",
+    "results.json": "b1fb5e729349de3ad2d1e1f4b2f90c05e63d6388dc1f275ad61dfd8e10747cfd",
+    "GS40_기록별변화_지속성검증.md": "5913b2258ee49fa2224ab3df5ecf4aa6a4e502145e75f3e1407836995c8aafec"
+  },
+  "verified_at": "2026-09-14T06:18:35.568140+00:00",
+  "validation_sha256": "d0d52229039bcb8084d8f3192392db7c17081882cb7576da4f060081c5af2d0e",
+  "report_generator_sha256": "52adf238d2a82b76341fae4c54ba8868fa1c0610428224954d71ed0f70243e02",
+  "pdf": {
+    "sha256": "e5c51ba04fd863d37630518cef9eddec23ac39316923b9e3a515aa1296a1557d",
+    "pages": 3,
+    "text_checks": true
+  }
+}

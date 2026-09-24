@@ -1,0 +1,269 @@
+{
+  "status": "post-result exploratory diagnostic; frozen primary result unchanged",
+  "source_sha256": "83b1050f9a5ba391972f3a55edef3eea7ca773bbac3fb353394050aeec784282",
+  "primary": [
+    {
+      "season": 2019,
+      "train_seasons": [
+        2018
+      ],
+      "train_n": 104,
+      "test_n": 112,
+      "train_pace_min": 71.6521653369557,
+      "train_pace_max": 75.92436233163554,
+      "train_pace_mean": 73.93095219745507,
+      "train_pace_sd": 0.796114907622541,
+      "test_pace_mean": 71.09279525289814,
+      "mean_shift_in_train_sd": -3.5650091681269873,
+      "pace_outside_training_range": 64,
+      "unseen_kinds": [],
+      "delta_mae": 1.6430586902079125
+    },
+    {
+      "season": 2020,
+      "train_seasons": [
+        2018,
+        2019
+      ],
+      "train_n": 210,
+      "test_n": 105,
+      "train_pace_min": 67.23030089178116,
+      "train_pace_max": 75.92436233163554,
+      "train_pace_mean": 72.51560711098024,
+      "train_pace_sd": 2.098554860749323,
+      "test_pace_mean": 71.20637426889134,
+      "mean_shift_in_train_sd": -0.6238735362969832,
+      "pace_outside_training_range": 0,
+      "unseen_kinds": [],
+      "delta_mae": -0.061613264125827794
+    },
+    {
+      "season": 2021,
+      "train_seasons": [
+        2018,
+        2019,
+        2020
+      ],
+      "train_n": 309,
+      "test_n": 107,
+      "train_pace_min": 67.23030089178116,
+      "train_pace_max": 75.92436233163554,
+      "train_pace_mean": 72.0824960410586,
+      "train_pace_sd": 1.9396328389947057,
+      "test_pace_mean": 71.27436047823679,
+      "mean_shift_in_train_sd": -0.4166435763382244,
+      "pace_outside_training_range": 1,
+      "unseen_kinds": [],
+      "delta_mae": -0.09604118621980229
+    },
+    {
+      "season": 2022,
+      "train_seasons": [
+        2018,
+        2019,
+        2020,
+        2021
+      ],
+      "train_n": 413,
+      "test_n": 114,
+      "train_pace_min": 67.22919712257635,
+      "train_pace_max": 75.92436233163554,
+      "train_pace_mean": 71.87581713287521,
+      "train_pace_sd": 1.8978424169309944,
+      "test_pace_mean": 70.94668890395515,
+      "mean_shift_in_train_sd": -0.4895707992566418,
+      "pace_outside_training_range": 0,
+      "unseen_kinds": [
+        "2"
+      ],
+      "delta_mae": -0.14101789262061137
+    },
+    {
+      "season": 2023,
+      "train_seasons": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022
+      ],
+      "train_n": 517,
+      "test_n": 117,
+      "train_pace_min": 67.22919712257635,
+      "train_pace_max": 75.92436233163554,
+      "train_pace_mean": 71.71495903596389,
+      "train_pace_sd": 1.8234446471485544,
+      "test_pace_mean": 71.75921582402543,
+      "mean_shift_in_train_sd": 0.02427097972551732,
+      "pace_outside_training_range": 1,
+      "unseen_kinds": [],
+      "delta_mae": -0.1845065386249658
+    },
+    {
+      "season": 2024,
+      "train_seasons": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023
+      ],
+      "train_n": 623,
+      "test_n": 104,
+      "train_pace_min": 67.18029609412294,
+      "train_pace_max": 75.92436233163554,
+      "train_pace_mean": 71.72257960109692,
+      "train_pace_sd": 1.7507434737651115,
+      "test_pace_mean": 71.03729539848666,
+      "mean_shift_in_train_sd": -0.3914246792172839,
+      "pace_outside_training_range": 0,
+      "unseen_kinds": [],
+      "delta_mae": 0.0928793677407409
+    },
+    {
+      "season": 2025,
+      "train_seasons": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "train_n": 719,
+      "test_n": 98,
+      "train_pace_min": 67.18029609412294,
+      "train_pace_max": 75.92436233163554,
+      "train_pace_mean": 71.63792412900112,
+      "train_pace_sd": 1.715748573949061,
+      "test_pace_mean": 69.81855066437778,
+      "mean_shift_in_train_sd": -1.0603963146160569,
+      "pace_outside_training_range": 0,
+      "unseen_kinds": [],
+      "delta_mae": -0.23052188937462104
+    }
+  ],
+  "no2019": [
+    {
+      "season": 2020,
+      "train_seasons": [
+        2018
+      ],
+      "train_n": 104,
+      "test_n": 105,
+      "train_pace_min": 71.6521653369557,
+      "train_pace_max": 75.92436233163554,
+      "train_pace_mean": 73.93095219745507,
+      "train_pace_sd": 0.796114907622541,
+      "test_pace_mean": 71.20637426889134,
+      "mean_shift_in_train_sd": -3.422342556930898,
+      "pace_outside_training_range": 70,
+      "unseen_kinds": [],
+      "delta_mae": 1.3446048056789617
+    },
+    {
+      "season": 2021,
+      "train_seasons": [
+        2018,
+        2020
+      ],
+      "train_n": 203,
+      "test_n": 107,
+      "train_pace_min": 69.0388524302959,
+      "train_pace_max": 75.92436233163554,
+      "train_pace_mean": 72.58144242323439,
+      "train_pace_sd": 1.6742301426017878,
+      "test_pace_mean": 71.27436047823679,
+      "mean_shift_in_train_sd": -0.7807062552143361,
+      "pace_outside_training_range": 11,
+      "unseen_kinds": [],
+      "delta_mae": -0.08855303101917977
+    },
+    {
+      "season": 2022,
+      "train_seasons": [
+        2018,
+        2020,
+        2021
+      ],
+      "train_n": 307,
+      "test_n": 114,
+      "train_pace_min": 67.22919712257635,
+      "train_pace_max": 75.92436233163554,
+      "train_pace_mean": 72.13437788634181,
+      "train_pace_sd": 1.7696351049861185,
+      "test_pace_mean": 70.94668890395515,
+      "mean_shift_in_train_sd": -0.6711490855036903,
+      "pace_outside_training_range": 0,
+      "unseen_kinds": [
+        "2"
+      ],
+      "delta_mae": -0.12967384790893943
+    },
+    {
+      "season": 2023,
+      "train_seasons": [
+        2018,
+        2020,
+        2021,
+        2022
+      ],
+      "train_n": 411,
+      "test_n": 117,
+      "train_pace_min": 67.22919712257635,
+      "train_pace_max": 75.92436233163554,
+      "train_pace_mean": 71.86660670759807,
+      "train_pace_sd": 1.7276371418342888,
+      "test_pace_mean": 71.75921582402543,
+      "mean_shift_in_train_sd": -0.062160554998611485,
+      "pace_outside_training_range": 1,
+      "unseen_kinds": [],
+      "delta_mae": -0.1659297468341725
+    },
+    {
+      "season": 2024,
+      "train_seasons": [
+        2018,
+        2020,
+        2021,
+        2022,
+        2023
+      ],
+      "train_n": 517,
+      "test_n": 104,
+      "train_pace_min": 67.18029609412294,
+      "train_pace_max": 75.92436233163554,
+      "train_pace_mean": 71.8446975371622,
+      "train_pace_sd": 1.656164546074463,
+      "test_pace_mean": 71.03729539848666,
+      "mean_shift_in_train_sd": -0.48751323688777976,
+      "pace_outside_training_range": 0,
+      "unseen_kinds": [],
+      "delta_mae": 0.11026730039241883
+    },
+    {
+      "season": 2025,
+      "train_seasons": [
+        2018,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "train_n": 613,
+      "test_n": 98,
+      "train_pace_min": 67.18029609412294,
+      "train_pace_max": 75.92436233163554,
+      "train_pace_mean": 71.72627892982264,
+      "train_pace_sd": 1.634633348530221,
+      "test_pace_mean": 69.81855066437778,
+      "mean_shift_in_train_sd": -1.1670679954989243,
+      "pace_outside_training_range": 0,
+      "unseen_kinds": [],
+      "delta_mae": -0.1904151045642588
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "protocol": {
+    "time": "2026-09-14T06:05:50.469559+00:00",
+    "source_sha256": "7169a336d4f8e5267b688a33dd9eabc48959e98cd4e32ca3ca3e80b75a6237d9",
+    "previous_sha256": "b603d3da13f491ffe3470df864d28bd6be4c3b29a478852f920f442281424288",
+    "script_sha256": "5227ee5191967eb0ee1fd9605f43f003c13c07ffe691c445204ceedce6fdc99b",
+    "helpers": {
+      "analyze_gs40_measurement.py": "e19418e660e793db830c84d2e61e6df31e210203b46ddb9b23e2644f0cfdc968",
+      "analyze_gs40_extended.py": "b975d1d8a464bc16274b5f037b6239a9056e2126b2c80248c6f177fa298c4d3b"
+    },
+    "cuts": [
+      60,
+      100
+    ],
+    "horizon": 40,
+    "min_past_games": 4,
+    "grouping": {
+      "shooting": [
+        "points",
+        "made_adjustment",
+        "fg_miss",
+        "ft_miss"
+      ],
+      "reb": [
+        "orb",
+        "drb"
+      ],
+      "ast": [
+        "ast"
+      ],
+      "stl": [
+        "stl"
+      ],
+      "blk": [
+        "blk"
+      ],
+      "pf": [
+        "pf"
+      ],
+      "tov": [
+        "tov"
+      ]
+    },
+    "examples": "2025 day60, past>=250min future>=100min; max rise, max fall, max gross change among abs net<=1",
+    "interpretation": "Exact descriptive arithmetic; no causal or forecasting validation; no weight tuning."
+  },
+  "artifacts": {
+    "protocol.json": "9f1b5c3bb7340edb97c0805dc6213bc5986dc3274b7e8bfe84baeb93e448533d",
+    "results.json": "321bc985581e77b7494fd070f814cd000cfb8ab9c4ec909e7d32c8b6ffde1d54",
+    "GS40_변화_기록별_기여분해.md": "b1f8a2ca46833aa85014978929b18a587a9cf32bbf7511d3bf99d050d93abeee"
+  },
+  "verification": {
+    "event_hand_checks": true,
+    "identity_checks": true,
+    "pdf_pages": 5,
+    "korean_text_check": true,
+    "visual_review": "All five rendered pages reviewed",
+    "pdf_sha256": "003c16837ea34288f4418e59aed837b67d1df42147e27e29cf9849a22524579f",
+    "verifier_sha256": "55756c3b2a753cc5d3115bb18ebbfcfea5233824ed652c3bc8782678203795ca"
+  }
+}

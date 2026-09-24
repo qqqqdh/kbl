@@ -1,0 +1,37 @@
+{
+  "time": "2026-09-14T06:16:36.210938+00:00",
+  "source": "output\\research_restart\\gs40_components\\results.json",
+  "source_sha256": "321bc985581e77b7494fd070f814cd000cfb8ab9c4ec909e7d32c8b6ffde1d54",
+  "code_sha256": "f2bb804ce5853099cb90955f11d0c7d54968048e542420152e0e0fc881ae9bad",
+  "model_helper_sha256": "9834789e7df1cbdacedffbc304c8b3ede50ea7ed6c68ca4bdec9ee85e2ca6c67",
+  "features": {
+    "early": [
+      "A"
+    ],
+    "recent": [
+      "B"
+    ],
+    "pooled": [
+      "H"
+    ],
+    "update": [
+      "A",
+      "D"
+    ]
+  },
+  "windows": {
+    "A": "start through day60",
+    "B": "day61 through day100",
+    "C": "day101 through day140"
+  },
+  "min_gp_A": 4,
+  "min_gp_B": 4,
+  "no_future_minutes_filter": true,
+  "primary_contrast": "GS update minus early MAE",
+  "secondary": "update minus pooled MAE; seven component targets exploratory",
+  "bootstrap": {
+    "draws": 1000,
+    "seed": 20260919,
+    "refit": true
+  }
+}

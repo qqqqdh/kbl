@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "features_recomputed": 980,
+  "independently_refitted_predictions": 2380,
+  "maximum_prediction_difference": 4.263256414560601e-14,
+  "hashes_unchanged": true,
+  "oracle_diagnostic_arithmetic_verified": true,
+  "scope": "Independent GS feature arithmetic, chronological correction refit and pooled errors; no independent bootstrap rerun or historical-vintage certification."
+}

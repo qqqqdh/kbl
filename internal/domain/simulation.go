@@ -32,20 +32,22 @@ type MatchupPair struct {
 
 // TeamSimSummary는 몬테카를로 N회 시뮬레이션 결과 구단별 종합 통계입니다.
 type TeamSimSummary struct {
-	TeamID            string     `json:"team_id"`
-	TeamName          string     `json:"team_name"`
-	ExpectedWins      float64    `json:"expected_wins"`
-	ExpectedLosses    float64    `json:"expected_losses"`
-	WinInterval90     [2]float64 `json:"win_interval_90"`     // 5th, 95th percentile
-	ChampionshipProb  float64    `json:"championship_prob"`   // 1위 우승 확률 (%)
-	SemifinalsByeProb float64    `json:"semifinals_bye_prob"` // 1~2위 4강 직행 확률 (%)
-	PlayoffProb       float64    `json:"playoff_prob"`        // 1~6위 플레이오프 진출 확률 (%)
-	RankDistribution  []float64  `json:"rank_distribution"`   // 1위~10위 각각의 확률 (%) (10 elements)
+	TeamID                  string     `json:"team_id"`
+	TeamName                string     `json:"team_name"`
+	ExpectedWins            float64    `json:"expected_wins"`
+	ExpectedLosses          float64    `json:"expected_losses"`
+	WinInterval90           [2]float64 `json:"win_interval_90"`             // 5th, 95th percentile
+	ChampionshipProb        float64    `json:"championship_prob"`           // 정규시즌 1위(우승) 확률 (%) - 하위 호환
+	RegularSeasonWinnerProb float64    `json:"regular_season_winner_prob"` // 정규시즌 1위(우승) 확률 (%)
+	SemifinalsByeProb       float64    `json:"semifinals_bye_prob"`         // 1~2위 4강 직행 확률 (%)
+	PlayoffProb             float64    `json:"playoff_prob"`                // 1~6위 플레이오프 진출 확률 (%)
+	RankDistribution        []float64  `json:"rank_distribution"`           // 1위~10위 각각의 확률 (%) (10 elements)
 }
 
 // SeasonSimulationResult는 정규시즌 몬테카를로 시뮬레이션 최종 집계입니다.
 type SeasonSimulationResult struct {
 	TargetSeason     int              `json:"target_season"`
 	TotalSimulations int              `json:"total_simulations"`
+	Seed             int64            `json:"seed,omitempty"`
 	Teams            []TeamSimSummary `json:"teams"`
 }

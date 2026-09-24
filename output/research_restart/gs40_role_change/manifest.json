@@ -1,0 +1,35 @@
+{
+  "protocol": {
+    "time": "2026-09-14T06:50:25.033914+00:00",
+    "source": "output\\research_restart\\gs40_equal_windows\\results.json",
+    "source_sha256": "257c8a3d04dab73aee6abc851d670a93a6e88d9a42c27418563cdfc2bc43e21d",
+    "code_sha256": "65cc9d0e4a5d49f8aa0d9e4f3998c3e02a24a022f8364ab747cdbf62db77c6e8",
+    "windows": {
+      "A": "days1-40",
+      "B": "days41-80",
+      "C": "days81-120"
+    },
+    "target": "GS/40",
+    "role_proxy": "MPG=minutes/games",
+    "min_games_A": 4,
+    "min_games_B": 4,
+    "thresholds": {
+      "median_abs_mpg": 2.6246428571428595,
+      "q75_abs_mpg": 5.025254329004329
+    },
+    "bootstrap": {
+      "draws": 1000,
+      "seed": 20260921,
+      "unit": "player",
+      "predictions": "fixed prospective folds"
+    },
+    "primary": "association of ΔGS/40(B-A) and ΔMPG(B-A); subgroup update-minus-pooled MAE"
+  },
+  "artifacts": {
+    "protocol.json": "64d8c4b45e74bc58e6db241c7372626a2be0c99786dac3d537aaf83bb59d7502",
+    "results.json": "8af996852c594e513def1062737144da6eb80a9a0485a50077c385a3e2ed4f85",
+    "GS40_역할변화_기록변화_관계.md": "1909db073e5dad4b968ec5d706dbf034a8fd34643dcdcfec9120dbd22575e4a9",
+    "pdf": "1d2c58154ce21469421bdb9d2eda2c932ff942d0a21335359902dcdf7214a6a8"
+  },
+  "pdf_path": "output\\pdf\\GS40_역할변화_기록변화_관계.pdf"
+}

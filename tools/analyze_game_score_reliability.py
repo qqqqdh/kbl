@@ -15,12 +15,13 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 DB = ROOT / "kbl_analytics.db"
-OUT = ROOT / "output" / "game_score_research" / "reliability"
+OUT = ROOT / "output" / "game_score_research" / "reliability_extended"
 OUT.mkdir(parents=True, exist_ok=True)
 SEED = 20260912
 RANDOM_SPLITS = 250
 MINUTE_THRESHOLDS = [100, 250, 500, 750]
 BAD_GAME = "S47G01N52"
+ANALYSIS_YEARS = list(range(2018, 2026))
 
 
 def sha256(path):
@@ -279,11 +280,10 @@ ORDER BY b.season,b.player_id,b.game_date,b.game_id
 """
 rows = [dict(r) for r in conn.execute(query)]
 season_inventory = [dict(r) for r in conn.execute(
-    "SELECT season,count(*) games FROM games GROUP BY season ORDER BY season")]
+    "SELECT season,count(*) games FROM games WHERE season BETWEEN 2018 AND 2025 GROUP BY season ORDER BY season")]
 conn.close()
 assert db_before == sha256(DB)
-assert len(rows) == 34874
-assert all(r["games"] == 270 for r in season_inventory)
+assert all(r["games"] == (213 if r["season"] == 2019 else 270) for r in season_inventory)
 groups = defaultdict(list)
 for row in rows:
     groups[(row["season"], row["player_id"])].append(row)
@@ -292,11 +292,12 @@ odd_even = paired_records(groups, "odd_even")
 early_late = paired_records(groups, "early_late")
 odd_even_without_bad = paired_records(groups, "odd_even", BAD_GAME)
 result = {
-    "version": "game-score-measurement-study-v0.1",
-    "scope": "Current six-season retrospective database; research only.",
+    "version": "game-score-measurement-study-v0.2-extended",
+    "scope": "Current 2018-2025 retrospective database; research only.",
     "source_database_sha256": db_before,
     "source_code_sha256": sha256(Path(__file__)),
     "season_inventory": season_inventory,
+    "analysis_years": ANALYSIS_YEARS,
     "active_player_game_rows": len(rows),
     "player_seasons": len(groups),
     "prespecified_analysis_grid": {
@@ -306,6 +307,13 @@ result = {
     },
     "odd_even_by_player_appearance": reliability_table(odd_even),
     "early_late_by_player_appearance": reliability_table(early_late),
+    "without_short_2019": {
+        "season_inventory": [r for r in season_inventory if r["season"] != 2019],
+        "early_late_by_player_appearance": reliability_table(
+            [p for p in early_late if p["season"] != 2019]),
+        "odd_even_by_player_appearance": reliability_table(
+            [p for p in odd_even if p["season"] != 2019]),
+    },
     "random_balanced_split_distribution_at_500_minutes": random_split_distribution(groups),
     "role_change_sensitivity_at_500_minutes": role_sensitivity(early_late),
     "incremental_information": incremental_value(early_late),
@@ -318,6 +326,7 @@ result = {
     },
     "limitations": [
         "Retrospective corrected snapshot, not historical point-in-time data.",
+        "2019 is a shortened season with 213 recorded games; it is included in the primary analysis and removed in a sensitivity analysis.",
         "Analysis choices were made after prior inspection of the project; results are exploratory.",
         "Player-seasons repeat across years and are not independent observations.",
         "Odd/even and random halves measure repeatability; early/late also contains real role drift.",
@@ -334,7 +343,7 @@ def find(table, minutes, metric):
 lines = [
     "# Game Score/40 측정 일관성 탐색 연구",
     "",
-    "최신 6시즌의 사후 정정 데이터로 수행한 연구용 분석이다. Point-in-Time 검증이나 운영 도입 근거가 아니다.",
+    "2018~2025 시즌의 사후 정정 데이터로 수행한 연구용 분석이다. Point-in-Time 검증이나 운영 도입 근거가 아니다.",
     "",
     "## 반복 측정 결과",
     "",
@@ -350,6 +359,15 @@ lines += [
     "",
     "홀짝은 선수별 출전 경기 순서를 번갈아 나눈다. 전후반은 시간순으로 양분한다. Spearman-Brown 값과 Pearson, 절대 차이는 results.json에 있다.",
     "무작위 균형 분할 250회의 5~95% 범위는 표본분할에 따른 변동 범위이며 신뢰구간이 아니다.",
+    "2019년은 213경기의 단축 시즌이다. 주 분석에는 포함하되, 2019년 선수·시즌을 제거한 민감도 분석도 함께 계산했다.",
+    "",
+    "| 최소 시즌 출전시간 | 2019 제외 선수·시즌 | GmSc/40 홀짝 rho |",
+    "|---:|---:|---:|",
+]
+for threshold in MINUTE_THRESHOLDS:
+    gs_no = find(result["without_short_2019"]["odd_even_by_player_appearance"], threshold, "gmsc40")
+    lines.append(f"| {threshold}분 | {gs_no['n_player_seasons']} | {gs_no['spearman_rho']:.3f} |")
+lines += [
     "",
     "## 500분 이상 역할 변화 민감도",
     "",
@@ -387,6 +405,12 @@ lines += [
     "- 이번 결과를 보고 RCR 계수나 고위험 경계를 맞추지 않는다.",
 ]
 (OUT / "Game_Score_측정_일관성_결과.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+(OUT / "manifest.json").write_text(json.dumps({
+    "created_at": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(),
+    "artifacts": {name: sha256(OUT / name) for name in ("results.json", "Game_Score_측정_일관성_결과.md")},
+    "source_database_sha256": db_before,
+    "source_code_sha256": sha256(Path(__file__)),
+}, ensure_ascii=False, indent=2), encoding="utf-8")
 print(json.dumps({
     "odd_even": {t: find(result["odd_even_by_player_appearance"], t, "gmsc40") for t in MINUTE_THRESHOLDS},
     "random_500": result["random_balanced_split_distribution_at_500_minutes"]["gmsc40"],

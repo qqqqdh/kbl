@@ -12,6 +12,7 @@ import (
 	"github.com/kbl-analytics/kbl/internal/metrics"
 	"math"
 	"sort"
+	"sync"
 	"time"
 )
 
@@ -24,22 +25,74 @@ type DataRepository interface {
 	GetContext(context.Context, string, int, time.Time) (domain.SeasonContext, error)
 }
 type MarcelEngine struct {
-	repo       DataRepository
-	params     *config.Params
-	calibrator *ConformalCalibrator
+	repo              DataRepository
+	params            *config.Params
+	calMu             sync.RWMutex
+	calibrators       map[int]*ConformalCalibrator
+	defaultCalibrator *ConformalCalibrator
 }
 
 func NewMarcelEngine(repo DataRepository, p *config.Params) *MarcelEngine {
-	return &MarcelEngine{repo: repo, params: p}
+	return &MarcelEngine{
+		repo:        repo,
+		params:      p,
+		calibrators: make(map[int]*ConformalCalibrator),
+	}
 }
 
 func (e *MarcelEngine) SetCalibrator(c *ConformalCalibrator) {
-	e.calibrator = c
+	e.calMu.Lock()
+	defer e.calMu.Unlock()
+	e.defaultCalibrator = c
+	e.calibrators = make(map[int]*ConformalCalibrator)
 }
 
 func (e *MarcelEngine) Calibrator() *ConformalCalibrator {
-	return e.calibrator
+	e.calMu.RLock()
+	defer e.calMu.RUnlock()
+	return e.defaultCalibrator
 }
+
+func (e *MarcelEngine) CalibratorForSeason(target int) *ConformalCalibrator {
+	e.calMu.RLock()
+	defer e.calMu.RUnlock()
+	if c, ok := e.calibrators[target]; ok {
+		return c
+	}
+	return e.defaultCalibrator
+}
+
+func (e *MarcelEngine) getOrCalibrate(ctx context.Context, target int) (*ConformalCalibrator, error) {
+	e.calMu.RLock()
+	if c, ok := e.calibrators[target]; ok {
+		e.calMu.RUnlock()
+		return c, nil
+	}
+	if e.defaultCalibrator != nil {
+		e.calMu.RUnlock()
+		return e.defaultCalibrator, nil
+	}
+	e.calMu.RUnlock()
+
+	e.calMu.Lock()
+	defer e.calMu.Unlock()
+	if c, ok := e.calibrators[target]; ok {
+		return c, nil
+	}
+	if e.defaultCalibrator != nil {
+		return e.defaultCalibrator, nil
+	}
+	if e.repo == nil {
+		return nil, nil
+	}
+	cal, err := CalibrateHoldouts(ctx, e.repo, e.params, target)
+	if err == nil {
+		e.calibrators[target] = cal
+		return cal, nil
+	}
+	return nil, err
+}
+
 func Hash(v any) string {
 	b, _ := json.Marshal(v)
 	h := sha256.Sum256(b)
@@ -65,12 +118,7 @@ func (e *MarcelEngine) ProjectPlayerForTeam(ctx context.Context, id string, targ
 	if err != nil {
 		return domain.PlayerProjectionResult{}, err
 	}
-	if e.calibrator == nil {
-		cal, err := CalibrateHoldouts(ctx, e.repo, e.params, target)
-		if err == nil {
-			e.calibrator = cal
-		}
-	}
+	_, _ = e.getOrCalibrate(ctx, target)
 	if team != "" {
 		if _, ok := d.Teams[target-1][team]; !ok {
 			return domain.PlayerProjectionResult{}, fmt.Errorf("unknown target team %s", team)
@@ -420,7 +468,8 @@ func (e *MarcelEngine) project(d domain.Dataset, id string, target int, c domain
 
 	opp := EstimateOpportunity(history, target, kind, c, conditionalGP, conditionalMPG, ratePerMinPTS, e.params)
 	probActive := opp.ProbActive
-	projectedTotalPTS := probActive * conditionalGP * perGame.pts
+	projectedGP := probActive * conditionalGP
+	projectedTotalPTS := projectedGP * perGame.pts
 
 	teamUsagePerPoss := div(usageSum, weightedPoss)
 	if teamUsagePerPoss == 0 {
@@ -481,15 +530,16 @@ func (e *MarcelEngine) project(d domain.Dataset, id string, target int, c domain
 	var ppgIntervals, rpgIntervals, apgIntervals *domain.PredictionIntervals
 	intervalMethod := "unavailable_not_calibrated"
 	residualSampleSize := 0
-	if e.calibrator != nil && e.calibrator.SampleSize() > 0 {
-		ppgIntervals = e.calibrator.Intervals("ppg", perGame.pts, mpg)
-		rpgIntervals = e.calibrator.Intervals("rpg", perGame.reb, mpg)
-		apgIntervals = e.calibrator.Intervals("apg", perGame.ast, mpg)
+	cal := e.CalibratorForSeason(target)
+	if cal != nil && cal.SampleSize() > 0 {
+		ppgIntervals = cal.Intervals("ppg", perGame.pts, mpg)
+		rpgIntervals = cal.Intervals("rpg", perGame.reb, mpg)
+		apgIntervals = cal.Intervals("apg", perGame.ast, mpg)
 		intervalMethod = e.params.Intervals.Method
 		if intervalMethod == "" {
 			intervalMethod = "conformal_empirical_quantile"
 		}
-		residualSampleSize = e.calibrator.SampleSize()
+		residualSampleSize = cal.SampleSize()
 	} else {
 		limitations = append(limitations, "INTERVALS_NOT_CALIBRATED")
 	}
@@ -504,7 +554,7 @@ func (e *MarcelEngine) project(d domain.Dataset, id string, target int, c domain
 		ConditionalGP:      conditionalGP,
 		ConditionalMPG:     conditionalMPG,
 		RatePerMinutePTS:   ratePerMinPTS,
-		ProjectedGP:        gp,
+		ProjectedGP:        projectedGP,
 		ProjectedMPG:       mpg,
 		ProjectedPPG:       perGame.pts,
 		ProjectedRPG:       perGame.reb,

@@ -129,6 +129,7 @@ type BacktestReport struct {
 	NoTargetGames    int                                   `json:"training_players_without_target_appearances"`
 	Models           map[string]ModelEvaluation            `json:"models"`
 	Cohorts          map[string]map[string]ModelEvaluation `json:"cohorts"`
+	Coverage50Pct    float64                               `json:"coverage_50_pct,omitempty"`
 	Coverage80Pct    float64                               `json:"coverage_80_pct,omitempty"`
 	Coverage90Pct    float64                               `json:"coverage_90_pct,omitempty"`
 	Players          []PlayerEvaluation                    `json:"players"`

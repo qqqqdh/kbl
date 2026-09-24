@@ -1,0 +1,30 @@
+{
+  "files": [
+    {
+      "path": "output\\research_restart\\rcr_ablation\\protocol.json",
+      "sha256": "227f1842767b18f76adf6151a2059dfa341a80a6a96957157d1454a866a4282f",
+      "bytes": 1341
+    },
+    {
+      "path": "output\\research_restart\\rcr_ablation\\results.json",
+      "sha256": "8ed18c7466c96c41d3aa20ff87fd3060f5c3817c67e3e652eef67ed38f4fc0c3",
+      "bytes": 564696
+    },
+    {
+      "path": "output\\research_restart\\rcr_ablation\\RCR_구성요소_제거실험.md",
+      "sha256": "9cccf8c5483cfdf60f028b391e895668d9d5082aaee0f8b3a00ac0dc47259ba9",
+      "bytes": 7448
+    },
+    {
+      "path": "output\\pdf\\RCR_구성요소_제거실험.pdf",
+      "sha256": "863a7da3481b2cb17e11b0f581bbef6f3a10238cfe5133f3543f40a95d16992a",
+      "bytes": 116354
+    }
+  ],
+  "qa": {
+    "pdf_pages": 4,
+    "all_pages_visually_reviewed": true,
+    "text_check_passed": true,
+    "bootstrap_draws_valid": 5000
+  }
+}
