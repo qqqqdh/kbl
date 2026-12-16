@@ -2,10 +2,9 @@
 > **한국프로농구(KBL) 고정밀 통계 예측, 선수 프로젝션 및 몬테카를로 시뮬레이션 엔진**
 
 [![Go Version](https://img.shields.io/badge/Go-1.25.0-00ADD8?style=flat&logo=go)](https://golang.org)
-[![Tests](https://img.shields.io/badge/Tests-100%25%20PASS-brightgreen?style=flat)]()
 [![License](https://img.shields.io/badge/License-Proprietary-blue.svg)]()
 
-`kbl-analytics`는 KBL 통산 2,103경기 이상의 공식 경기 데이터(2018-2019 ~ 2025-2026 총 8개 정규시즌)와 선수 박스스코어를 기반으로 시간축 누수(Look-ahead bias) 없는 엄밀한 롤링 백테스트와 선수 프로젝션(Marcel Projection), 로스터 200분 정규화, 단일 경기 맞대결 시뮬레이터, 그리고 10,000회 몬테카를로 정규시즌 시뮬레이션을 제공하는 엔터프라이즈급 농구 통계 엔진입니다.
+`kbl-analytics`는 KBL 공식 경기 기록과 선수 박스스코어를 바탕으로 선수별 성적, 단일 경기 승률, 정규시즌 순위를 예측합니다. 선수별 출전 시간을 팀당 200분으로 맞추고, 기본 10,000회 시뮬레이션으로 순위별 확률을 계산합니다. 과거 시즌 백테스트는 저장된 기록으로 예측을 재현하므로 경기 후 정정된 기록이 반영될 수 있습니다.
 
 ## 공식 기록이 정정되면 어떻게 저장하나
 
@@ -96,6 +95,8 @@ kbl/
 │   ├── metrics/            # 2차 지수 및 박스스코어 고급 계산기
 │   ├── projection/         # 마르셀 엔진, 팀 프로젝션, 몬테카를로 시뮬레이터
 │   └── repository/         # SQLite 영속성 계층, 멱등 마이그레이션, 감사 로그
+├── docs/reports/           # 입문 가이드, 규격서, 평가 보고서 PDF
+├── scripts/pdf_tools/      # 보고서 생성 스크립트
 ├── migrations/             # SQLite 스키마 DDL 마이그레이션 파일 (*.sql)
 ├── tests/                  # 종단간(E2E) 및 회귀 검증 테스트
 └── kbl_analytics.db        # SQLite 프로덕션 데이터베이스
@@ -123,7 +124,20 @@ go build -o kbl.exe ./cmd/kbl
 
 ## 📖 CLI 사용 가이드
 
-`kbl.exe` 바이너리를 통해 전체 데이터 수집부터 통계 시뮬레이션까지 단일 명령어로 수행할 수 있습니다.
+저장소 루트에서 실행하세요. 기본 DB는 `kbl_analytics.db`이고, 시즌은 시작 연도로 지정합니다. 예를 들어 `-season 2025`는 2025–26 시즌입니다.
+
+### 수집한 데이터 확인
+
+```powershell
+# 현재 DB의 품질 보고서를 JSON으로 저장
+.\kbl.exe quality -output output/quality.json
+
+# 별도 DB에 보관된 원본 응답만 사용해 두 시즌을 다시 수집
+.\kbl.exe ingest -db output/replay.db -seasons 2024,2025 -offline
+.\kbl.exe quality -db output/replay.db
+```
+
+`-offline`은 해당 시즌의 원본 응답이 `data/raw`에 있을 때 사용합니다. 공식 기록 정정 여부를 확인하려면 온라인에서 `ingest`에 `-refresh`를 지정하세요. [CLI 구현](cmd/kbl/main.go)
 
 ### 1. 단일 경기 맞대결 시뮬레이션 (`simulate-game`)
 서울 SK(55)와 부산 KCC(60)의 2025시즌 맞대결 시뮬레이션:
@@ -256,7 +270,7 @@ go build -o kbl.exe ./cmd/kbl
 전체 10개 내부 패키지에 걸쳐 수학적 불변식과 데이터 무결성을 검증하는 자동화 단위/E2E 테스트가 구축되어 있습니다.
 
 ```powershell
-# 전체 패키지 테스트 실행 (100% 통과 보장)
+# 전체 패키지 테스트 실행
 go test -count=1 ./...
 
 # 시뮬레이터 수학적 불변식 전용 테스트
@@ -276,17 +290,18 @@ go test -v -count=1 ./internal/projection -run TestSimulate
 
 시스템 설계 사양 및 실측 백테스트 검증 결과는 엄격한 **2페이지 규격(Exactly 2 Pages)**의 출판용 PDF로 컴파일되어 보관됩니다.
 
-- **[KBL_통계예측시스템_입문가이드.pdf](file:///c:/Users/user/Desktop/kbl/KBL_통계예측시스템_입문가이드.pdf)** ([Markdown 가이드](file:///c:/Users/user/Desktop/kbl/KBL_통계예측시스템_입문가이드.md))
+- **[KBL_통계예측시스템_입문가이드.pdf](docs/reports/KBL_통계예측시스템_입문가이드.pdf)** ([Markdown 가이드](docs/KBL_통계예측시스템_입문가이드.md))
   - KBL 통계 예측 엔진 입문 보고서 (오차 지표 MAE/RMSE/Coverage 해석법, 세이버메트릭스 용어 및 실전 독해 매뉴얼, 2페이지)
-- **[KBL_Final_System_Specification_v3_0.pdf](file:///c:/Users/user/Desktop/kbl/KBL_Final_System_Specification_v3_0.pdf)**
+- **[KBL_Final_System_Specification_v3_0.pdf](docs/reports/KBL_Final_System_Specification_v3_0.pdf)**
   - KBL 최종 통합 구현 규격서 (공식 아키텍처 및 API 명세, 2페이지)
-- **[KBL_Statistical_Projection_System_Evaluation_Report.pdf](file:///c:/Users/user/Desktop/kbl/KBL_Statistical_Projection_System_Evaluation_Report.pdf)**
+- **[KBL_Statistical_Projection_System_Evaluation_Report.pdf](docs/reports/KBL_Statistical_Projection_System_Evaluation_Report.pdf)**
   - KBL 통계 예측 시스템 평가 보고서 (8개 정규시즌 2,103경기 백테스트 실측 검증 보고서, 2페이지)
 
-PDF 재빌드 명령어:
+PDF를 다시 만들려면 [보고서 생성기](scripts/pdf_tools/generate_all_reports.py)와 [입문 가이드 생성기](scripts/pdf_tools/build_beginners_guide_pdf.py)의 `ROOT`를 로컬 저장소 경로로 수정한 뒤 실행하세요.
+
 ```powershell
-python generate_all_reports.py
-python build_beginners_guide_pdf.py
+python scripts/pdf_tools/generate_all_reports.py
+python scripts/pdf_tools/build_beginners_guide_pdf.py
 ```
 
 ---
