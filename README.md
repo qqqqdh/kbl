@@ -5,7 +5,14 @@
 [![Tests](https://img.shields.io/badge/Tests-100%25%20PASS-brightgreen?style=flat)]()
 [![License](https://img.shields.io/badge/License-Proprietary-blue.svg)]()
 
-`kbl-analytics`는 KBL 통산 2,103경기 이상의 공식 경기 데이터(2018-2019 ~ 2025-2026 총 8개 정규시즌) 및 50,000건 이상의 선수 박스스코어를 기반으로 시간축 누수(Look-ahead bias) 없는 엄밀한 롤링 백테스트와 선수 프로젝션(Marcel Projection), 로스터 200분 정규화, 단일 경기 맞대결 시뮬레이터, 그리고 10,000회 몬테카를로 정규시즌 시뮬레이션을 제공하는 엔터프라이즈급 농구 통계 엔진입니다.
+`kbl-analytics`는 KBL 통산 2,103경기 이상의 공식 경기 데이터(2018-2019 ~ 2025-2026 총 8개 정규시즌)와 선수 박스스코어를 기반으로 시간축 누수(Look-ahead bias) 없는 엄밀한 롤링 백테스트와 선수 프로젝션(Marcel Projection), 로스터 200분 정규화, 단일 경기 맞대결 시뮬레이터, 그리고 10,000회 몬테카를로 정규시즌 시뮬레이션을 제공하는 엔터프라이즈급 농구 통계 엔진입니다.
+
+## 공식 기록이 정정되면 어떻게 저장하나
+
+Go 수집기는 경기 ID와 선수 ID로 기존 기록을 찾고 원본 해시를 비교합니다. 동일한 응답을 다시 수집하면 기존 버전을 유지합니다. 기록이 바뀌면 직전 버전과 원본 응답 경로를 남기고, 현재 기록과 변경 이력을 하나의 SQLite 트랜잭션으로 저장합니다. [트랜잭션 시작](https://github.com/qqqqdh/kbl/blob/7e8715dcb3a8696a476a3963ff688f3aabb94b07/internal/repository/ingest.go#L170-L180) · [해시 비교와 버전 저장](https://github.com/qqqqdh/kbl/blob/7e8715dcb3a8696a476a3963ff688f3aabb94b07/internal/repository/ingest.go#L275-L310)
+
+- **재수집과 정정** — 10득점을 다시 수집하면 버전은 1개입니다. 공식 기록을 12득점으로 고치면 새 버전이 직전 버전을 참조합니다. 잘못된 999득점 입력을 거절한 뒤에도 현재 기록은 12점입니다. [회귀 테스트](https://github.com/qqqqdh/kbl/blob/7e8715dcb3a8696a476a3963ff688f3aabb94b07/tests/e2e_test.go#L60-L92)
+- **원본 대조** — 보관한 API 응답과 선수 기록 **26,472건**을 대조한 결과, 검사한 선수 필드의 불일치는 **0건**이었습니다. 팀 통계에서 정규화 때문에 달라진 항목은 별도로 기록했습니다. [대조 결과](https://github.com/qqqqdh/kbl/blob/7e8715dcb3a8696a476a3963ff688f3aabb94b07/output/audit/raw_reconciliation.json#L1-L24)
 
 ---
 
